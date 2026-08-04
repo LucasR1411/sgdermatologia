@@ -52,6 +52,7 @@ import {
 } from "@/content/site";
 
 import heroImage from "@/assets/hero-clinic.jpg";
+import heroPatientImage from "@/assets/hero-patient.jpg";
 import receptionImage from "@/assets/exp-reception.jpg";
 import roomImage from "@/assets/exp-room.jpg";
 import facadeImage from "@/assets/facade.jpg";
@@ -145,15 +146,16 @@ export function Hero() {
 
         <figure className="relative">
           <img
-            src={heroImage}
-            alt="Ambiente da recepção da clínica, com iluminação suave e tons neutros"
-            width={1408}
-            height={1600}
+            src={heroPatientImage}
+            alt="Paciente aplicando creme dermatológico no rosto, com pele saudável"
+            width={1024}
+            height={1280}
             className="aspect-4/5 w-full rounded-3xl object-cover shadow-[var(--shadow-lift)]"
           />
           <figcaption className="absolute left-4 top-4 rounded-full bg-nude/90 px-3 py-1.5 text-xs text-warm-white">
             Foto oficial — substituir
           </figcaption>
+
           <div className="absolute -bottom-6 left-0 max-w-[15rem] rounded-2xl border border-border bg-card p-5 shadow-[var(--shadow-lift)] sm:-left-6">
             <span className="grid size-8 place-items-center rounded-full bg-blush/60">
               <Sparkles className="size-4 text-nude-foreground" aria-hidden="true" />
