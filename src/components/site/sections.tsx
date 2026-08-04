@@ -77,7 +77,7 @@ function SectionHeading({
         {eyebrow}
         {centered && <span className="h-px w-8 bg-nude" aria-hidden="true" />}
       </p>
-      <h2 className="mt-5 text-4xl leading-[1.1] sm:text-5xl">{title}</h2>
+      <h2 className="mt-5 heading-lg">{title}</h2>
       {text && (
         <p
           className={cn(
@@ -192,7 +192,7 @@ const DIFF_ICONS = [UserRound, ClipboardCheck, ShieldCheck, Leaf, MapPin];
 
 export function Differentials() {
   return (
-    <section className="border-y border-border bg-card py-14">
+    <section className="border-y border-border bg-card section-y-sm">
       <div className="container-page grid gap-8 sm:grid-cols-2 lg:grid-cols-5">
         {DIFFERENTIALS.map((item, i) => {
           const Icon = DIFF_ICONS[i] ?? Sparkles;
@@ -227,7 +227,7 @@ export function Procedures() {
   const list = procedures.filter((p) => p.category === active);
 
   return (
-    <section id="procedimentos" className="py-20 lg:py-28">
+    <section id="procedimentos" className="section-y">
       <div className="container-page">
         <SectionHeading
           eyebrow="Procedimentos"
@@ -272,7 +272,7 @@ export function Procedures() {
           {list.map((p) => (
             <article
               key={p.title}
-              className="reveal flex flex-col rounded-2xl border border-border bg-warm-white/70 p-6 transition-shadow duration-300 hover:shadow-[var(--shadow-soft)]"
+              className="reveal flex flex-col surface-card surface-lift bg-warm-white/70 p-6"
             >
               <p className="eyebrow">
 
@@ -312,7 +312,7 @@ export function Professionals() {
   const { open } = useLeadDialog();
   const professionals = useProfessionals();
   return (
-    <section id="profissionais" className="border-y border-border bg-card py-20 lg:py-28">
+    <section id="profissionais" className="border-y border-border bg-card section-y">
       <div className="container-page">
         <SectionHeading
           eyebrow="Profissionais"
@@ -322,7 +322,7 @@ export function Professionals() {
           {professionals.map((prof) => (
             <article
               key={prof.id}
-              className="grid gap-6 rounded-3xl border border-border bg-background p-6 sm:grid-cols-[minmax(0,10rem)_1fr] sm:p-8"
+              className="grid gap-6 surface-card bg-background p-6 sm:grid-cols-[minmax(0,10rem)_1fr] sm:p-8"
             >
               <div className="grid aspect-3/4 place-items-center rounded-2xl border border-dashed border-nude bg-card p-4 text-center text-xs text-muted-foreground">
                 [FOTO OFICIAL DO PROFISSIONAL]
@@ -371,7 +371,7 @@ export function Professionals() {
 
 export function Experience() {
   return (
-    <section id="a-clinica" className="py-20 lg:py-28">
+    <section id="a-clinica" className="section-y">
       <div className="container-page grid gap-12 lg:grid-cols-2 lg:gap-16">
         <div>
           <SectionHeading
@@ -430,7 +430,7 @@ export function Experience() {
 
 export function HowItWorks() {
   return (
-    <section className="border-y border-border bg-card py-20 lg:py-24">
+    <section className="border-y border-border bg-card section-y">
       <div className="container-page">
         <SectionHeading
           eyebrow="Como funciona"
@@ -458,7 +458,7 @@ export function HowItWorks() {
 
 export function Testimonials() {
   return (
-    <section className="py-20 lg:py-24">
+    <section className="section-y">
       <div className="container-page">
         <SectionHeading
           eyebrow="Depoimentos"
@@ -478,7 +478,7 @@ export function Testimonials() {
           <CarouselContent>
             {TESTIMONIAL_PLACEHOLDERS.map((t, i) => (
               <CarouselItem key={i} className="sm:basis-1/2 lg:basis-1/3">
-                <figure className="h-full rounded-2xl border border-border bg-card p-6">
+                <figure className="h-full surface-card p-6">
                   <Quote className="size-5 text-nude" aria-hidden="true" />
                   <div
                     className="mt-4 flex gap-0.5"
@@ -513,7 +513,7 @@ export function Testimonials() {
 
 export function Faq() {
   return (
-    <section className="border-y border-border bg-card py-20 lg:py-24">
+    <section className="border-y border-border bg-card section-y">
       <div className="container-page">
         <SectionHeading eyebrow="Perguntas frequentes" title="Dúvidas comuns" centered />
         <Accordion type="single" collapsible className="mx-auto mt-12 w-full max-w-3xl">
@@ -536,7 +536,7 @@ export function Location() {
   const route = `https://www.google.com/maps/dir/?api=1&destination=${MAPS_QUERY}`;
 
   return (
-    <section id="localizacao" className="py-20 lg:py-28">
+    <section id="localizacao" className="section-y">
       <div className="container-page grid gap-10 lg:grid-cols-2 lg:gap-16">
         <div>
           <SectionHeading eyebrow="Localização" title="Como nos encontrar" />
@@ -603,7 +603,7 @@ export function Location() {
           </PlaceholderNote>
         </div>
 
-        <div className="overflow-hidden rounded-2xl border border-border">
+        <div className="overflow-hidden surface-card">
           <iframe
             title="Mapa da localização da SG Dermatologia"
             src={`https://www.google.com/maps?q=${MAPS_QUERY}&output=embed`}
@@ -620,10 +620,10 @@ export function Location() {
 export function FinalCta() {
   const { open } = useLeadDialog();
   return (
-    <section className="border-t border-border bg-secondary py-20 lg:py-28">
+    <section className="border-t border-border bg-secondary section-y">
       <div className="container-page max-w-3xl text-center">
         <p className="eyebrow">SG Dermatologia</p>
-        <h2 className="mt-4 font-display text-3xl leading-tight sm:text-5xl">
+        <h2 className="mt-4 heading-lg">
           Sua pele merece um cuidado atento, seguro e individualizado.
         </h2>
         <p className="mt-5 text-base leading-relaxed text-muted-foreground">

@@ -114,6 +114,52 @@
 
 }
 
+@utility section-y {
+  padding-block: 5rem;
+}
+
+@media (min-width: 1024px) {
+  .section-y {
+    padding-block: 7rem;
+  }
+}
+
+@utility section-y-sm {
+  padding-block: 3.5rem;
+}
+
+@media (min-width: 1024px) {
+  .section-y-sm {
+    padding-block: 4.5rem;
+  }
+}
+
+@utility heading-lg {
+  font-size: 2.25rem;
+  line-height: 1.1;
+}
+
+@media (min-width: 640px) {
+  .heading-lg {
+    font-size: 3rem;
+  }
+}
+
+@utility surface-card {
+  border-radius: var(--radius-2xl);
+  border: 1px solid var(--color-border);
+  background-color: var(--color-card);
+  box-shadow: var(--shadow-soft);
+}
+
+@utility surface-lift {
+  transition: box-shadow 0.3s ease, transform 0.3s ease;
+  &:hover {
+    box-shadow: var(--shadow-lift);
+    transform: translateY(-2px);
+  }
+}
+
 @utility container-page {
   width: 100%;
   margin-inline: auto;
