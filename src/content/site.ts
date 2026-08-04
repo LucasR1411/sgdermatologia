@@ -214,22 +214,26 @@ export const PROFESSIONALS: Professional[] = [
 export const DIFFERENTIALS = [
   {
     title: "Atendimento individualizado",
-    text: "Consulta conduzida com tempo dedicado a cada paciente.",
+    text: "Cada paciente recebe um plano construído especificamente para o seu caso.",
   },
   {
     title: "Avaliação médica criteriosa",
-    text: "Cada conduta é definida após avaliação clínica.",
+    text: "Procedimentos realizados somente após avaliação e indicação médica.",
   },
-  { title: "Ambiente reservado", text: "Espaço pensado para privacidade e conforto." },
+  {
+    title: "Ambiente reservado",
+    text: "Espaço projetado para oferecer privacidade e conforto em cada consulta.",
+  },
   {
     title: "Protocolos personalizados",
-    text: "Planos construídos a partir das necessidades individuais.",
+    text: "Abordagem adaptada ao tipo de pele, histórico e objetivos de cada paciente.",
   },
   {
     title: "Localização privilegiada",
-    text: "Cristal Office Tower, em Manaus, com fácil acesso.",
+    text: "No Cristal Office Tower, referência em Manaus, com fácil acesso.",
   },
 ];
+
 
 export const EXPERIENCE_POINTS = [
   "Atendimento com horário reservado",
