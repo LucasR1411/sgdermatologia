@@ -444,11 +444,14 @@ export function Testimonials() {
           eyebrow="Depoimentos"
           title="Experiências de quem é atendido na clínica"
         />
-        <PlaceholderNote>
-          Exemplos de layout. Nenhum depoimento real foi publicado — os textos abaixo são
-          placeholders e só devem ser substituídos por depoimentos coletados com
-          autorização do paciente.
-        </PlaceholderNote>
+        <div className="mt-6 flex items-start gap-3 rounded-xl border border-nude/60 bg-blush/30 px-4 py-3 text-sm text-foreground">
+          <TriangleAlert className="mt-0.5 size-4 shrink-0 text-nude-foreground" aria-hidden="true" />
+          <p>
+            <strong className="font-semibold">Depoimentos placeholder</strong> — aguardam
+            coleta e autorização dos pacientes antes da publicação.
+          </p>
+        </div>
+
 
         <Carousel className="mt-10" opts={{ align: "start" }}>
           <CarouselContent>
