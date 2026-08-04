@@ -381,29 +381,30 @@ export function Experience() {
         <div className="grid grid-cols-2 gap-4">
           <img
             src={receptionImage}
-            alt="Detalhe da recepção da clínica em tons neutros"
+            alt="Recepção da clínica em tons neutros"
             loading="lazy"
             width={1024}
-            height={1280}
-            className="col-span-1 aspect-4/5 w-full rounded-2xl object-cover"
+            height={576}
+            className="col-span-2 aspect-16/9 w-full rounded-2xl object-cover"
           />
           <img
             src={roomImage}
             alt="Consultório preparado para atendimento dermatológico"
             loading="lazy"
-            width={1024}
-            height={768}
-            className="col-span-1 mt-8 aspect-4/5 w-full rounded-2xl object-cover"
+            width={800}
+            height={800}
+            className="aspect-square w-full rounded-2xl object-cover"
           />
           <img
             src={heroImage}
-            alt="Sala de espera com poltronas claras e iluminação natural"
+            alt="Ambiente da clínica com iluminação suave"
             loading="lazy"
-            width={1408}
-            height={1600}
-            className="col-span-2 aspect-16/10 w-full rounded-2xl object-cover"
+            width={800}
+            height={800}
+            className="aspect-square w-full rounded-2xl object-cover"
           />
         </div>
+
       </div>
     </section>
   );
