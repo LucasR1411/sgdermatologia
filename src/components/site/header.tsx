@@ -38,16 +38,15 @@ export function SiteHeader() {
       <div className="container-page flex h-18 items-center justify-between gap-6">
         <Link
           to="/"
-          className="flex min-w-0 items-center gap-3"
+          className="flex min-w-0 flex-col leading-none"
           aria-label="SG Dermatologia — início"
         >
-          <span className="grid size-9 shrink-0 place-items-center rounded-full border border-nude font-display text-sm tracking-widest text-foreground">
-            SG
-          </span>
-          <span className="font-display text-lg leading-none tracking-wide">
-            SG Dermatologia
+          <span className="font-display text-2xl font-semibold tracking-tight">SG</span>
+          <span className="mt-0.5 text-[0.625rem] tracking-[0.28em] text-muted-foreground">
+            DERMATOLOGIA
           </span>
         </Link>
+
 
         <nav className="hidden items-center gap-7 lg:flex" aria-label="Navegação principal">
           {NAV.map((item) => (
