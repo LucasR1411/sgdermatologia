@@ -244,9 +244,8 @@ export function Procedures() {
               key={p.title}
               className="reveal flex flex-col rounded-2xl border border-border bg-card p-6 shadow-[var(--shadow-soft)] transition-shadow duration-300 hover:shadow-[var(--shadow-lift)]"
             >
-              <div className="mb-5 grid aspect-16/10 place-items-center rounded-xl bg-background text-xs text-muted-foreground">
-                [FOTO DO PROCEDIMENTO]
-              </div>
+              <p className="eyebrow">
+
               <p className="eyebrow">
                 {CATEGORIES.find((c) => c.id === p.category)?.label}
               </p>
