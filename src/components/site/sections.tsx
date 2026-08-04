@@ -501,7 +501,7 @@ export function Location() {
     <section id="localizacao" className="py-20 lg:py-28">
       <div className="container-page grid gap-10 lg:grid-cols-2 lg:gap-16">
         <div>
-          <SectionHeading eyebrow="Localização" title="Cristal Office Tower, Manaus" />
+          <SectionHeading eyebrow="Localização" title="Como nos encontrar" />
           <address className="mt-6 text-base leading-relaxed text-foreground not-italic">
             {CLINIC.address.street}
             <br />
