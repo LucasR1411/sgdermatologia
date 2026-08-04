@@ -403,7 +403,11 @@ export function HowItWorks() {
   return (
     <section className="border-y border-border bg-card py-20 lg:py-24">
       <div className="container-page">
-        <SectionHeading eyebrow="Como funciona" title="Do primeiro contato à avaliação" />
+        <SectionHeading
+          eyebrow="Como funciona"
+          title="Do primeiro contato ao cuidado individualizado"
+        />
+
         <ol className="mt-12 grid gap-8 md:grid-cols-2 lg:grid-cols-4">
           {STEPS.map((step, i) => (
             <li key={step.title} className="border-t border-border pt-5">
