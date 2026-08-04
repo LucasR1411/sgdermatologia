@@ -246,7 +246,6 @@ export function Procedures() {
             >
               <p className="eyebrow">
 
-              <p className="eyebrow">
                 {CATEGORIES.find((c) => c.id === p.category)?.label}
               </p>
               <h3 className="mt-2 text-xl leading-snug">{p.title}</h3>
