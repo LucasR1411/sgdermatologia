@@ -62,23 +62,36 @@ function SectionHeading({
   title,
   text,
   className,
+  centered,
 }: {
   eyebrow: string;
   title: string;
   text?: string;
   className?: string;
+  centered?: boolean;
 }) {
   return (
-    <div className={cn("max-w-2xl", className)}>
-      <p className="flex items-center gap-3 eyebrow">
+    <div className={cn("max-w-2xl", centered && "mx-auto text-center", className)}>
+      <p className={cn("flex items-center gap-3 eyebrow", centered && "justify-center")}>
         <span className="h-px w-8 bg-nude" aria-hidden="true" />
         {eyebrow}
+        {centered && <span className="h-px w-8 bg-nude" aria-hidden="true" />}
       </p>
       <h2 className="mt-5 text-4xl leading-[1.1] sm:text-5xl">{title}</h2>
-      {text && <p className="mt-5 text-base leading-relaxed text-muted-foreground">{text}</p>}
+      {text && (
+        <p
+          className={cn(
+            "mt-5 text-base leading-relaxed text-muted-foreground",
+            centered && "mx-auto",
+          )}
+        >
+          {text}
+        </p>
+      )}
     </div>
   );
 }
+
 
 function PlaceholderNote({ children }: { children: string }) {
   return (
