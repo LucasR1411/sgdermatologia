@@ -62,20 +62,36 @@ function SectionHeading({
   title,
   text,
   className,
+  centered,
 }: {
   eyebrow: string;
   title: string;
   text?: string;
   className?: string;
+  centered?: boolean;
 }) {
   return (
-    <div className={cn("max-w-2xl", className)}>
-      <p className="eyebrow">{eyebrow}</p>
-      <h2 className="mt-4 text-3xl leading-tight sm:text-4xl">{title}</h2>
-      {text && <p className="mt-4 text-base leading-relaxed text-muted-foreground">{text}</p>}
+    <div className={cn("max-w-2xl", centered && "mx-auto text-center", className)}>
+      <p className={cn("flex items-center gap-3 eyebrow", centered && "justify-center")}>
+        <span className="h-px w-8 bg-nude" aria-hidden="true" />
+        {eyebrow}
+        {centered && <span className="h-px w-8 bg-nude" aria-hidden="true" />}
+      </p>
+      <h2 className="mt-5 text-4xl leading-[1.1] sm:text-5xl">{title}</h2>
+      {text && (
+        <p
+          className={cn(
+            "mt-5 text-base leading-relaxed text-muted-foreground",
+            centered && "mx-auto",
+          )}
+        >
+          {text}
+        </p>
+      )}
     </div>
   );
 }
+
 
 function PlaceholderNote({ children }: { children: string }) {
   return (
@@ -256,17 +272,17 @@ export function Procedures() {
           {list.map((p) => (
             <article
               key={p.title}
-              className="reveal flex flex-col rounded-2xl border border-border bg-card p-6 shadow-[var(--shadow-soft)] transition-shadow duration-300 hover:shadow-[var(--shadow-lift)]"
+              className="reveal flex flex-col rounded-2xl border border-border bg-warm-white/70 p-6 transition-shadow duration-300 hover:shadow-[var(--shadow-soft)]"
             >
               <p className="eyebrow">
 
                 {CATEGORIES.find((c) => c.id === p.category)?.label}
               </p>
-              <h3 className="mt-2 text-xl leading-snug">{p.title}</h3>
+              <h3 className="mt-2 text-lg font-medium leading-snug">{p.title}</h3>
               <p className="mt-3 flex-1 text-sm leading-relaxed text-muted-foreground">
                 {p.description}
               </p>
-              <p className="mt-4 text-xs text-muted-foreground">
+              <p className="mt-4 text-xs italic text-muted-foreground">
                 A indicação depende de avaliação médica.
               </p>
               {p.provisional && (
@@ -419,6 +435,7 @@ export function HowItWorks() {
         <SectionHeading
           eyebrow="Como funciona"
           title="Do primeiro contato ao cuidado individualizado"
+          centered
         />
 
         <ol className="mt-12 grid gap-8 md:grid-cols-2 lg:grid-cols-4">
@@ -446,6 +463,7 @@ export function Testimonials() {
         <SectionHeading
           eyebrow="Depoimentos"
           title="Experiências de quem é atendido na clínica"
+          centered
         />
         <div className="mt-6 flex items-start gap-3 rounded-xl border border-nude/60 bg-blush/30 px-4 py-3 text-sm text-foreground">
           <TriangleAlert className="mt-0.5 size-4 shrink-0 text-nude-foreground" aria-hidden="true" />
@@ -496,9 +514,9 @@ export function Testimonials() {
 export function Faq() {
   return (
     <section className="border-y border-border bg-card py-20 lg:py-24">
-      <div className="container-page grid gap-10 lg:grid-cols-[0.8fr_1.2fr]">
-        <SectionHeading eyebrow="Perguntas frequentes" title="Dúvidas comuns" />
-        <Accordion type="single" collapsible className="w-full">
+      <div className="container-page">
+        <SectionHeading eyebrow="Perguntas frequentes" title="Dúvidas comuns" centered />
+        <Accordion type="single" collapsible className="mx-auto mt-12 w-full max-w-3xl">
           {FAQ.map((item, i) => (
             <AccordionItem key={item.q} value={`faq-${i}`}>
               <AccordionTrigger className="text-left text-base">{item.q}</AccordionTrigger>

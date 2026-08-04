@@ -7,7 +7,7 @@
 /*
  * SG Dermatologia — sistema de design
  * Paleta: off-white, bege claro, nude terroso, rosa suave, branco quente.
- * Tipografia: Cormorant Garamond (títulos) + Manrope (texto).
+ * Tipografia: Playfair Display (títulos) + Manrope (texto).
  */
 
 @theme inline {
@@ -43,7 +43,7 @@
   --color-blush: var(--blush);
   --color-sand: var(--sand);
   --color-warm-white: var(--warm-white);
-  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-display: "Playfair Display", Georgia, serif;
   --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
   --shadow-soft: 0 1px 2px oklch(0.226 0.008 55 / 0.04), 0 18px 50px -30px oklch(0.226 0.008 55 / 0.18);
   --shadow-lift: 0 2px 4px oklch(0.226 0.008 55 / 0.05), 0 28px 60px -32px oklch(0.226 0.008 55 / 0.25);
@@ -90,12 +90,17 @@
   }
 
   h1,
-  h2,
+  h2 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    letter-spacing: -0.015em;
+  }
+
   h3,
   h4 {
-    font-family: var(--font-display);
-    font-weight: 400;
-    letter-spacing: -0.01em;
+    font-family: var(--font-sans);
+    font-weight: 500;
+    letter-spacing: 0;
   }
 
   [data-slot="button"] {
