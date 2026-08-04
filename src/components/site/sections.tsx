@@ -70,9 +70,12 @@ function SectionHeading({
 }) {
   return (
     <div className={cn("max-w-2xl", className)}>
-      <p className="eyebrow">{eyebrow}</p>
-      <h2 className="mt-4 text-3xl leading-tight sm:text-4xl">{title}</h2>
-      {text && <p className="mt-4 text-base leading-relaxed text-muted-foreground">{text}</p>}
+      <p className="flex items-center gap-3 eyebrow">
+        <span className="h-px w-8 bg-nude" aria-hidden="true" />
+        {eyebrow}
+      </p>
+      <h2 className="mt-5 text-4xl leading-[1.1] sm:text-5xl">{title}</h2>
+      {text && <p className="mt-5 text-base leading-relaxed text-muted-foreground">{text}</p>}
     </div>
   );
 }
