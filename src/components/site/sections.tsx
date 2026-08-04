@@ -153,7 +153,7 @@ export function Hero() {
             className="aspect-4/5 w-full rounded-3xl object-cover shadow-[var(--shadow-lift)]"
           />
           <figcaption className="absolute left-4 top-4 rounded-full bg-nude/90 px-3 py-1.5 text-xs text-warm-white">
-            📸 Foto oficial — substituir
+            Foto oficial — substituir
           </figcaption>
 
           <div className="absolute -bottom-6 left-0 max-w-[15rem] rounded-2xl border border-border bg-card p-5 shadow-[var(--shadow-lift)] sm:-left-6">
