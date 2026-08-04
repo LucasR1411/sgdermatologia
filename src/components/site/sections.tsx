@@ -85,21 +85,29 @@ function PlaceholderNote({ children }: { children: string }) {
 export function Hero() {
   const { open } = useLeadDialog();
   return (
-    <section id="inicio" className="pt-28 pb-16 lg:pt-36 lg:pb-24">
-      <div className="container-page grid items-center gap-12 lg:grid-cols-[1.05fr_1fr] lg:gap-16">
+    <section id="inicio" className="relative overflow-hidden pt-28 pb-16 lg:pt-40 lg:pb-28">
+      <div
+        aria-hidden="true"
+        className="absolute inset-y-0 right-0 hidden w-[46%] bg-secondary/45 lg:block"
+        style={{ clipPath: "polygon(14% 0, 100% 0, 100% 100%, 0 100%)" }}
+      />
+      <div className="container-page relative grid items-center gap-12 lg:grid-cols-[1fr_1fr] lg:gap-16">
         <div className="reveal">
-          <p className="eyebrow">Dermatologia em Manaus</p>
-          <h1 className="mt-5 text-4xl leading-[1.1] sm:text-5xl lg:text-6xl">
+          <p className="flex items-center gap-3 eyebrow">
+            <span className="h-px w-8 bg-nude" aria-hidden="true" />
+            Cristal Office Tower · Manaus, Amazonas
+          </p>
+          <h1 className="mt-6 font-display text-[2.75rem] leading-[1.05] sm:text-6xl lg:text-[4.25rem]">
             Dermatologia com cuidado individual em cada detalhe.
           </h1>
-          <p className="mt-6 max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg">
+          <p className="mt-7 max-w-lg text-base leading-relaxed text-muted-foreground sm:text-lg">
             Na SG Dermatologia, ciência, escuta e atendimento personalizado se unem para
             cuidar da saúde, da beleza e do bem-estar da sua pele.
           </p>
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+          <div className="mt-9 flex flex-col gap-3 sm:flex-row">
             <Button
               size="lg"
-              className="min-h-12"
+              className="min-h-13 rounded-full px-7"
               onClick={() => {
                 track("hero_cta_click", { cta: "avaliacao" });
                 open({ source: "hero" });
@@ -110,29 +118,27 @@ export function Hero() {
             <Button
               size="lg"
               variant="outline"
-              className="min-h-12"
+              className="min-h-13 rounded-full px-7"
               asChild
               onClick={() => track("hero_cta_click", { cta: "procedimentos" })}
             >
-              <a href="#procedimentos">
-                Conheça nossos procedimentos
-                <ArrowRight className="size-4" aria-hidden="true" />
-              </a>
+              <a href="#procedimentos">Conheça nossos procedimentos</a>
             </Button>
           </div>
 
-          <dl className="mt-10 grid gap-x-8 gap-y-3 border-t border-border pt-6 text-sm sm:grid-cols-3">
-            {[
-              ["Atendimento", "Personalizado"],
-              ["Edifício", "Cristal Office Tower"],
-              ["Cidade", "Manaus, Amazonas"],
-            ].map(([label, value]) => (
-              <div key={label}>
-                <dt className="eyebrow">{label}</dt>
-                <dd className="mt-1 text-foreground">{value}</dd>
-              </div>
-            ))}
-          </dl>
+          <ul className="mt-12 flex flex-wrap gap-x-8 gap-y-3 text-sm text-muted-foreground">
+            {["Atendimento personalizado", "Cristal Office Tower", "Manaus, Amazonas"].map(
+              (item) => (
+                <li key={item} className="flex items-center gap-2">
+                  <span
+                    className="size-1.5 shrink-0 rounded-full bg-nude"
+                    aria-hidden="true"
+                  />
+                  {item}
+                </li>
+              ),
+            )}
+          </ul>
         </div>
 
         <figure className="relative">
@@ -143,15 +149,24 @@ export function Hero() {
             height={1600}
             className="aspect-4/5 w-full rounded-3xl object-cover shadow-[var(--shadow-lift)]"
           />
-          <figcaption className="mt-3 text-xs text-muted-foreground">
-            [PLACEHOLDER — inserir fotografia oficial da clínica ou dos dois
-            profissionais]
+          <figcaption className="absolute left-4 top-4 rounded-full bg-nude/90 px-3 py-1.5 text-xs text-warm-white">
+            Foto oficial — substituir
           </figcaption>
+          <div className="absolute -bottom-6 left-0 max-w-[15rem] rounded-2xl border border-border bg-card p-5 shadow-[var(--shadow-lift)] sm:-left-6">
+            <span className="grid size-8 place-items-center rounded-full bg-blush/60">
+              <Sparkles className="size-4 text-nude-foreground" aria-hidden="true" />
+            </span>
+            <p className="mt-3 text-sm leading-snug text-foreground">
+              Avaliação médica individual
+            </p>
+            <p className="mt-1 text-xs text-muted-foreground">Em cada procedimento</p>
+          </div>
         </figure>
       </div>
     </section>
   );
 }
+
 
 const DIFF_ICONS = [UserRound, ClipboardCheck, ShieldCheck, Leaf, MapPin];
 
