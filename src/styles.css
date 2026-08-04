@@ -116,20 +116,14 @@
 
 @utility section-y {
   padding-block: 5rem;
-}
-
-@media (min-width: 1024px) {
-  .section-y {
+  @variant lg {
     padding-block: 7rem;
   }
 }
 
 @utility section-y-sm {
   padding-block: 3.5rem;
-}
-
-@media (min-width: 1024px) {
-  .section-y-sm {
+  @variant lg {
     padding-block: 4.5rem;
   }
 }
@@ -137,12 +131,14 @@
 @utility heading-lg {
   font-size: 2.25rem;
   line-height: 1.1;
-}
-
-@media (min-width: 640px) {
-  .heading-lg {
+  @variant sm {
     font-size: 3rem;
   }
+}
+
+@utility heading-md {
+  font-size: 1.5rem;
+  line-height: 1.25;
 }
 
 @utility surface-card {
