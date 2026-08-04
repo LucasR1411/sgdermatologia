@@ -11,6 +11,8 @@ import {
   ShieldCheck,
   Sparkles,
   Star,
+  TriangleAlert,
+
   UserRound,
 } from "lucide-react";
 
