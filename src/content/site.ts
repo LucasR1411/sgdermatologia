@@ -46,57 +46,59 @@ export const PROCEDURES: Procedure[] = [
     title: "Acne",
     category: "clinica",
     description:
-      "Avaliação das lesões e do histórico da pele para definir um plano de acompanhamento individual.",
+      "Avaliação e tratamento individualizado das diferentes formas de acne, com protocolos adequados a cada perfil de pele.",
     provisional: true,
   },
   {
     title: "Melasma",
     category: "clinica",
     description:
-      "Investigação dos fatores envolvidos nas manchas e orientações de cuidado e fotoproteção.",
+      "Acompanhamento especializado para manchas de origem hormonal, com abordagem baseada no histórico de cada paciente.",
     provisional: true,
   },
   {
     title: "Rosácea",
     category: "clinica",
     description:
-      "Análise dos sinais na pele e dos gatilhos individuais para um plano de cuidado contínuo.",
+      "Diagnóstico e manejo clínico da rosácea, com orientações para controle dos fatores desencadeantes.",
     provisional: true,
   },
   {
     title: "Dermatites",
     category: "clinica",
     description:
-      "Avaliação clínica das alterações de pele com orientações de cuidado diário.",
+      "Avaliação e tratamento das diversas formas de dermatite, com enfoque na melhora da qualidade de vida.",
     provisional: true,
   },
   {
     title: "Queda de cabelo",
     category: "clinica",
     description:
-      "Investigação clínica da queda com avaliação do couro cabeludo e do histórico do paciente.",
+      "Investigação das causas da queda capilar e elaboração de plano terapêutico individual.",
     provisional: true,
   },
   {
     title: "Alterações nas unhas",
     category: "clinica",
-    description: "Avaliação de alterações de cor, forma e textura das unhas.",
+    description:
+      "Diagnóstico e tratamento de alterações ungueais de origem infecciosa, inflamatória ou sistêmica.",
     provisional: true,
   },
   {
     title: "Avaliação de pintas e lesões",
     category: "clinica",
     description:
-      "Exame clínico das lesões de pele com orientação sobre acompanhamento periódico.",
+      "Dermatoscopia e acompanhamento de lesões pigmentadas para rastreamento precoce.",
     provisional: true,
   },
   {
     title: "Doenças do couro cabeludo",
     category: "clinica",
     description:
-      "Avaliação de descamação, coceira e outras alterações do couro cabeludo.",
+      "Avaliação e tratamento de condições que afetam o couro cabeludo, como seborreia e psoríase.",
     provisional: true,
   },
+
   {
     title: "Toxina botulínica",
     category: "estetica",
