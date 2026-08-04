@@ -584,7 +584,8 @@ export function FinalCta() {
   return (
     <section className="border-t border-border bg-secondary py-20 lg:py-28">
       <div className="container-page max-w-3xl text-center">
-        <h2 className="text-3xl leading-tight sm:text-4xl">
+        <p className="eyebrow">SG Dermatologia</p>
+        <h2 className="mt-4 font-display text-3xl leading-tight sm:text-5xl">
           Sua pele merece um cuidado atento, seguro e individualizado.
         </h2>
         <p className="mt-5 text-base leading-relaxed text-muted-foreground">
@@ -592,12 +593,13 @@ export function FinalCta() {
         </p>
         <Button
           size="lg"
-          className="mt-8 min-h-12"
+          className="mt-8 min-h-13 rounded-full px-7"
           onClick={() => open({ source: "cta_final" })}
         >
           Quero falar com a SG Dermatologia
         </Button>
       </div>
+
     </section>
   );
 }
