@@ -238,6 +238,16 @@ export function Procedures() {
           ))}
         </div>
 
+        <div className="mt-6 flex items-start gap-3 rounded-xl border border-nude/60 bg-blush/30 px-4 py-3 text-sm text-foreground">
+          <TriangleAlert className="mt-0.5 size-4 shrink-0 text-nude-foreground" aria-hidden="true" />
+          <p>
+            <strong className="font-semibold">Conteúdo provisório.</strong> Todos os
+            procedimentos listados aguardam validação da clínica antes da publicação.
+          </p>
+        </div>
+
+
+
         <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {list.map((p) => (
             <article
