@@ -52,6 +52,7 @@ import {
 } from "@/content/site";
 
 import heroImage from "@/assets/hero-clinic.jpg";
+import heroPatientImage from "@/assets/hero-patient.jpg";
 import receptionImage from "@/assets/exp-reception.jpg";
 import roomImage from "@/assets/exp-room.jpg";
 import facadeImage from "@/assets/facade.jpg";
