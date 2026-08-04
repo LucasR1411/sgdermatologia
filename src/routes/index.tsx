@@ -1,24 +1,96 @@
 import { createFileRoute } from "@tanstack/react-router";
 
-// No head() here: the home route inherits title/description/og/twitter from
-// __root.tsx, and ships no og:image so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
+import { LeadDialogProvider } from "@/components/lead-dialog";
+import { SiteHeader } from "@/components/site/header";
+import { SiteFooter } from "@/components/site/footer";
+import { MobileCta } from "@/components/site/mobile-cta";
+import { CookieBanner } from "@/components/site/cookie-banner";
+import {
+  Differentials,
+  Experience,
+  Faq,
+  FinalCta,
+  Hero,
+  HowItWorks,
+  Location,
+  Procedures,
+  Professionals,
+  Testimonials,
+} from "@/components/site/sections";
+import { CLINIC } from "@/content/site";
+
+const TITLE = "SG Dermatologia | Dermatologia em Manaus";
+const DESCRIPTION =
+  "Cuidado dermatológico individualizado, atendimento premium e localização no Cristal Office Tower, em Manaus. Fale com a equipe da SG Dermatologia.";
+
 export const Route = createFileRoute("/")({
-  component: Index,
+  head: () => ({
+    meta: [
+      { title: TITLE },
+      { name: "description", content: DESCRIPTION },
+      { property: "og:title", content: TITLE },
+      { property: "og:description", content: DESCRIPTION },
+      { property: "og:type", content: "website" },
+      { property: "og:url", content: "/" },
+      { property: "og:locale", content: "pt_BR" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+    links: [{ rel: "canonical", href: "/" }],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "MedicalClinic",
+          name: CLINIC.name,
+          legalName: CLINIC.legalName,
+          medicalSpecialty: "Dermatology",
+          description: DESCRIPTION,
+          address: {
+            "@type": "PostalAddress",
+            streetAddress: `${CLINIC.address.street}, ${CLINIC.address.complement}`,
+            addressLocality: CLINIC.address.city,
+            addressRegion: CLINIC.address.state,
+            addressCountry: CLINIC.address.country,
+          },
+          openingHoursSpecification: [
+            {
+              "@type": "OpeningHoursSpecification",
+              dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+              closes: "18:00",
+            },
+            {
+              "@type": "OpeningHoursSpecification",
+              dayOfWeek: ["Saturday"],
+              closes: "12:00",
+            },
+          ],
+        }),
+      },
+    ],
+  }),
+  component: Home,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
-function Index() {
+function Home() {
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
+    <LeadDialogProvider>
+      <SiteHeader />
+      <main>
+        <Hero />
+        <Differentials />
+        <Procedures />
+        <Professionals />
+        <Experience />
+        <HowItWorks />
+        <Testimonials />
+        <Faq />
+        <Location />
+        <FinalCta />
+      </main>
+      <SiteFooter />
+      <MobileCta />
+      <CookieBanner />
+    </LeadDialogProvider>
   );
 }
