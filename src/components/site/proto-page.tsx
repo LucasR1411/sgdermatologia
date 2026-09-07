@@ -166,21 +166,46 @@ const FAQ_ITEMS = [
   },
 ];
 
+const REDUCED = () =>
+  typeof window !== "undefined" &&
+  window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+
 function useReveal(key?: unknown) {
   useEffect(() => {
-    const els = document.querySelectorAll(".proto .reveal:not(.visible)");
+    const els = Array.from(
+      document.querySelectorAll<HTMLElement>(".proto .reveal:not(.visible)"),
+    );
+    if (REDUCED()) {
+      els.forEach((el) => el.classList.add("visible"));
+      return;
+    }
+    // stagger siblings that share a parent (Apple-like sequential entrance)
+    const seen = new Map<Element, number>();
+    els.forEach((el) => {
+      if (el.style.transitionDelay) return;
+      const parent = el.parentElement;
+      if (!parent) return;
+      const i = seen.get(parent) ?? 0;
+      seen.set(parent, i + 1);
+      if (i > 0) el.style.setProperty("--rd", `${Math.min(i * 90, 540)}ms`);
+    });
     const io = new IntersectionObserver(
       (entries) => {
         entries.forEach((e) => {
-          if (e.isIntersecting) e.target.classList.add("visible");
+          if (e.isIntersecting) {
+            e.target.classList.add("visible");
+            io.unobserve(e.target);
+          }
         });
       },
-      { threshold: 0.12 },
+      { threshold: 0.08, rootMargin: "0px 0px -6% 0px" },
     );
     els.forEach((el) => io.observe(el));
     return () => io.disconnect();
   }, [key]);
 }
+
+
 
 
 export function ProtoPage() {
@@ -202,15 +227,20 @@ export function ProtoPage() {
   useReveal(area);
 
   useEffect(() => {
-    const onScroll = () => {
-      const max = document.documentElement.scrollHeight - window.innerHeight;
+    const reduced = REDUCED();
+    let raf = 0;
+    const run = () => {
+      raf = 0;
+      const vh = window.innerHeight;
+      const max = document.documentElement.scrollHeight - vh;
       setProgress(max > 0 ? (window.scrollY / max) * 100 : 0);
+      if (reduced) return;
       setHeroY(Math.min(window.scrollY * 0.16, 120));
 
       const el = storyRef.current;
       if (el) {
         const r = el.getBoundingClientRect();
-        const total = el.offsetHeight - window.innerHeight;
+        const total = el.offsetHeight - vh;
         const passed = Math.min(Math.max(-r.top, 0), total);
         const p = total > 0 ? passed / total : 0;
         setStoryIdx(Math.min(STORY.length - 1, Math.floor(p * STORY.length)));
@@ -218,18 +248,41 @@ export function ProtoPage() {
         setStoryShift((p - 0.5) * 18);
       }
 
-      document.querySelectorAll<HTMLImageElement>(".proto img[data-plx]").forEach((img) => {
+      // parallax: images drift slowly inside their frame while in view
+      document.querySelectorAll<HTMLElement>(".proto [data-plx]").forEach((img) => {
         const host = img.parentElement;
         if (!host) return;
         const r = host.getBoundingClientRect();
-        const p = Math.min(Math.max((window.innerHeight - r.top) / (window.innerHeight + r.height), 0), 1);
-        img.style.transform = `scale(1.14) translateY(${(p - 0.5) * 34}px)`;
+        if (r.bottom < -200 || r.top > vh + 200) return;
+        const strength = Number(img.dataset["plx"]) || 34;
+        const p = Math.min(Math.max((vh - r.top) / (vh + r.height), 0), 1);
+        img.style.transform = `scale(1.14) translateY(${(p - 0.5) * strength}px)`;
+      });
+
+      // scroll-linked zoom for full-bleed media (Apple product-page feel)
+      document.querySelectorAll<HTMLElement>(".proto [data-zoom]").forEach((img) => {
+        const host = img.parentElement;
+        if (!host) return;
+        const r = host.getBoundingClientRect();
+        if (r.bottom < -200 || r.top > vh + 200) return;
+        const p = Math.min(Math.max((vh - r.top) / (vh + r.height), 0), 1);
+        const amt = Number(img.dataset["zoom"]) || 0.12;
+        img.style.transform = `scale(${1.02 + p * amt}) translateY(${(p - 0.5) * -18}px)`;
       });
     };
-    onScroll();
+    const onScroll = () => {
+      if (!raf) raf = requestAnimationFrame(run);
+    };
+    run();
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    window.addEventListener("resize", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+      if (raf) cancelAnimationFrame(raf);
+    };
   }, []);
+
 
   useEffect(() => {
     document.body.classList.toggle("menu-open", menuOpen);
@@ -620,7 +673,7 @@ export function ProtoPage() {
 
         <section className="clinic" id="clinica">
           <div className="clinic-stage">
-            <img src={IMG.clinic} alt="Ambiente clínico moderno — imagem de referência" />
+            <img src={IMG.clinic} alt="Ambiente clínico moderno — imagem de referência" data-zoom="0.16" />
             <div className="clinic-copy reveal">
               <div className="eyebrow">A clínica</div>
               <h2>Um espaço preparado para consulta, avaliação e acompanhamento.</h2>
@@ -632,16 +685,16 @@ export function ProtoPage() {
             </div>
           </div>
           <div className="gallery-rail" aria-label="Galeria da clínica">
-            <div className="gallery-card">
-              <img src={IMG.g1} alt="Recepção — referência" />
+            <div className="gallery-card reveal">
+              <img src={IMG.g1} alt="Recepção — referência" data-plx="26" />
               <span className="gallery-label">Recepção · foto oficial a inserir</span>
             </div>
-            <div className="gallery-card small">
-              <img src={IMG.g2} alt="Consultório — referência" />
+            <div className="gallery-card small reveal">
+              <img src={IMG.g2} alt="Consultório — referência" data-plx="26" />
               <span className="gallery-label">Consultório</span>
             </div>
-            <div className="gallery-card">
-              <img src={IMG.g3} alt="Detalhe do ambiente clínico — referência" />
+            <div className="gallery-card reveal">
+              <img src={IMG.g3} alt="Detalhe do ambiente clínico — referência" data-plx="26" />
               <span className="gallery-label">Detalhes do ambiente</span>
             </div>
           </div>
@@ -675,7 +728,7 @@ export function ProtoPage() {
                   t: "“Gostei principalmente do acompanhamento e do cuidado em ajustar as orientações à minha rotina.”",
                 },
               ].map((q) => (
-                <article key={q.i} className="quote-card">
+                <article key={q.i} className="quote-card reveal">
                   <div className="stars">★★★★★</div>
                   <blockquote>{q.t}</blockquote>
                   <div className="quote-person">
@@ -732,7 +785,7 @@ export function ProtoPage() {
             </div>
             <div className="faq-list">
               {FAQ_ITEMS.map((f, i) => (
-                <div key={f.q} className={`faq-item${faqOpen === i ? " open" : ""}`}>
+                <div key={f.q} className={`faq-item reveal${faqOpen === i ? " open" : ""}`}>
                   <button
                     className="faq-q"
                     aria-expanded={faqOpen === i}
@@ -784,7 +837,7 @@ export function ProtoPage() {
               </div>
             </div>
             <div className="location-map">
-              <img src={IMG.map} alt="Mapa da localização da clínica" />
+              <img src={IMG.map} alt="Mapa da localização da clínica" data-plx="22" />
               <div className="map-pin">SG</div>
             </div>
           </div>
