@@ -321,12 +321,12 @@ export function ProtoPage() {
           <div className="intro-inner reveal">
             <div className="kicker">SG Dermatologia</div>
             <h2>
-              Não existe pele igual. <span>Por isso, o cuidado também não pode ser.</span>
+              Antes de tratar, <span>é preciso compreender.</span>
             </h2>
             <p>
-              A avaliação parte da sua história, características da pele e objetivos. A
-              partir daí, construímos um plano de cuidado individual, com indicação médica
-              criteriosa e acompanhamento próximo.
+              A consulta dermatológica parte da história clínica, dos sintomas e do exame da
+              pele, cabelos e unhas. A partir dessa avaliação, o médico orienta investigação,
+              diagnóstico, tratamento e acompanhamento quando necessário.
             </p>
           </div>
         </section>
