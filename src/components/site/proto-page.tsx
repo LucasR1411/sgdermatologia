@@ -26,10 +26,10 @@ const IMG = {
   doctor2: U("1594824476967-48c8b964273f", 1200),
   after: U("1488426862026-3ee34a7d66df", 1400),
   before: U("1488426862026-3ee34a7d66df", 1400, "&sat=-70"),
-  clinic: U("1629909613654-28e377c37b09", 2200),
-  g1: U("1519494026892-80bbd2d6fd0d", 1500),
-  g2: U("1584982751601-97dcc096659c", 1200),
-  g3: U("1512678080530-7760d81faba6", 1500),
+  clinic: clinicaRecepcao.url,
+  g1: clinicaRecepcaoEquipe.url,
+  g2: clinicaConsultorio.url,
+  g3: clinicaSalaProcedimentos.url,
   map: U("1524661135-423995f22d0b", 1600),
 } as const;
 
