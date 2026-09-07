@@ -728,7 +728,7 @@ export function ProtoPage() {
                   t: "“Gostei principalmente do acompanhamento e do cuidado em ajustar as orientações à minha rotina.”",
                 },
               ].map((q) => (
-                <article key={q.i} className="quote-card">
+                <article key={q.i} className="quote-card reveal">
                   <div className="stars">★★★★★</div>
                   <blockquote>{q.t}</blockquote>
                   <div className="quote-person">
@@ -785,7 +785,7 @@ export function ProtoPage() {
             </div>
             <div className="faq-list">
               {FAQ_ITEMS.map((f, i) => (
-                <div key={f.q} className={`faq-item${faqOpen === i ? " open" : ""}`}>
+                <div key={f.q} className={`faq-item reveal${faqOpen === i ? " open" : ""}`}>
                   <button
                     className="faq-q"
                     aria-expanded={faqOpen === i}
