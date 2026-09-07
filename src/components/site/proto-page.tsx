@@ -217,6 +217,14 @@ export function ProtoPage() {
         setStoryScale(1.12 + p * 0.08);
         setStoryShift((p - 0.5) * 18);
       }
+
+      document.querySelectorAll<HTMLImageElement>(".proto img[data-plx]").forEach((img) => {
+        const host = img.parentElement;
+        if (!host) return;
+        const r = host.getBoundingClientRect();
+        const p = Math.min(Math.max((window.innerHeight - r.top) / (window.innerHeight + r.height), 0), 1);
+        img.style.transform = `scale(1.14) translateY(${(p - 0.5) * 34}px)`;
+      });
     };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
@@ -368,45 +376,66 @@ export function ProtoPage() {
               </p>
             </div>
 
-            <article className="doctor-feature reveal">
-              <div className="doctor-photo">
-                <img src={IMG.doctor1} alt="Dr. Sidharta Gadelha — dermatologista" />
-              </div>
-              <div className="doctor-info">
-                <div className="doctor-number">Coordenador de Tricologia · FMT-HVD</div>
-                <div>
-                  <h3>
-                    Dr. Sidharta
-                    <br />
-                    Gadelha
-                  </h3>
-                  <div className="doctor-role">Dermatologista · CRM-AM 9328 · RQE 5425</div>
-                  <p className="doctor-bio">
-                    Coordenador de Tricologia do FMT-HVD. Atuação em dermatologia clínica
-                    e capilar, com foco em diagnóstico e acompanhamento individualizado.
-                  </p>
-                  <div className="doctor-tags">
-                    <span>Dermatologia clínica</span>
-                    <span>Tricologia</span>
-                    <span>Dermatologia capilar</span>
-                    <span>Dermatoscopia</span>
+            <div className="doctors-grid">
+              {[
+                {
+                  img: IMG.doctor1,
+                  alt: "Dr. Sidharta Gadelha — dermatologista",
+                  overline: "Coordenador de Tricologia · FMT-HVD",
+                  name: (
+                    <>
+                      Dr. Sidharta
+                      <br />
+                      Gadelha
+                    </>
+                  ),
+                  role: "Dermatologista · CRM-AM 9328 · RQE 5425",
+                  bio: "Coordenador de Tricologia do FMT-HVD. Atuação em dermatologia clínica e capilar, com foco em diagnóstico e acompanhamento individualizado.",
+                  tags: ["Dermatologia clínica", "Tricologia", "Dermatologia capilar", "Dermatoscopia"],
+                  source: "profissional_1",
+                  cta: "Agendar com este especialista",
+                },
+                {
+                  img: IMG.doctor2,
+                  alt: "Dra. Gabriela Dutra — dermatologista",
+                  overline: "Coord. Dermatologia · Hospital Delphina",
+                  name: (
+                    <>
+                      Dra. Gabriela
+                      <br />
+                      Dutra
+                    </>
+                  ),
+                  role: "Dermatologista · RQE 5026 · Preceptora FMT · SBD",
+                  bio: "Coordenadora de Dermatologia do Hospital Delphina e preceptora na FMT, com dedicação à dermatologia clínica e à formação médica.",
+                  tags: ["Dermatologia clínica", "Dermatologia estética", "Dermatoscopia", "Docência médica"],
+                  source: "profissional_2",
+                  cta: "Agendar com esta especialista",
+                },
+              ].map((d, i) => (
+                <article className="doctor-eq reveal" key={d.source} style={{ transitionDelay: `${i * 0.12}s` }}>
+                  <div className="doctor-eq-photo">
+                    <img src={d.img} alt={d.alt} data-plx />
                   </div>
-                </div>
-                <button className="doctor-link" onClick={() => open({ source: "profissional_1" })}>
-                  <b>Agendar com este especialista</b>
-                  <i>→</i>
-                </button>
-              </div>
-            </article>
-
-            <div className="doctor-secondary single">
-              <article className="doctor-card reveal">
-                <img src={IMG.doctor2} alt="Dra. Gabriela Dutra — dermatologista" />
-                <div className="doctor-card-copy">
-                  <h3>Dra. Gabriela Dutra</h3>
-                  <p>Dermatologista · RQE 5026 · Coord. Dermato Hosp. Delphina · Preceptora FMT</p>
-                </div>
-              </article>
+                  <div className="doctor-eq-info">
+                    <div className="doctor-number">{d.overline}</div>
+                    <div>
+                      <h3>{d.name}</h3>
+                      <div className="doctor-role">{d.role}</div>
+                      <p className="doctor-bio">{d.bio}</p>
+                      <div className="doctor-tags">
+                        {d.tags.map((t) => (
+                          <span key={t}>{t}</span>
+                        ))}
+                      </div>
+                    </div>
+                    <button className="doctor-link" onClick={() => open({ source: d.source })}>
+                      <b>{d.cta}</b>
+                      <i>→</i>
+                    </button>
+                  </div>
+                </article>
+              ))}
             </div>
           </div>
         </section>
