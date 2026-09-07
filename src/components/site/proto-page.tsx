@@ -673,7 +673,7 @@ export function ProtoPage() {
 
         <section className="clinic" id="clinica">
           <div className="clinic-stage">
-            <img src={IMG.clinic} alt="Ambiente clínico moderno — imagem de referência" />
+            <img src={IMG.clinic} alt="Ambiente clínico moderno — imagem de referência" data-zoom="0.16" />
             <div className="clinic-copy reveal">
               <div className="eyebrow">A clínica</div>
               <h2>Um espaço preparado para consulta, avaliação e acompanhamento.</h2>
@@ -685,16 +685,16 @@ export function ProtoPage() {
             </div>
           </div>
           <div className="gallery-rail" aria-label="Galeria da clínica">
-            <div className="gallery-card">
-              <img src={IMG.g1} alt="Recepção — referência" />
+            <div className="gallery-card reveal">
+              <img src={IMG.g1} alt="Recepção — referência" data-plx="26" />
               <span className="gallery-label">Recepção · foto oficial a inserir</span>
             </div>
-            <div className="gallery-card small">
-              <img src={IMG.g2} alt="Consultório — referência" />
+            <div className="gallery-card small reveal">
+              <img src={IMG.g2} alt="Consultório — referência" data-plx="26" />
               <span className="gallery-label">Consultório</span>
             </div>
-            <div className="gallery-card">
-              <img src={IMG.g3} alt="Detalhe do ambiente clínico — referência" />
+            <div className="gallery-card reveal">
+              <img src={IMG.g3} alt="Detalhe do ambiente clínico — referência" data-plx="26" />
               <span className="gallery-label">Detalhes do ambiente</span>
             </div>
           </div>
@@ -837,7 +837,7 @@ export function ProtoPage() {
               </div>
             </div>
             <div className="location-map">
-              <img src={IMG.map} alt="Mapa da localização da clínica" />
+              <img src={IMG.map} alt="Mapa da localização da clínica" data-plx="22" />
               <div className="map-pin">SG</div>
             </div>
           </div>
