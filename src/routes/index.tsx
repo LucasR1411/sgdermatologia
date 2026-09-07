@@ -82,15 +82,19 @@ function Home() {
       <SiteHeader />
       <main>
         <Hero />
-        <Differentials />
-        <Procedures />
+        <Manifesto />
+        <Pillars />
+        <Areas />
+        <Dermatoscopy />
         <Professionals />
-        <Experience />
-        <HowItWorks />
+        <Results />
+        <Clinic />
+        <Journey />
         <Testimonials />
         <Faq />
         <Location />
         <FinalCta />
+
       </main>
       <SiteFooter />
       <MobileCta />
