@@ -6,17 +6,21 @@ import { SiteFooter } from "@/components/site/footer";
 import { MobileCta } from "@/components/site/mobile-cta";
 import { CookieBanner } from "@/components/site/cookie-banner";
 import {
-  Differentials,
-  Experience,
+  Areas,
+  Clinic,
+  Dermatoscopy,
   Faq,
   FinalCta,
   Hero,
-  HowItWorks,
+  Journey,
   Location,
-  Procedures,
+  Manifesto,
+  Pillars,
   Professionals,
+  Results,
   Testimonials,
 } from "@/components/site/sections";
+
 import { CLINIC } from "@/content/site";
 
 const TITLE = "SG Dermatologia | Dermatologia em Manaus";
