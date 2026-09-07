@@ -8,11 +8,13 @@ import { cn } from "@/lib/utils";
 
 const NAV = [
   { href: "#inicio", label: "Início" },
-  { href: "#procedimentos", label: "Procedimentos" },
+  { href: "#especialidades", label: "Especialidades" },
   { href: "#profissionais", label: "Profissionais" },
-  { href: "#a-clinica", label: "A clínica" },
+  { href: "#a-clinica", label: "A Clínica" },
+  { href: "#resultados", label: "Resultados" },
   { href: "#localizacao", label: "Localização" },
 ];
+
 
 export function SiteHeader() {
   const [scrolled, setScrolled] = useState(false);

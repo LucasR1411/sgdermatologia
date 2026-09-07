@@ -1,19 +1,19 @@
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import {
+  AnimatePresence,
+  motion,
+  useScroll,
+  useTransform,
+  type Variants,
+} from "motion/react";
+import {
+  ArrowLeft,
   ArrowRight,
-  ClipboardCheck,
-  Leaf,
   MapPin,
   MessageCircle,
   Navigation,
   Phone,
-  Quote,
-  ShieldCheck,
-  Sparkles,
-  Star,
   TriangleAlert,
-
-  UserRound,
 } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
@@ -23,231 +23,312 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
-import {
-  Carousel,
-  CarouselContent,
-  CarouselItem,
-  CarouselNext,
-  CarouselPrevious,
-} from "@/components/ui/carousel";
 import { useLeadDialog } from "@/components/lead-dialog";
 import { track } from "@/lib/analytics";
-import {
-  toWhatsAppNumber,
-  useProcedures,
-  useProfessionals,
-  useSiteSettings,
-} from "@/lib/settings";
+import { toWhatsAppNumber, useProfessionals, useSiteSettings } from "@/lib/settings";
 import { cn } from "@/lib/utils";
 import {
+  AREA_CONTENT,
+  CASES,
   CATEGORIES,
   CLINIC,
-  DIFFERENTIALS,
-  EXPERIENCE_POINTS,
   FAQ,
+  JOURNEY,
+  MANIFESTO_LINES,
+  MANIFESTO_STEPS,
   MAPS_QUERY,
-  STEPS,
+  PILLARS,
+  RESULTS_DISCLAIMER,
   TESTIMONIAL_PLACEHOLDERS,
   type ProcedureCategory,
 } from "@/content/site";
 
-import heroImage from "@/assets/hero-clinic.jpg";
-import heroPatientImage from "@/assets/hero-patient.jpg";
+import heroExam from "@/assets/med-hero-exam.jpg";
+import dermatoscopy from "@/assets/med-dermatoscopy.jpg";
+import scalpExam from "@/assets/med-scalp.jpg";
+import consultImage from "@/assets/med-consult.jpg";
+import aestheticImage from "@/assets/med-aesthetic.jpg";
+import equipmentImage from "@/assets/med-equipment.jpg";
 import receptionImage from "@/assets/exp-reception.jpg";
 import roomImage from "@/assets/exp-room.jpg";
 import facadeImage from "@/assets/facade.jpg";
 
-function SectionHeading({
-  eyebrow,
-  title,
-  text,
+const EASE = [0.16, 1, 0.3, 1] as const;
+
+const fadeUp: Variants = {
+  hidden: { opacity: 0, y: 32 },
+  show: { opacity: 1, y: 0, transition: { duration: 0.9, ease: EASE } },
+};
+
+function Reveal({
+  children,
+  delay = 0,
   className,
-  centered,
 }: {
-  eyebrow: string;
-  title: string;
-  text?: string;
+  children: React.ReactNode;
+  delay?: number;
   className?: string;
-  centered?: boolean;
 }) {
   return (
-    <div className={cn("max-w-2xl", centered && "mx-auto text-center", className)}>
-      <p className={cn("flex items-center gap-3 eyebrow", centered && "justify-center")}>
-        <span className="h-px w-8 bg-nude" aria-hidden="true" />
-        {eyebrow}
-        {centered && <span className="h-px w-8 bg-nude" aria-hidden="true" />}
-      </p>
-      <h2 className="mt-5 heading-lg">{title}</h2>
-      {text && (
-        <p
-          className={cn(
-            "mt-5 text-base leading-relaxed text-muted-foreground",
-            centered && "mx-auto",
-          )}
-        >
-          {text}
-        </p>
-      )}
-    </div>
+    <motion.div
+      className={className}
+      initial="hidden"
+      whileInView="show"
+      viewport={{ once: true, margin: "-12% 0px" }}
+      variants={fadeUp}
+      transition={{ delay }}
+    >
+      {children}
+    </motion.div>
   );
 }
 
-
-function PlaceholderNote({ children }: { children: string }) {
+function Eyebrow({ children, className }: { children: string; className?: string }) {
   return (
-    <p className="mt-3 rounded-md border border-dashed border-nude px-3 py-2 text-xs text-muted-foreground">
+    <p className={cn("flex items-center gap-3 eyebrow", className)}>
+      <span className="h-px w-8 bg-nude" aria-hidden="true" />
       {children}
     </p>
   );
 }
 
+function Note({ children }: { children: string }) {
+  return (
+    <p className="mt-4 flex items-start gap-2 rounded-xl border border-dashed border-nude/70 px-4 py-3 text-xs leading-relaxed text-muted-foreground">
+      <TriangleAlert className="mt-0.5 size-3.5 shrink-0 text-nude" aria-hidden="true" />
+      {children}
+    </p>
+  );
+}
+
+/* ============================== 1. HERO ============================== */
+
 export function Hero() {
   const { open } = useLeadDialog();
-  return (
-    <section id="inicio" className="relative overflow-hidden pt-28 pb-16 lg:pt-40 lg:pb-28">
-      <div
-        aria-hidden="true"
-        className="absolute inset-y-0 right-0 hidden w-[46%] bg-secondary/45 lg:block"
-        style={{ clipPath: "polygon(14% 0, 100% 0, 100% 100%, 0 100%)" }}
-      />
-      <div className="container-page relative grid items-center gap-12 lg:grid-cols-[1fr_1fr] lg:gap-16">
-        <div className="reveal">
-          <p className="flex items-center gap-3 eyebrow">
-            <span className="h-px w-8 bg-nude" aria-hidden="true" />
-            Cristal Office Tower · Manaus, Amazonas
-          </p>
-          <h1 className="mt-6 font-display text-[2.75rem] leading-[1.05] sm:text-6xl lg:text-[4.25rem]">
-            Dermatologia com cuidado individual em cada detalhe.
-          </h1>
-          <p className="mt-7 max-w-lg text-base leading-relaxed text-muted-foreground sm:text-lg">
-            Na SG Dermatologia, ciência, escuta e atendimento personalizado se unem para
-            cuidar da saúde, da beleza e do bem-estar da sua pele.
-          </p>
-          <div className="mt-9 flex flex-col gap-3 sm:flex-row">
-            <Button
-              size="lg"
-              className="min-h-13 rounded-full px-7"
-              onClick={() => {
-                track("hero_cta_click", { cta: "avaliacao" });
-                open({ source: "hero" });
-              }}
-            >
-              Quero agendar uma avaliação
-            </Button>
-            <Button
-              size="lg"
-              variant="outline"
-              className="min-h-13 rounded-full px-7"
-              asChild
-              onClick={() => track("hero_cta_click", { cta: "procedimentos" })}
-            >
-              <a href="#procedimentos">Conheça nossos procedimentos</a>
-            </Button>
-          </div>
+  const ref = useRef<HTMLElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: ref,
+    offset: ["start start", "end start"],
+  });
+  const scale = useTransform(scrollYProgress, [0, 1], [1, 1.08]);
+  const textY = useTransform(scrollYProgress, [0, 1], [0, -90]);
+  const textOpacity = useTransform(scrollYProgress, [0, 0.7], [1, 0]);
 
-          <ul className="mt-12 flex flex-wrap gap-x-8 gap-y-3 text-sm text-muted-foreground">
-            {["Atendimento personalizado", "Cristal Office Tower", "Manaus, Amazonas"].map(
-              (item) => (
-                <li key={item} className="flex items-center gap-2">
-                  <span
-                    className="size-1.5 shrink-0 rounded-full bg-nude"
-                    aria-hidden="true"
-                  />
-                  {item}
-                </li>
-              ),
-            )}
-          </ul>
+  return (
+    <section
+      id="inicio"
+      ref={ref}
+      className="relative flex min-h-[92svh] items-end overflow-hidden"
+    >
+      <motion.div style={{ scale }} className="absolute inset-0">
+        <img
+          src={heroExam}
+          alt="Dermatologista avaliando a pele do rosto de uma paciente durante consulta"
+          width={1600}
+          height={1104}
+          className="size-full object-cover object-[60%_center]"
+        />
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-gradient-to-r from-background via-background/85 to-background/10"
+        />
+      </motion.div>
+
+      <motion.div
+        style={{ y: textY, opacity: textOpacity }}
+        className="container-page relative pb-20 pt-36 lg:pb-28"
+      >
+        <motion.div initial="hidden" animate="show" variants={fadeUp}>
+          <Eyebrow>Dermatologia em Manaus</Eyebrow>
+        </motion.div>
+        <motion.h1
+          initial={{ opacity: 0, y: 34 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 1, ease: EASE, delay: 0.1 }}
+          className="mt-6 max-w-3xl font-display text-[2.6rem] leading-[1.04] sm:text-6xl lg:text-[4.5rem]"
+        >
+          Dermatologia com cuidado individual em cada detalhe.
+        </motion.h1>
+        <motion.p
+          initial={{ opacity: 0, y: 24 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 1, ease: EASE, delay: 0.25 }}
+          className="mt-7 max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg"
+        >
+          Ciência, escuta e acompanhamento individualizado para cuidar da saúde da sua
+          pele, cabelos e unhas em cada fase da vida.
+        </motion.p>
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.9, ease: EASE, delay: 0.4 }}
+          className="mt-10 flex flex-col gap-3 sm:flex-row"
+        >
+          <Button
+            size="lg"
+            className="min-h-13 px-8"
+            onClick={() => {
+              track("hero_cta_click", { cta: "consulta" });
+              open({ source: "hero" });
+            }}
+          >
+            Agendar uma consulta
+          </Button>
+          <Button size="lg" variant="outline" className="min-h-13 px-8" asChild>
+            <a href="#a-clinica">Conheça a SG</a>
+          </Button>
+        </motion.div>
+
+        <motion.p
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 1, delay: 0.6 }}
+          className="mt-12 flex items-center gap-2 text-sm text-muted-foreground"
+        >
+          <MapPin className="size-4 text-nude" aria-hidden="true" />
+          Cristal Office Tower · Manaus — Amazonas
+        </motion.p>
+      </motion.div>
+    </section>
+  );
+}
+
+/* ============================== 2. MANIFESTO ============================== */
+
+export function Manifesto() {
+  return (
+    <section className="bg-background py-28 lg:py-40">
+      <div className="container-page">
+        <Reveal>
+          <Eyebrow>Nosso jeito de cuidar</Eyebrow>
+        </Reveal>
+        <Reveal delay={0.1}>
+          <h2 className="mt-7 max-w-3xl font-display text-4xl leading-[1.06] sm:text-5xl lg:text-[3.75rem]">
+            Antes de tratar,
+            <br />é preciso entender.
+          </h2>
+        </Reveal>
+
+        <div className="mt-20 max-w-3xl space-y-8 lg:mt-28">
+          {MANIFESTO_LINES.map((line, i) => (
+            <Reveal key={line} delay={i * 0.05}>
+              <p className="font-display text-2xl leading-snug text-foreground sm:text-3xl lg:text-[2.5rem]">
+                {line}
+              </p>
+            </Reveal>
+          ))}
         </div>
 
-        <figure className="relative">
-          <img
-            src={heroPatientImage}
-            alt="Paciente aplicando creme dermatológico no rosto, com pele saudável"
-            width={1024}
-            height={1280}
-            className="aspect-4/5 w-full rounded-3xl object-cover shadow-[var(--shadow-lift)]"
-          />
-          <figcaption className="absolute left-4 top-4 rounded-full bg-nude/90 px-3 py-1.5 text-xs text-warm-white">
-            Foto oficial — substituir
-          </figcaption>
-
-          <div className="absolute -bottom-6 left-0 max-w-[15rem] rounded-2xl border border-border bg-card p-5 shadow-[var(--shadow-lift)] sm:-left-6">
-            <span className="grid size-8 place-items-center rounded-full bg-blush/60">
-              <Sparkles className="size-4 text-nude-foreground" aria-hidden="true" />
-            </span>
-            <p className="mt-3 text-sm leading-snug text-foreground">
-              Avaliação médica individual
-            </p>
-            <p className="mt-1 text-xs text-muted-foreground">Em cada procedimento</p>
-          </div>
-        </figure>
+        <div className="mt-20 flex flex-wrap gap-x-10 gap-y-4 border-t border-border pt-10 lg:mt-28">
+          {MANIFESTO_STEPS.map((step, i) => (
+            <Reveal key={step} delay={i * 0.08}>
+              <span className="font-display text-xl text-nude-foreground sm:text-2xl">
+                {step}
+              </span>
+            </Reveal>
+          ))}
+        </div>
       </div>
     </section>
   );
 }
 
+/* ============================== 3. PILARES (sticky) ============================== */
 
-const DIFF_ICONS = [UserRound, ClipboardCheck, ShieldCheck, Leaf, MapPin];
-
-export function Differentials() {
+export function Pillars() {
   return (
-    <section className="border-y border-border bg-card section-y-sm">
-      <div className="container-page grid gap-8 sm:grid-cols-2 lg:grid-cols-5">
-        {DIFFERENTIALS.map((item, i) => {
-          const Icon = DIFF_ICONS[i] ?? Sparkles;
-          return (
-            <div key={item.title} className="min-w-0">
-              <Icon className="size-5 text-nude" aria-hidden="true" strokeWidth={1.4} />
-              <h3 className="mt-4 text-lg leading-snug">{item.title}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                {item.text}
-              </p>
+    <section className="border-y border-border bg-secondary/40 py-24 lg:py-32">
+      <div className="container-page grid gap-14 lg:grid-cols-2 lg:gap-20">
+        <div className="lg:sticky lg:top-28 lg:self-start">
+          <Reveal>
+            <Eyebrow>Pilares do atendimento</Eyebrow>
+            <h2 className="mt-6 max-w-md font-display text-3xl leading-tight sm:text-4xl lg:text-5xl">
+              O cuidado acontece nos detalhes da consulta.
+            </h2>
+            <div className="mt-10 overflow-hidden rounded-3xl">
+              <img
+                src={consultImage}
+                alt="Dermatologista explicando o diagnóstico para um paciente"
+                loading="lazy"
+                width={1504}
+                height={1008}
+                className="aspect-4/3 w-full object-cover"
+              />
             </div>
-          );
-        })}
+          </Reveal>
+        </div>
+
+        <ol className="space-y-14 lg:space-y-20 lg:pt-6">
+          {PILLARS.map((pillar, i) => (
+            <Reveal key={pillar.title}>
+              <li className="border-t border-border pt-6">
+                <span className="font-display text-sm text-nude">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+                <h3 className="mt-3 text-xl font-medium leading-snug sm:text-2xl">
+                  {pillar.title}
+                </h3>
+                <p className="mt-3 max-w-md text-base leading-relaxed text-muted-foreground">
+                  {pillar.text}
+                </p>
+              </li>
+            </Reveal>
+          ))}
+        </ol>
       </div>
     </section>
   );
 }
 
-export function Procedures() {
+/* ============================== 4. ÁREAS DA DERMATOLOGIA ============================== */
+
+const AREA_IMAGES: Record<ProcedureCategory, { src: string; alt: string }> = {
+  clinica: {
+    src: dermatoscopy,
+    alt: "Dermatologista examinando uma pinta com dermatoscópio",
+  },
+  capilar: {
+    src: scalpExam,
+    alt: "Dermatologista examinando o couro cabeludo de um paciente com equipamento",
+  },
+  estetica: {
+    src: aestheticImage,
+    alt: "Avaliação clínica da pele do rosto com lâmpada de aumento",
+  },
+};
+
+export function Areas() {
   const { open } = useLeadDialog();
   const [active, setActive] = useState<ProcedureCategory>("clinica");
-  const seen = useRef<Set<string>>(new Set());
-
-  useEffect(() => {
-    if (!seen.current.has(active)) {
-      seen.current.add(active);
-      track("procedure_view", { category: active });
-    }
-  }, [active]);
-
-  const procedures = useProcedures();
-  const list = procedures.filter((p) => p.category === active);
+  const area = AREA_CONTENT[active];
+  const image = AREA_IMAGES[active];
 
   return (
-    <section id="procedimentos" className="section-y">
+    <section id="especialidades" className="bg-background py-24 lg:py-32">
       <div className="container-page">
-        <SectionHeading
-          eyebrow="Procedimentos"
-          title="Cuidado especializado para cada fase da sua pele"
-          text="Conheça as principais áreas de atendimento da SG Dermatologia. Cada indicação é realizada após avaliação individual, considerando as características e necessidades de cada paciente."
-        />
+        <Reveal>
+          <Eyebrow>Áreas da dermatologia</Eyebrow>
+          <h2 className="mt-6 max-w-2xl font-display text-3xl leading-tight sm:text-4xl lg:text-5xl">
+            Três frentes de atuação, uma mesma base médica.
+          </h2>
+        </Reveal>
 
         <div
           role="tablist"
-          aria-label="Categorias de procedimentos"
-          className="mt-10 flex flex-wrap gap-2"
+          aria-label="Áreas da dermatologia"
+          className="-mx-5 mt-10 flex gap-3 overflow-x-auto px-5 pb-2 [scrollbar-width:none] lg:mx-0 lg:flex-wrap lg:overflow-visible lg:px-0"
         >
           {CATEGORIES.map((cat) => (
             <button
               key={cat.id}
               role="tab"
               aria-selected={active === cat.id}
-              onClick={() => setActive(cat.id)}
+              onClick={() => {
+                setActive(cat.id);
+                track("procedure_view", { category: cat.id });
+              }}
               className={cn(
-                "min-h-11 rounded-full border px-5 text-sm transition-colors",
+                "min-h-14 shrink-0 rounded-full border px-7 text-sm whitespace-nowrap transition-all duration-500",
                 active === cat.id
                   ? "border-foreground bg-primary text-primary-foreground"
                   : "border-border bg-card text-muted-foreground hover:text-foreground",
@@ -258,110 +339,211 @@ export function Procedures() {
           ))}
         </div>
 
-        <div className="mt-6 flex items-start gap-3 rounded-xl border border-nude/60 bg-blush/30 px-4 py-3 text-sm text-foreground">
-          <TriangleAlert className="mt-0.5 size-4 shrink-0 text-nude-foreground" aria-hidden="true" />
-          <p>
-            <strong className="font-semibold">Conteúdo provisório.</strong> Todos os
-            procedimentos listados aguardam validação da clínica antes da publicação.
-          </p>
-        </div>
-
-
-
-        <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {list.map((p) => (
-            <article
-              key={p.title}
-              className="reveal flex flex-col surface-card surface-lift bg-warm-white/70 p-6"
-            >
-              <p className="eyebrow">
-
-                {CATEGORIES.find((c) => c.id === p.category)?.label}
-              </p>
-              <h3 className="mt-2 text-lg font-medium leading-snug">{p.title}</h3>
-              <p className="mt-3 flex-1 text-sm leading-relaxed text-muted-foreground">
-                {p.description}
-              </p>
-              <p className="mt-4 text-xs italic text-muted-foreground">
-                A indicação depende de avaliação médica.
-              </p>
-              {p.provisional && (
-                <p className="mt-2 text-xs text-nude-foreground/80">
-                  Conteúdo provisório — pendente de validação da clínica.
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={active}
+            initial={{ opacity: 0, y: 24 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -16 }}
+            transition={{ duration: 0.6, ease: EASE }}
+            className="mt-14"
+          >
+            <div className="grid gap-12 lg:grid-cols-2 lg:gap-16">
+              <div className="overflow-hidden rounded-3xl">
+                <img
+                  src={image.src}
+                  alt={image.alt}
+                  loading="lazy"
+                  width={1408}
+                  height={1200}
+                  className="aspect-4/5 w-full object-cover lg:aspect-3/4"
+                />
+              </div>
+              <div className="lg:pt-6">
+                <p className="eyebrow">{area.label}</p>
+                <h3 className="mt-5 font-display text-3xl leading-tight whitespace-pre-line sm:text-4xl">
+                  {area.headline}
+                </h3>
+                <p className="mt-6 max-w-md text-base leading-relaxed text-muted-foreground">
+                  {area.text}
                 </p>
-              )}
-              <Button
-                variant="outline"
-                className="mt-5 min-h-11"
-                onClick={() => {
-                  track("procedure_interest_click", { procedure: p.title });
-                  open({ procedure: p.title, source: "card_procedimento" });
-                }}
-              >
-                Tenho interesse
-              </Button>
-            </article>
-          ))}
-        </div>
+                <Button
+                  className="mt-8 min-h-12 px-7"
+                  onClick={() => open({ source: `area_${active}` })}
+                >
+                  Agendar uma consulta
+                </Button>
+              </div>
+            </div>
+
+            <ul className="mt-16 divide-y divide-border border-t border-border">
+              {area.topics.map((topic) => (
+                <li
+                  key={topic.title}
+                  className="grid gap-2 py-7 md:grid-cols-[minmax(0,18rem)_1fr_auto] md:items-center md:gap-8"
+                >
+                  <h4 className="font-display text-2xl leading-tight">{topic.title}</h4>
+                  <p className="text-sm leading-relaxed text-muted-foreground">
+                    {topic.text}
+                  </p>
+                  <Button
+                    variant="ghost"
+                    className="min-h-11 justify-self-start px-0 text-sm md:px-4"
+                    onClick={() => {
+                      track("procedure_interest_click", { procedure: topic.title });
+                      open({ procedure: topic.title, source: "area_topico" });
+                    }}
+                  >
+                    Saiba mais
+                    <ArrowRight className="size-4" aria-hidden="true" />
+                  </Button>
+                </li>
+              ))}
+            </ul>
+            <Note>
+              Conteúdo provisório. As áreas listadas aguardam validação da clínica antes
+              da publicação. Toda indicação depende de avaliação médica individual.
+            </Note>
+          </motion.div>
+        </AnimatePresence>
       </div>
     </section>
   );
 }
 
+/* ============================== 5. DERMATOSCOPIA ============================== */
+
+export function Dermatoscopy() {
+  const { open } = useLeadDialog();
+  const ref = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: ref,
+    offset: ["start end", "end start"],
+  });
+  const y = useTransform(scrollYProgress, [0, 1], ["-6%", "6%"]);
+  const scale = useTransform(scrollYProgress, [0, 1], [1.12, 1]);
+
+  return (
+    <section className="border-y border-border bg-secondary/40 py-24 lg:py-32">
+      <div className="container-page grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
+        <div ref={ref} className="overflow-hidden rounded-3xl">
+          <motion.img
+            style={{ y, scale }}
+            src={dermatoscopy}
+            alt="Mãos do dermatologista utilizando dermatoscópio na pele do paciente"
+            loading="lazy"
+            width={1408}
+            height={1200}
+            className="aspect-square w-full object-cover"
+          />
+        </div>
+        <Reveal>
+          <Eyebrow>Dermatoscopia</Eyebrow>
+          <h2 className="mt-6 font-display text-3xl leading-tight sm:text-4xl lg:text-5xl">
+            Um olhar atento
+            <br />
+            faz diferença.
+          </h2>
+          <p className="mt-6 max-w-md text-base leading-relaxed text-muted-foreground">
+            A avaliação dermatológica permite acompanhar pintas e outras alterações da
+            pele, auxiliando na identificação de sinais que merecem investigação.
+          </p>
+          <Button
+            className="mt-8 min-h-12 px-7"
+            onClick={() => open({ procedure: "Avaliação de pintas", source: "dermatoscopia" })}
+          >
+            Agendar avaliação
+          </Button>
+        </Reveal>
+      </div>
+    </section>
+  );
+}
+
+/* ============================== 6. PROFISSIONAIS ============================== */
+
 export function Professionals() {
   const { open } = useLeadDialog();
   const professionals = useProfessionals();
+
   return (
-    <section id="profissionais" className="border-y border-border bg-card section-y">
+    <section id="profissionais" className="bg-background py-24 lg:py-32">
       <div className="container-page">
-        <SectionHeading
-          eyebrow="Profissionais"
-          title="Especialistas que cuidam de você de forma próxima"
-        />
-        <div className="mt-12 grid gap-8 lg:grid-cols-2">
-          {professionals.map((prof) => (
-            <article
+        <Reveal>
+          <Eyebrow>Profissionais</Eyebrow>
+          <h2 className="mt-6 max-w-2xl font-display text-3xl leading-tight sm:text-4xl lg:text-5xl">
+            Conhecimento médico.
+            <br />
+            Cuidado próximo.
+          </h2>
+        </Reveal>
+
+        <div className="mt-20 space-y-24 lg:space-y-32">
+          {professionals.map((prof, i) => (
+            <div
               key={prof.id}
-              className="grid gap-6 surface-card bg-background p-6 sm:grid-cols-[minmax(0,10rem)_1fr] sm:p-8"
+              className={cn(
+                "grid items-center gap-10 lg:grid-cols-2 lg:gap-20",
+                i % 2 === 1 && "lg:[&>figure]:order-2",
+              )}
             >
-              <div className="grid aspect-3/4 place-items-center rounded-2xl border border-dashed border-nude bg-card p-4 text-center text-xs text-muted-foreground">
-                [FOTO OFICIAL DO PROFISSIONAL]
-              </div>
-              <div className="min-w-0">
-                <h3 className="text-2xl leading-tight">{prof.name}</h3>
-                <p className="mt-1 text-sm text-muted-foreground">{prof.role}</p>
-                <p className="mt-4 text-sm text-foreground">{prof.specialty}</p>
-                <p className="mt-1 text-sm text-muted-foreground">
-                  {prof.crm} · {prof.rqe}
+              <motion.figure
+                initial={{ opacity: 0, y: 40 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "-12% 0px" }}
+                transition={{ duration: 0.9, ease: EASE }}
+                className="grid aspect-3/4 place-items-center rounded-3xl border border-dashed border-nude bg-card p-8 text-center"
+              >
+                <figcaption className="text-xs leading-relaxed text-muted-foreground">
+                  [FOTOGRAFIA OFICIAL DO PROFISSIONAL {i + 1}]
+                  <br />
+                  Retrato vertical — a ser fornecido pela clínica.
+                </figcaption>
+              </motion.figure>
+
+              <Reveal>
+                <h3 className="font-display text-3xl leading-tight sm:text-4xl">
+                  {prof.name}
+                </h3>
+                <p className="mt-3 text-sm text-muted-foreground">
+                  {prof.role} · {prof.crm} · {prof.rqe}
                 </p>
-                <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
+                <p className="mt-6 text-base leading-relaxed text-foreground">
+                  {prof.specialty}
+                </p>
+                <p className="mt-4 max-w-md text-base leading-relaxed text-muted-foreground">
                   {prof.bio}
                 </p>
-                <ul className="mt-4 flex flex-wrap gap-2">
+                <ul className="mt-6 flex flex-wrap gap-2">
                   {prof.areas.map((area) => (
                     <li
                       key={area}
-                      className="rounded-full border border-border px-3 py-1 text-xs text-muted-foreground"
+                      className="rounded-full border border-border px-4 py-1.5 text-xs text-muted-foreground"
                     >
                       {area}
                     </li>
                   ))}
                 </ul>
-                <PlaceholderNote>
-                  Dados em placeholder. Nome, CRM, RQE, especialidade e biografia serão
-                  publicados somente após informação e validação da clínica.
-                </PlaceholderNote>
-                <Button
-                  className="mt-5 min-h-11"
-                  onClick={() => {
-                    track("professional_interest_click", { professional: prof.name });
-                    open({ professional: prof.name, source: "card_profissional" });
-                  }}
-                >
-                  Agendar com este profissional
-                </Button>
-              </div>
-            </article>
+                <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+                  <Button
+                    className="min-h-12 px-7"
+                    onClick={() => {
+                      track("professional_interest_click", { professional: prof.name });
+                      open({ professional: prof.name, source: "card_profissional" });
+                    }}
+                  >
+                    Agendar consulta
+                  </Button>
+                  <Button variant="outline" className="min-h-12 px-7" asChild>
+                    <a href="#especialidades">Conheça o profissional</a>
+                  </Button>
+                </div>
+                <Note>
+                  Nome, CRM, RQE, formação e biografia permanecem como placeholder até que
+                  a clínica forneça e valide as informações.
+                </Note>
+              </Reveal>
+            </div>
           ))}
         </div>
       </div>
@@ -369,86 +551,192 @@ export function Professionals() {
   );
 }
 
-export function Experience() {
+/* ============================== 7. EVOLUÇÃO DO CUIDADO ============================== */
+
+function BeforeAfter({ index }: { index: number }) {
+  const [value, setValue] = useState(50);
   return (
-    <section id="a-clinica" className="section-y">
-      <div className="container-page grid gap-12 lg:grid-cols-2 lg:gap-16">
-        <div>
-          <SectionHeading
-            eyebrow="A clínica"
-            title="Uma experiência de cuidado pensada nos detalhes"
-            text="Na SG Dermatologia, cada etapa do atendimento é planejada para oferecer conforto, privacidade e proximidade. Da recepção ao acompanhamento, o paciente recebe orientações claras e um plano construído de forma individual."
-          />
-          <ul className="mt-8 grid gap-x-8 gap-y-3 sm:grid-cols-2">
-            {EXPERIENCE_POINTS.map((point) => (
-              <li key={point} className="flex items-start gap-3 text-sm text-foreground">
-                <span
-                  className="mt-2 size-1.5 shrink-0 rounded-full bg-nude"
-                  aria-hidden="true"
-                />
-                {point}
-              </li>
-            ))}
-          </ul>
-          <PlaceholderNote>
-            Composição editorial com imagens de referência. Substituir por fotografias
-            oficiais da recepção, consultório e detalhes do ambiente.
-          </PlaceholderNote>
+    <div className="relative overflow-hidden rounded-3xl border border-border bg-card">
+      <div className="relative aspect-4/5">
+        <div className="absolute inset-0 grid place-items-center bg-secondary/60 text-xs text-muted-foreground">
+          [IMAGEM “DEPOIS” — CASO {index + 1}]
+        </div>
+        <div
+          className="absolute inset-0 grid place-items-center bg-muted text-xs text-muted-foreground"
+          style={{ clipPath: `inset(0 0 ${100 - value}% 0)` }}
+        >
+          [IMAGEM “ANTES” — CASO {index + 1}]
+        </div>
+        <span className="absolute left-4 top-4 rounded-full bg-card/90 px-3 py-1 text-xs">
+          Antes
+        </span>
+        <span className="absolute bottom-4 right-4 rounded-full bg-card/90 px-3 py-1 text-xs">
+          Depois
+        </span>
+        <div
+          aria-hidden="true"
+          className="absolute inset-x-0 h-px bg-warm-white"
+          style={{ top: `${value}%` }}
+        />
+      </div>
+      <label className="flex items-center gap-3 border-t border-border px-5 py-4 text-xs text-muted-foreground">
+        Comparar
+        <input
+          type="range"
+          min={0}
+          max={100}
+          value={value}
+          onChange={(e) => setValue(Number(e.target.value))}
+          aria-label={`Comparar antes e depois do caso ${index + 1}`}
+          className="h-1 flex-1 accent-foreground"
+        />
+      </label>
+    </div>
+  );
+}
+
+export function Results() {
+  return (
+    <section id="resultados" className="border-y border-border bg-secondary/40 py-24 lg:py-32">
+      <div className="container-page">
+        <Reveal>
+          <Eyebrow>Evolução do cuidado</Eyebrow>
+          <h2 className="mt-6 max-w-2xl font-display text-3xl leading-tight sm:text-4xl lg:text-5xl">
+            Resultados construídos
+            <br />
+            ao longo do tratamento.
+          </h2>
+        </Reveal>
+
+        <div className="mt-14 grid gap-10 lg:grid-cols-2 lg:gap-14">
+          {CASES.map((item, i) => (
+            <Reveal key={i} delay={i * 0.08}>
+              <article className="grid gap-6 sm:grid-cols-[minmax(0,16rem)_1fr] sm:items-start">
+                <BeforeAfter index={i} />
+                <dl className="space-y-4 text-sm">
+                  {[
+                    ["Queixa principal", item.complaint],
+                    ["Abordagem utilizada", item.approach],
+                    ["Tempo de acompanhamento", item.time],
+                    ["Sessões", item.sessions],
+                    ["Observações", item.notes],
+                  ].map(([label, value]) => (
+                    <div key={label} className="border-b border-border pb-3">
+                      <dt className="eyebrow">{label}</dt>
+                      <dd className="mt-1 text-foreground">{value}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </article>
+            </Reveal>
+          ))}
         </div>
 
-        <div className="grid grid-cols-2 gap-4">
-          <img
-            src={receptionImage}
-            alt="Recepção da clínica em tons neutros"
-            loading="lazy"
-            width={1024}
-            height={576}
-            className="col-span-2 aspect-16/9 w-full rounded-2xl object-cover"
-          />
-          <img
-            src={roomImage}
-            alt="Consultório preparado para atendimento dermatológico"
-            loading="lazy"
-            width={800}
-            height={800}
-            className="aspect-square w-full rounded-2xl object-cover"
-          />
-          <img
-            src={heroImage}
-            alt="Ambiente da clínica com iluminação suave"
-            loading="lazy"
-            width={800}
-            height={800}
-            className="aspect-square w-full rounded-2xl object-cover"
-          />
-        </div>
-
+        <Note>
+          {`${RESULTS_DISCLAIMER} As imagens são placeholders e serão substituídas por registros reais autorizados pela clínica.`}
+        </Note>
       </div>
     </section>
   );
 }
 
-export function HowItWorks() {
-  return (
-    <section className="border-y border-border bg-card section-y">
-      <div className="container-page">
-        <SectionHeading
-          eyebrow="Como funciona"
-          title="Do primeiro contato ao cuidado individualizado"
-          centered
-        />
+/* ============================== 8. A CLÍNICA ============================== */
 
-        <ol className="mt-12 grid gap-8 md:grid-cols-2 lg:grid-cols-4">
-          {STEPS.map((step, i) => (
-            <li key={step.title} className="border-t border-border pt-5">
-              <span className="font-display text-3xl text-nude">
-                {String(i + 1).padStart(2, "0")}
-              </span>
-              <h3 className="mt-3 text-lg leading-snug">{step.title}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                {step.text}
-              </p>
-            </li>
+const GALLERY = [
+  { src: receptionImage, alt: "Recepção da clínica em tons neutros" },
+  { src: roomImage, alt: "Consultório preparado para atendimento dermatológico" },
+  { src: equipmentImage, alt: "Equipamentos dermatológicos sobre bancada" },
+  { src: consultImage, alt: "Sala de atendimento durante consulta" },
+];
+
+export function Clinic() {
+  return (
+    <section id="a-clinica" className="bg-background py-24 lg:py-32">
+      <div className="container-page">
+        <Reveal>
+          <Eyebrow>A SG Dermatologia</Eyebrow>
+          <h2 className="mt-6 max-w-2xl font-display text-3xl leading-tight sm:text-4xl lg:text-5xl">
+            Um espaço pensado
+            <br />
+            para cuidar de você.
+          </h2>
+          <p className="mt-6 max-w-xl text-base leading-relaxed text-muted-foreground">
+            Na SG Dermatologia, cada etapa do atendimento é planejada para oferecer
+            privacidade, conforto, orientação e acompanhamento individual.
+          </p>
+        </Reveal>
+      </div>
+
+      <div className="mt-14 flex snap-x snap-mandatory gap-5 overflow-x-auto px-5 pb-4 [scrollbar-width:none] lg:gap-8 lg:px-[max(1.25rem,calc((100vw-78rem)/2))]">
+        {GALLERY.map((item) => (
+          <figure
+            key={item.alt}
+            className="w-[82vw] shrink-0 snap-center overflow-hidden rounded-3xl sm:w-[54vw] lg:w-[38rem]"
+          >
+            <img
+              src={item.src}
+              alt={item.alt}
+              loading="lazy"
+              width={1408}
+              height={1008}
+              className="aspect-4/3 w-full object-cover transition-transform duration-700 hover:scale-[1.03]"
+            />
+          </figure>
+        ))}
+      </div>
+      <div className="container-page">
+        <Note>
+          Composição com imagens de referência. Substituir por fotografias oficiais da
+          recepção, consultórios e detalhes do ambiente.
+        </Note>
+      </div>
+    </section>
+  );
+}
+
+/* ============================== 9. JORNADA ============================== */
+
+export function Journey() {
+  const ref = useRef<HTMLOListElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: ref,
+    offset: ["start 75%", "end 60%"],
+  });
+
+  return (
+    <section className="border-y border-border bg-secondary/40 py-24 lg:py-32">
+      <div className="container-page">
+        <Reveal>
+          <Eyebrow>Como funciona</Eyebrow>
+          <h2 className="mt-6 max-w-xl font-display text-3xl leading-tight sm:text-4xl lg:text-5xl">
+            Do primeiro contato ao plano de cuidado.
+          </h2>
+        </Reveal>
+
+        <ol ref={ref} className="relative mt-16 ml-4 space-y-14 lg:ml-8">
+          <span
+            aria-hidden="true"
+            className="absolute left-0 top-2 h-full w-px bg-border"
+          />
+          <motion.span
+            aria-hidden="true"
+            style={{ scaleY: scrollYProgress }}
+            className="absolute left-0 top-2 h-full w-px origin-top bg-foreground"
+          />
+          {JOURNEY.map((step, i) => (
+            <Reveal key={step.title}>
+              <li className="pl-8 lg:pl-12">
+                <span className="font-display text-sm text-nude-foreground">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+                <h3 className="mt-2 text-xl font-medium leading-snug sm:text-2xl">
+                  {step.title}
+                </h3>
+                <p className="mt-2 max-w-md text-sm leading-relaxed text-muted-foreground">
+                  {step.text}
+                </p>
+              </li>
+            </Reveal>
           ))}
         </ol>
       </div>
@@ -456,70 +744,94 @@ export function HowItWorks() {
   );
 }
 
+/* ============================== 10. DEPOIMENTOS ============================== */
+
 export function Testimonials() {
+  const [index, setIndex] = useState(0);
+  const total = TESTIMONIAL_PLACEHOLDERS.length;
+  const item = TESTIMONIAL_PLACEHOLDERS[index]!;
+
   return (
-    <section className="section-y">
-      <div className="container-page">
-        <SectionHeading
-          eyebrow="Depoimentos"
-          title="Experiências de quem é atendido na clínica"
-          centered
-        />
-        <div className="mt-6 flex items-start gap-3 rounded-xl border border-nude/60 bg-blush/30 px-4 py-3 text-sm text-foreground">
-          <TriangleAlert className="mt-0.5 size-4 shrink-0 text-nude-foreground" aria-hidden="true" />
-          <p>
-            <strong className="font-semibold">Depoimentos placeholder</strong> — aguardam
-            coleta e autorização dos pacientes antes da publicação.
-          </p>
+    <section className="bg-background py-24 lg:py-32">
+      <div className="container-page max-w-4xl">
+        <Reveal>
+          <Eyebrow>Depoimentos</Eyebrow>
+          <h2 className="mt-6 font-display text-3xl leading-tight sm:text-4xl lg:text-5xl">
+            Experiências que fazem
+            <br />
+            parte da nossa história.
+          </h2>
+        </Reveal>
+
+        <AnimatePresence mode="wait">
+          <motion.blockquote
+            key={index}
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -12 }}
+            transition={{ duration: 0.6, ease: EASE }}
+            className="mt-14"
+          >
+            <p className="font-display text-2xl leading-snug sm:text-3xl lg:text-[2.25rem]">
+              {item.text}
+            </p>
+            <footer className="mt-8 text-sm text-muted-foreground">
+              {item.initials} · [MOTIVO DO ATENDIMENTO, QUANDO AUTORIZADO]
+            </footer>
+          </motion.blockquote>
+        </AnimatePresence>
+
+        <div className="mt-10 flex items-center gap-3">
+          <Button
+            variant="outline"
+            size="icon"
+            className="size-11"
+            aria-label="Depoimento anterior"
+            onClick={() => setIndex((v) => (v - 1 + total) % total)}
+          >
+            <ArrowLeft className="size-4" aria-hidden="true" />
+          </Button>
+          <Button
+            variant="outline"
+            size="icon"
+            className="size-11"
+            aria-label="Próximo depoimento"
+            onClick={() => setIndex((v) => (v + 1) % total)}
+          >
+            <ArrowRight className="size-4" aria-hidden="true" />
+          </Button>
+          <span className="ml-2 text-xs text-muted-foreground">
+            {index + 1} / {total}
+          </span>
         </div>
 
-
-        <Carousel className="mt-10" opts={{ align: "start" }}>
-          <CarouselContent>
-            {TESTIMONIAL_PLACEHOLDERS.map((t, i) => (
-              <CarouselItem key={i} className="sm:basis-1/2 lg:basis-1/3">
-                <figure className="h-full surface-card p-6">
-                  <Quote className="size-5 text-nude" aria-hidden="true" />
-                  <div
-                    className="mt-4 flex gap-0.5"
-                    aria-label={`Avaliação ${t.rating} de 5`}
-                  >
-                    {Array.from({ length: t.rating }).map((_, s) => (
-                      <Star key={s} className="size-3.5 fill-nude text-nude" aria-hidden="true" />
-                    ))}
-                  </div>
-                  <blockquote className="mt-4 text-sm leading-relaxed text-muted-foreground">
-                    {t.text}
-                  </blockquote>
-                  <figcaption className="mt-5 text-sm text-foreground">
-                    {t.initials}
-                    {t.date && (
-                      <span className="ml-2 text-xs text-muted-foreground">{t.date}</span>
-                    )}
-                  </figcaption>
-                </figure>
-              </CarouselItem>
-            ))}
-          </CarouselContent>
-          <div className="mt-6 flex gap-2">
-            <CarouselPrevious className="static size-11 translate-y-0" />
-            <CarouselNext className="static size-11 translate-y-0" />
-          </div>
-        </Carousel>
+        <Note>
+          Depoimentos em placeholder — aguardam coleta e autorização dos pacientes antes
+          da publicação.
+        </Note>
       </div>
     </section>
   );
 }
 
+/* ============================== 11. FAQ ============================== */
+
 export function Faq() {
   return (
-    <section className="border-y border-border bg-card section-y">
-      <div className="container-page">
-        <SectionHeading eyebrow="Perguntas frequentes" title="Dúvidas comuns" centered />
-        <Accordion type="single" collapsible className="mx-auto mt-12 w-full max-w-3xl">
+    <section className="border-y border-border bg-secondary/40 py-24 lg:py-32">
+      <div className="container-page max-w-3xl">
+        <Reveal>
+          <Eyebrow>Perguntas frequentes</Eyebrow>
+          <h2 className="mt-6 font-display text-3xl leading-tight sm:text-4xl lg:text-5xl">
+            Dúvidas comuns
+          </h2>
+        </Reveal>
+        <Accordion type="single" collapsible className="mt-12 w-full">
           {FAQ.map((item, i) => (
             <AccordionItem key={item.q} value={`faq-${i}`}>
-              <AccordionTrigger className="text-left text-base">{item.q}</AccordionTrigger>
+              <AccordionTrigger className="py-6 text-left text-base sm:text-lg">
+                {item.q}
+              </AccordionTrigger>
               <AccordionContent className="text-sm leading-relaxed text-muted-foreground">
                 {item.a}
               </AccordionContent>
@@ -531,19 +843,24 @@ export function Faq() {
   );
 }
 
+/* ============================== 12. LOCALIZAÇÃO ============================== */
+
 export function Location() {
   const { contact, hours } = useSiteSettings();
   const route = `https://www.google.com/maps/dir/?api=1&destination=${MAPS_QUERY}`;
 
   return (
-    <section id="localizacao" className="section-y">
-      <div className="container-page grid gap-10 lg:grid-cols-2 lg:gap-16">
-        <div>
-          <SectionHeading eyebrow="Localização" title="Como nos encontrar" />
+    <section id="localizacao" className="bg-background py-24 lg:py-32">
+      <div className="container-page grid gap-12 lg:grid-cols-2 lg:gap-16">
+        <Reveal>
+          <Eyebrow>Localização</Eyebrow>
+          <h2 className="mt-6 font-display text-3xl leading-tight sm:text-4xl lg:text-5xl">
+            Cristal Office Tower
+          </h2>
           <address className="mt-6 text-base leading-relaxed text-foreground not-italic">
             {CLINIC.address.street}
             <br />
-            {CLINIC.address.complement}
+            Sala 909
             <br />
             {CLINIC.address.city} — {CLINIC.address.state}
           </address>
@@ -564,8 +881,8 @@ export function Location() {
             </p>
           </div>
 
-          <div className="mt-7 flex flex-col gap-3 sm:flex-row">
-            <Button asChild className="min-h-11">
+          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+            <Button asChild className="min-h-12 px-7">
               <a
                 href={route}
                 target="_blank"
@@ -576,7 +893,7 @@ export function Location() {
                 Traçar rota
               </a>
             </Button>
-            <Button asChild variant="outline" className="min-h-11">
+            <Button asChild variant="outline" className="min-h-12 px-7">
               <a
                 href={`https://wa.me/${toWhatsAppNumber(contact.whatsapp_primary)}`}
                 target="_blank"
@@ -594,22 +911,22 @@ export function Location() {
             alt="Fachada de edifício comercial com entrada envidraçada"
             loading="lazy"
             width={1280}
-            height={960}
-            className="mt-8 aspect-16/10 w-full rounded-2xl object-cover"
+            height={800}
+            className="mt-10 aspect-16/10 w-full rounded-3xl object-cover"
           />
-          <PlaceholderNote>
-            [PLACEHOLDER — inserir fotografia oficial da fachada ou entrada do Edifício
-            Cristal Office Tower]
-          </PlaceholderNote>
-        </div>
+          <Note>
+            Imagem de referência da fachada — substituir pela fotografia oficial do
+            Edifício Cristal Office Tower.
+          </Note>
+        </Reveal>
 
-        <div className="overflow-hidden surface-card">
+        <div className="overflow-hidden rounded-3xl border border-border">
           <iframe
             title="Mapa da localização da SG Dermatologia"
             src={`https://www.google.com/maps?q=${MAPS_QUERY}&output=embed`}
             loading="lazy"
             referrerPolicy="no-referrer-when-downgrade"
-            className="h-full min-h-[22rem] w-full"
+            className="h-full min-h-[26rem] w-full"
           />
         </div>
       </div>
@@ -617,27 +934,33 @@ export function Location() {
   );
 }
 
+/* ============================== 13. CTA FINAL ============================== */
+
 export function FinalCta() {
   const { open } = useLeadDialog();
   return (
-    <section className="border-t border-border bg-secondary section-y">
+    <section className="bg-primary py-28 text-primary-foreground lg:py-36">
       <div className="container-page max-w-3xl text-center">
-        <p className="eyebrow">SG Dermatologia</p>
-        <h2 className="mt-4 heading-lg">
-          Sua pele merece um cuidado atento, seguro e individualizado.
-        </h2>
-        <p className="mt-5 text-base leading-relaxed text-muted-foreground">
-          Converse com a equipe da SG Dermatologia e agende sua avaliação.
-        </p>
-        <Button
-          size="lg"
-          className="mt-8 min-h-13 rounded-full px-7"
-          onClick={() => open({ source: "cta_final" })}
-        >
-          Quero falar com a SG Dermatologia
-        </Button>
+        <Reveal>
+          <h2 className="font-display text-3xl leading-tight sm:text-5xl lg:text-[3.5rem]">
+            Sua pele merece
+            <br />
+            um cuidado atento.
+          </h2>
+          <p className="mx-auto mt-7 max-w-xl text-base leading-relaxed text-primary-foreground/75">
+            Converse com a equipe da SG Dermatologia e agende sua avaliação.
+          </p>
+          <Button
+            size="lg"
+            variant="secondary"
+            className="mt-10 min-h-13 gap-2 px-8"
+            onClick={() => open({ source: "cta_final" })}
+          >
+            <MessageCircle className="size-4" aria-hidden="true" />
+            Agendar pelo WhatsApp
+          </Button>
+        </Reveal>
       </div>
-
     </section>
   );
 }
