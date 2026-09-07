@@ -769,7 +769,7 @@ export function ProtoPage() {
               style={{ background: "var(--ink)", color: "white", padding: "17px 24px" }}
               onClick={() => open({ source: "cta_final" })}
             >
-              Falar com a SG no WhatsApp ↗
+              Agendar pelo WhatsApp ↗
             </button>
           </div>
         </section>
