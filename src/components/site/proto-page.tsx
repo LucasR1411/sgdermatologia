@@ -837,8 +837,13 @@ export function ProtoPage() {
               </div>
             </div>
             <div className="location-map">
-              <img src={IMG.map} alt="Mapa da localização da clínica" data-plx="22" />
-              <div className="map-pin">SG</div>
+              <iframe
+                title="Mapa da Cristal Office Tower, Manaus"
+                src="https://www.google.com/maps?q=Cristal+Office+Tower,+Av.+Jornalista+Humberto+Calderaro,+455,+Manaus,+AM&z=16&output=embed"
+                loading="lazy"
+                allowFullScreen
+                referrerPolicy="no-referrer-when-downgrade"
+              />
             </div>
           </div>
         </section>
