@@ -317,7 +317,7 @@ export const STATUS_LABELS: Record<string, string> = {
 };
 
 export const MEDICAL_DISCLAIMER =
-  "As informações apresentadas neste site possuem caráter informativo e não substituem consulta, diagnóstico ou avaliação médica individual.";
+  "As informações disponibilizadas no site possuem caráter informativo e não substituem consulta, diagnóstico ou avaliação dermatológica individual.";
 
 /* ==================== Conteúdo do redesenho (jornada cinematográfica) ==================== */
 
