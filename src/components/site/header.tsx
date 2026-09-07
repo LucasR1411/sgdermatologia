@@ -67,7 +67,7 @@ export function SiteHeader() {
             className="hidden min-h-11 lg:inline-flex"
             onClick={() => open({ source: "header" })}
           >
-            Agendar atendimento
+            Agendar consulta
           </Button>
           <Button
             variant="ghost"
@@ -102,7 +102,7 @@ export function SiteHeader() {
                 open({ source: "menu_mobile" });
               }}
             >
-              Agendar atendimento
+              Agendar consulta
             </Button>
           </nav>
         </div>

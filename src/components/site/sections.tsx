@@ -118,7 +118,7 @@ export function Hero() {
     <section
       id="inicio"
       ref={ref}
-      className="relative flex min-h-[92svh] items-end overflow-hidden"
+      className="relative flex min-h-[92svh] items-center overflow-hidden"
     >
       <motion.div style={{ scale }} className="absolute inset-0">
         <img
@@ -126,17 +126,21 @@ export function Hero() {
           alt="Dermatologista avaliando a pele do rosto de uma paciente durante consulta"
           width={1600}
           height={1104}
-          className="size-full object-cover object-[60%_center]"
+          className="size-full object-cover object-[72%_center]"
         />
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-r from-background via-background/85 to-background/10"
+          className="absolute inset-0 bg-gradient-to-r from-background via-background/92 to-background/20 lg:to-background/5"
+        />
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-gradient-to-t from-background/70 via-transparent to-background/40"
         />
       </motion.div>
 
       <motion.div
         style={{ y: textY, opacity: textOpacity }}
-        className="container-page relative pb-20 pt-36 lg:pb-28"
+        className="container-page relative pb-16 pt-28 lg:pb-20"
       >
         <motion.div initial="hidden" animate="show" variants={fadeUp}>
           <Eyebrow>Dermatologia em Manaus</Eyebrow>
@@ -145,7 +149,7 @@ export function Hero() {
           initial={{ opacity: 0, y: 34 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1, ease: EASE, delay: 0.1 }}
-          className="mt-6 max-w-3xl font-display text-[2.6rem] leading-[1.04] sm:text-6xl lg:text-[4.5rem]"
+          className="mt-6 max-w-[46rem] font-display text-[2.6rem] leading-[1.04] text-foreground sm:text-[3.4rem] lg:text-[4.2rem]"
         >
           Dermatologia com cuidado individual em cada detalhe.
         </motion.h1>
@@ -183,7 +187,7 @@ export function Hero() {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 1, delay: 0.6 }}
-          className="mt-12 flex items-center gap-2 text-sm text-muted-foreground"
+          className="mt-10 flex items-center gap-2 text-sm text-muted-foreground"
         >
           <MapPin className="size-4 text-nude" aria-hidden="true" />
           Cristal Office Tower · Manaus — Amazonas
