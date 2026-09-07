@@ -3,6 +3,10 @@ import { useEffect, useRef, useState } from "react";
 import medHeroExam from "@/assets/med-hero-exam.jpg";
 import medConsult from "@/assets/med-consult.jpg";
 import medDermatoscopy from "@/assets/med-dermatoscopy.jpg";
+import clinicaRecepcao from "@/assets/clinic/recepcao.jpg.asset.json";
+import clinicaRecepcaoEquipe from "@/assets/clinic/recepcao-equipe.jpg.asset.json";
+import clinicaConsultorio from "@/assets/clinic/consultorio.jpg.asset.json";
+import clinicaSalaProcedimentos from "@/assets/clinic/sala-procedimentos.jpg.asset.json";
 import { Link } from "@tanstack/react-router";
 
 import { useLeadDialog } from "@/components/lead-dialog";
