@@ -96,3 +96,46 @@
 body{background:#f4f1ea}
 .proto{min-height:100vh}
 .proto h1,.proto h2,.proto h3,.proto h4{font-weight:500;letter-spacing:-.05em}
+
+/* V2 — direção mais clínica e médica */
+.proto .treatments{background:#f1ede4}
+.proto .clinical-head{margin-bottom:44px}
+.proto .treatment-nav{display:flex;gap:14px;flex-wrap:nowrap;overflow:auto;padding:2px 0 10px;margin-bottom:28px;scrollbar-width:none}
+.proto .treatment-nav::-webkit-scrollbar{display:none}
+.proto .treatment-nav button{flex:0 0 auto;min-height:60px;padding:0 26px;border:1px solid #d6d0c5;background:rgba(255,255,255,.2);border-radius:999px;color:#6f7772;font-size:18px;letter-spacing:-.02em;transition:.3s ease}
+.proto .treatment-nav button:hover{border-color:#a9aaa4;color:#29322e}
+.proto .treatment-nav button.active{background:#17211d;color:#fff;border-color:#17211d;box-shadow:0 10px 30px rgba(23,33,29,.12)}
+.proto .clinical-note{display:flex;align-items:flex-start;gap:12px;padding:17px 19px;margin-bottom:34px;border:1px solid rgba(24,33,30,.1);border-radius:18px;background:rgba(255,255,255,.42);color:#626a65;font-size:13px;line-height:1.6}
+.proto .clinical-note p{margin:0}
+.proto .clinical-note b{color:#28312d}
+.proto .clinical-note-dot{width:8px;height:8px;border-radius:50%;background:#66786b;margin-top:6px;flex:0 0 auto}
+.proto .clinical-feature{width:min(1480px,calc(100% - 40px));margin:22px auto 120px;min-height:760px;display:grid;grid-template-columns:1.15fr .85fr;border-radius:42px;overflow:hidden;background:#17211d;color:white}
+.proto .clinical-feature-media{min-height:760px;overflow:hidden}
+.proto .clinical-feature-media img{filter:saturate(.66) contrast(.96);transition:1s transform}
+.proto .clinical-feature:hover img{transform:scale(1.025)}
+.proto .clinical-feature-copy{display:flex;flex-direction:column;justify-content:center;padding:clamp(44px,6vw,90px)}
+.proto .clinical-feature-copy .overline{color:#aab6ae}
+.proto .clinical-feature-copy h2{font-family:"Manrope";font-size:clamp(46px,5.7vw,82px);line-height:.98;letter-spacing:-.065em;font-weight:500;margin:0 0 28px}
+.proto .clinical-feature-copy p{font-size:17px;line-height:1.75;color:rgba(255,255,255,.7);max-width:560px}
+.proto .clinical-facts{display:flex;gap:8px;flex-wrap:wrap;margin:30px 0}
+.proto .clinical-facts span{border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:9px 12px;font-size:12px;color:rgba(255,255,255,.72)}
+.proto .clinical-cta{background:#fff;color:#17211d;width:max-content;margin-top:12px}
+.proto .consultation-strip{width:min(var(--max),calc(100% - 56px));margin:0 auto 120px;display:grid;grid-template-columns:.95fr 1.05fr;gap:0;border-radius:38px;overflow:hidden;background:#e4dfd5}
+.proto .consultation-media{min-height:620px}
+.proto .consultation-media img{filter:saturate(.64)}
+.proto .consultation-copy{padding:clamp(42px,6vw,84px);display:flex;flex-direction:column;justify-content:center}
+.proto .consultation-copy h2{font-family:"Manrope";font-size:clamp(42px,5vw,72px);line-height:1;letter-spacing:-.06em;font-weight:500;margin:0 0 24px}
+.proto .consultation-copy p{color:#65706a;line-height:1.72;font-size:16px}
+.proto .consultation-copy ul{list-style:none;padding:0;margin:28px 0 0;border-top:1px solid rgba(24,33,30,.12)}
+.proto .consultation-copy li{padding:15px 0;border-bottom:1px solid rgba(24,33,30,.12);display:flex;gap:12px;color:#39443e}
+.proto .consultation-copy li::before{content:"+";color:#74827a}
+@media(max-width:820px){
+  .proto .treatment-nav{margin-left:-2px;margin-right:-2px}
+  .proto .treatment-nav button{min-height:54px;padding:0 19px;font-size:15px}
+  .proto .clinical-feature{width:calc(100% - 24px);grid-template-columns:1fr;margin-bottom:70px;border-radius:28px}
+  .proto .clinical-feature-media{min-height:460px}
+  .proto .clinical-feature-copy{padding:44px 26px 50px}
+  .proto .consultation-strip{width:calc(100% - 24px);grid-template-columns:1fr;margin-bottom:80px;border-radius:28px}
+  .proto .consultation-media{min-height:420px}
+  .proto .consultation-copy{padding:40px 24px 48px}
+}

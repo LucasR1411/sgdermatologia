@@ -1,61 +1,146 @@
 import { useEffect, useRef, useState } from "react";
+
+import medHeroExam from "@/assets/med-hero-exam.jpg";
+import medConsult from "@/assets/med-consult.jpg";
+import medDermatoscopy from "@/assets/med-dermatoscopy.jpg";
 import { Link } from "@tanstack/react-router";
 
 import { useLeadDialog } from "@/components/lead-dialog";
 import { AREA_CONTENT, CATEGORIES, CLINIC, MEDICAL_DISCLAIMER, type ProcedureCategory } from "@/content/site";
 import { useSiteSettings } from "@/lib/settings";
 
-import medConsult from "@/assets/med-consult.jpg";
-import medDermatoscopy from "@/assets/med-dermatoscopy.jpg";
-import medScalp from "@/assets/med-scalp.jpg";
-import medAesthetic from "@/assets/med-aesthetic.jpg";
-import medEquipment from "@/assets/med-equipment.jpg";
+
+const U = (id: string, w: number, extra = "") =>
+  `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&q=86${extra}`;
 
 const IMG = {
-  hero: "https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=2200&q=88",
-  story: "https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?auto=format&fit=crop&w=2200&q=85",
-  doctor1: "https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=1400&q=86",
-  doctor2: "https://images.unsplash.com/photo-1594824476967-48c8b964273f?auto=format&fit=crop&w=1200&q=86",
-  after: "https://images.unsplash.com/photo-1488426862026-3ee34a7d66df?auto=format&fit=crop&w=1400&q=86",
-  before:
-    "https://images.unsplash.com/photo-1488426862026-3ee34a7d66df?auto=format&fit=crop&w=1400&q=60&sat=-70",
-  clinic: "https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=2200&q=86",
-  g1: "https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=1500&q=84",
-  g2: "https://images.unsplash.com/photo-1584982751601-97dcc096659c?auto=format&fit=crop&w=1200&q=84",
-  g3: "https://images.unsplash.com/photo-1512678080530-7760d81faba6?auto=format&fit=crop&w=1500&q=84",
-  map: "https://images.unsplash.com/photo-1524661135-423995f22d0b?auto=format&fit=crop&w=1600&q=82",
+  hero: medHeroExam,
+  story: U("1758691462878-6edc3d3da1be", 2200),
+  dermatoscopy: medDermatoscopy,
+  consultation: medConsult,
+  doctor1: U("1559839734-2b71ea197ec2", 1400),
+  doctor2: U("1594824476967-48c8b964273f", 1200),
+  after: U("1488426862026-3ee34a7d66df", 1400),
+  before: U("1488426862026-3ee34a7d66df", 1400, "&sat=-70"),
+  clinic: U("1629909613654-28e377c37b09", 2200),
+  g1: U("1519494026892-80bbd2d6fd0d", 1500),
+  g2: U("1584982751601-97dcc096659c", 1200),
+  g3: U("1512678080530-7760d81faba6", 1500),
+  map: U("1524661135-423995f22d0b", 1600),
 } as const;
 
 const NAV = [
-  { href: "#especialistas", label: "Especialistas" },
-  { href: "#especialidades", label: "Especialidades" },
-  { href: "#resultados", label: "Resultados" },
+  { href: "#especialistas", label: "Dermatologistas" },
+  { href: "#especialidades", label: "Áreas médicas" },
+  { href: "#resultados", label: "Evolução clínica" },
   { href: "#clinica", label: "A clínica" },
   { href: "#localizacao", label: "Localização" },
 ];
 
 const STORY = [
   {
-    small: "01 · Primeiro, compreender",
-    title: "Olhar antes de indicar.",
-    text: "Cada conduta começa com avaliação médica e entendimento do que realmente faz sentido para a sua pele.",
+    small: "01 · Consulta",
+    title: "Escutar antes de concluir.",
+    text: "Queixas, histórico, rotina, medicamentos e evolução dos sintomas ajudam a orientar uma avaliação dermatológica responsável.",
   },
   {
-    small: "02 · Depois, personalizar",
-    title: "Um plano construído para você.",
-    text: "Protocolos são adaptados ao tipo de pele, histórico, rotina e objetivos — sem soluções genéricas.",
+    small: "02 · Exame dermatológico",
+    title: "Examinar para entender.",
+    text: "A inspeção da pele e, quando indicada, a dermatoscopia ajudam o médico a avaliar lesões, manchas, pintas e outras alterações.",
   },
   {
-    small: "03 · Sempre, acompanhar",
-    title: "Resultado é processo, não promessa.",
-    text: "Acompanhamento, orientação e revisão de condutas fazem parte de uma dermatologia responsável e próxima.",
+    small: "03 · Conduta e acompanhamento",
+    title: "Tratar com critério.",
+    text: "O plano de cuidado pode envolver orientações, tratamento clínico, investigação complementar e acompanhamento da evolução.",
   },
 ];
 
-const AREA_IMAGES: Record<ProcedureCategory, string[]> = {
-  clinica: [medConsult, medDermatoscopy, medEquipment, medConsult, medDermatoscopy, medEquipment, medConsult],
-  estetica: [medAesthetic, medConsult, medEquipment, medAesthetic, medConsult],
-  capilar: [medScalp, medConsult, medEquipment, medScalp, medConsult, medScalp],
+type AreaCard = {
+  img: string;
+  alt: string;
+  small: string;
+  title: string;
+  text: string;
+  size?: string;
+};
+
+const AREA_CARDS: Record<ProcedureCategory, AreaCard[]> = {
+  clinica: [
+    {
+      img: U("1676312754401-d97fe43c2c4b", 1600),
+      alt: "Exame dermatológico de lesão da pele em ambiente clínico",
+      small: "Dermatologia clínica · exame",
+      title: "Avaliação de pintas e lesões",
+      text: "Dermatoscopia e acompanhamento de lesões pigmentadas para rastreamento precoce, conforme avaliação médica.",
+      size: " wide tall",
+    },
+    {
+      img: U("1758691462863-9e1b8a863140", 1100),
+      alt: "Médica em consulta com paciente",
+      small: "Dermatologia clínica · consulta",
+      title: "Acne",
+      text: "Avaliação das diferentes formas de acne, histórico, inflamação, cicatrizes e definição de conduta individualizada.",
+      size: " tall",
+    },
+    {
+      img: U("1631217868264-e5b90bb7e133", 1100),
+      alt: "Consulta médica dermatológica",
+      small: "Dermatologia clínica",
+      title: "Dermatites",
+      text: "Investigação de sintomas, gatilhos e formas de dermatite com foco em controle clínico e qualidade de vida.",
+    },
+    {
+      img: U("1758691462878-6edc3d3da1be", 1600),
+      alt: "Dermatologista orientando paciente durante consulta",
+      small: "Dermatologia clínica",
+      title: "Melasma e rosácea",
+      text: "Diagnóstico, avaliação de fatores associados, orientações e acompanhamento individual de condições crônicas da pele.",
+      size: " wide",
+    },
+    {
+      img: U("1584982751601-97dcc096659c", 1000),
+      alt: "Ambiente de consultório médico",
+      small: "Dermatologia clínica",
+      title: "Alterações nas unhas",
+      text: "Avaliação de alterações ungueais de origem infecciosa, inflamatória ou sistêmica.",
+    },
+  ],
+  capilar: [
+    {
+      img: U("1758691462863-9e1b8a863140", 1600),
+      alt: "Consulta médica para investigação de queixa capilar",
+      small: "Dermatologia capilar · investigação",
+      title: "Queda de cabelo",
+      text: "Investigação das causas, histórico, exame do couro cabeludo e elaboração de plano terapêutico individual.",
+      size: " wide tall",
+    },
+    {
+      img: U("1676312754401-d97fe43c2c4b", 1100),
+      alt: "Exame clínico dermatológico em detalhe",
+      small: "Dermatologia capilar · couro cabeludo",
+      title: "Doenças do couro cabeludo",
+      text: "Avaliação de condições como seborreia e psoríase, com diagnóstico e acompanhamento dermatológico.",
+      size: " tall",
+    },
+  ],
+  estetica: [
+    {
+      img: U("1758691462878-6edc3d3da1be", 1600),
+      alt: "Consulta médica e planejamento dermatológico",
+      small: "Dermatologia estética · avaliação médica",
+      title: "Indicação começa na consulta",
+      text: "A área estética é apresentada a partir da avaliação médica, das características da pele e de objetivos realistas. Procedimentos específicos permanecem pendentes de validação da clínica.",
+      size: " wide tall",
+    },
+    {
+      img: U("1584982751601-97dcc096659c", 1100),
+      alt: "Consultório preparado para atendimento dermatológico",
+      small: "Dermatologia estética",
+      title: "Plano dermatológico individual",
+      text: "Naturalidade, segurança, indicação criteriosa e acompanhamento, sem comunicação centrada em transformação ou promessa estética.",
+      size: " tall",
+    },
+  ],
 };
 
 const FAQ_ITEMS = [
@@ -166,7 +251,7 @@ export function ProtoPage() {
           </div>
           <div className="nav-actions">
             <button className="nav-cta" onClick={() => open({ source: "header" })}>
-              Agendar avaliação <span>↗</span>
+              Agendar consulta <span>↗</span>
             </button>
             <button
               className="menu-btn"
@@ -200,27 +285,30 @@ export function ProtoPage() {
       <main>
         <section className="hero" id="inicio">
           <div className="hero-media" style={{ transform: `translate3d(0,${heroY}px,0)` }}>
-            <img src={IMG.hero} alt="Cuidado dermatológico com a pele" />
+            <img
+              src={IMG.hero}
+              alt="Dermatologista realizando exame clínico da pele de uma paciente"
+            />
           </div>
           <div className="hero-content">
             <div>
-              <div className="eyebrow">Dermatologia · Manaus</div>
-              <h1>Pele é história. Cuidamos de cada detalhe.</h1>
+              <div className="eyebrow">Dermatologia médica · Manaus</div>
+              <h1>Dermatologia médica para cuidar da saúde da sua pele.</h1>
             </div>
             <div className="hero-side">
               <p>
-                Ciência, escuta e atendimento individualizado para cuidar da saúde, da
-                beleza e do bem-estar da sua pele.
+                Consulta, investigação, diagnóstico e acompanhamento individualizado para
+                cuidar da pele, cabelos e unhas com segurança.
               </p>
               <div className="hero-actions">
                 <button
                   className="pill-btn pill-light"
                   onClick={() => open({ source: "hero_primary" })}
                 >
-                  Quero agendar uma avaliação
+                  Agendar consulta dermatológica
                 </button>
                 <a className="pill-btn pill-glass" href="#especialidades">
-                  Conhecer especialidades
+                  Conhecer áreas de atendimento
                 </a>
               </div>
             </div>
@@ -232,12 +320,12 @@ export function ProtoPage() {
           <div className="intro-inner reveal">
             <div className="kicker">SG Dermatologia</div>
             <h2>
-              Não existe pele igual. <span>Por isso, o cuidado também não pode ser.</span>
+              Antes de tratar, <span>é preciso compreender.</span>
             </h2>
             <p>
-              A avaliação parte da sua história, características da pele e objetivos. A
-              partir daí, construímos um plano de cuidado individual, com indicação médica
-              criteriosa e acompanhamento próximo.
+              A consulta dermatológica parte da história clínica, dos sintomas e do exame da
+              pele, cabelos e unhas. A partir dessa avaliação, o médico orienta investigação,
+              diagnóstico, tratamento e acompanhamento quando necessário.
             </p>
           </div>
         </section>
@@ -248,7 +336,7 @@ export function ProtoPage() {
               <div className="story-bg">
                 <img
                   src={IMG.story}
-                  alt="Textura de pele em detalhe"
+                  alt="Consulta médica entre dermatologista e paciente"
                   style={{ transform: `scale(${storyScale}) translateY(${storyShift}px)` }}
                 />
               </div>
@@ -271,12 +359,12 @@ export function ProtoPage() {
           <div className="section-inner">
             <div className="section-head reveal">
               <div>
-                <div className="overline">Especialistas</div>
-                <h2>Conheça quem cuida de você.</h2>
+                <div className="overline">Dermatologistas</div>
+                <h2>Conheça os médicos que acompanham seu cuidado.</h2>
               </div>
               <p>
-                Uma apresentação humana e editorial da formação, áreas de atuação e visão
-                de cuidado de cada médico — não apenas nome e CRM.
+                Formação, CRM, RQE, áreas de atuação e forma de conduzir a consulta. O
+                protagonismo está na relação médico-paciente e na competência clínica.
               </p>
             </div>
 
@@ -325,10 +413,10 @@ export function ProtoPage() {
 
         <section className="section treatments" id="especialidades">
           <div className="section-inner">
-            <div className="section-head reveal">
+            <div className="section-head reveal clinical-head">
               <div>
-                <div className="overline">Especialidades</div>
-                <h2>{content.headline.replace("\n", " ")}</h2>
+                <div className="overline">Áreas de atendimento</div>
+                <h2>Dermatologia voltada primeiro para saúde, diagnóstico e acompanhamento.</h2>
               </div>
               <p>{content.text}</p>
             </div>
@@ -345,19 +433,26 @@ export function ProtoPage() {
               ))}
             </div>
 
+            <div className="clinical-note reveal">
+              <span className="clinical-note-dot" />
+              <p>
+                <b>{content.label}:</b> {content.headline.replace("\n", " ")} A indicação é
+                sempre definida em consulta, após avaliação médica individual.
+              </p>
+            </div>
+
             <div className="treatment-grid">
-              {content.topics.map((t, i) => (
+              {AREA_CARDS[area].map((c, i) => (
                 <article
-                  key={`${area}-${t.title}`}
-                  className={`treatment-card reveal${i === 0 ? " wide tall" : ""}${i === 1 ? " tall" : ""}${i === 3 ? " wide" : ""}`}
+                  key={`${area}-${c.title}`}
+                  className={`treatment-card reveal${c.size ?? ""}`}
                   style={{ transitionDelay: `${Math.min(i, 5) * 90}ms` }}
                 >
-
-                  <img src={AREA_IMAGES[area][i % AREA_IMAGES[area].length]} alt={t.title} />
+                  <img src={c.img} alt={c.alt} />
                   <div className="treatment-copy">
-                    <small>{content.label}</small>
-                    <h3>{t.title}</h3>
-                    <p>{t.text}</p>
+                    <small>{c.small}</small>
+                    <h3>{c.title}</h3>
+                    <p>{c.text}</p>
                   </div>
                 </article>
               ))}
@@ -365,16 +460,70 @@ export function ProtoPage() {
           </div>
         </section>
 
+        <section className="clinical-feature" id="dermatoscopia">
+          <div className="clinical-feature-media reveal">
+            <img
+              src={IMG.dermatoscopy}
+              alt="Dermatologista examinando uma lesão cutânea com instrumento óptico"
+            />
+          </div>
+          <div className="clinical-feature-copy reveal">
+            <div className="overline">Avaliação de pintas e lesões</div>
+            <h2>Um olhar clínico atento faz diferença.</h2>
+            <p>
+              A dermatoscopia complementa o exame dermatológico e auxilia na avaliação de
+              pintas e outras lesões da pele. A necessidade e a periodicidade do
+              acompanhamento são definidas individualmente pelo médico.
+            </p>
+            <div className="clinical-facts">
+              <span>Exame dermatológico</span>
+              <span>Dermatoscopia</span>
+              <span>Acompanhamento</span>
+            </div>
+            <button
+              className="pill-btn clinical-cta"
+              onClick={() => open({ source: "dermatoscopia" })}
+            >
+              Agendar consulta →
+            </button>
+          </div>
+        </section>
+
+        <section className="consultation-strip">
+          <div className="consultation-media reveal">
+            <img
+              src={IMG.consultation}
+              alt="Médica conversando com paciente durante consulta"
+            />
+          </div>
+          <div className="consultation-copy reveal">
+            <div className="overline">Consulta dermatológica</div>
+            <h2>A consulta orienta todo o cuidado.</h2>
+            <p>
+              Mais do que escolher um procedimento, o objetivo é compreender a queixa,
+              examinar a pele e definir a conduta adequada a cada paciente.
+            </p>
+            <ul>
+              <li>História clínica e sintomas</li>
+              <li>Exame da pele, cabelos e unhas</li>
+              <li>Hipóteses diagnósticas e orientações</li>
+              <li>Plano de tratamento e retorno quando indicado</li>
+            </ul>
+          </div>
+        </section>
+
+
         <section className="section results" id="resultados">
           <div className="section-inner">
             <div className="section-head reveal">
               <div>
-                <div className="overline">Evolução clínica</div>
-                <h2>Resultados apresentados com contexto.</h2>
+                <div className="overline">Acompanhamento</div>
+                <h2>Evolução clínica apresentada com contexto.</h2>
               </div>
               <p>
-                O comparador abaixo simula a experiência de “antes e depois”. Serão usadas
-                apenas imagens reais autorizadas pela clínica.
+                Quando houver registro fotográfico autorizado, a evolução é apresentada como
+                parte do acompanhamento médico — com diagnóstico, tempo de tratamento,
+                conduta e contexto clínico, nunca como promessa de resultado.
               </p>
             </div>
 
@@ -382,7 +531,8 @@ export function ProtoPage() {
               <span>ⓘ</span>
               <div>
                 <b>Conteúdo demonstrativo.</b> As imagens abaixo são referências visuais e
-                não representam caso clínico da SG Dermatologia.
+                não representam caso clínico da SG Dermatologia. Resultados e evolução variam
+                conforme as características clínicas de cada paciente.
               </div>
             </div>
 
@@ -444,11 +594,11 @@ export function ProtoPage() {
             <img src={IMG.clinic} alt="Ambiente clínico moderno — imagem de referência" />
             <div className="clinic-copy reveal">
               <div className="eyebrow">A clínica</div>
-              <h2>Uma experiência pensada nos detalhes.</h2>
+              <h2>Um espaço preparado para consulta, avaliação e acompanhamento.</h2>
               <p>
-                Ambiente reservado, atendimento com horário organizado, escuta
-                individualizada e uma jornada desenhada para transmitir segurança e
-                tranquilidade desde a chegada.
+                Recepção, consultório, mesa de consulta, sala de exame e equipamentos
+                organizados para oferecer privacidade, conforto e segurança em cada etapa do
+                atendimento.
               </p>
             </div>
           </div>
@@ -527,10 +677,11 @@ export function ProtoPage() {
             </div>
             <div className="journey-grid">
               {[
-                { n: "01", t: "Fale com a equipe", p: "Conte brevemente o que procura e receba as orientações iniciais." },
-                { n: "02", t: "Escolha seu horário", p: "Agende a avaliação conforme a disponibilidade da clínica." },
-                { n: "03", t: "Passe pela avaliação", p: "O médico avalia histórico, pele, objetivos e possíveis indicações." },
-                { n: "04", t: "Receba seu plano", p: "Condutas e próximos passos apresentados de forma individualizada." },
+                { n: "01", t: "Entre em contato", p: "Fale com a equipe da clínica pelo WhatsApp." },
+                { n: "02", t: "Conte o motivo da consulta", p: "A equipe faz uma primeira identificação da sua necessidade." },
+                { n: "03", t: "Agende seu horário", p: "Escolha a data conforme a disponibilidade da clínica." },
+                { n: "04", t: "Passe pela avaliação dermatológica", p: "Consulta com história clínica e exame da pele, cabelos e unhas." },
+                { n: "05", t: "Receba orientação e plano de cuidado", p: "Condutas, orientações e acompanhamento quando indicado." },
               ].map((s) => (
                 <article key={s.n} className="journey-card reveal">
                   <div className="num">{s.n}</div>
@@ -613,17 +764,16 @@ export function ProtoPage() {
         <section className="final-cta" id="agendar">
           <div className="final-cta-inner reveal">
             <div className="overline">Sua próxima consulta</div>
-            <h2>Cuide da sua pele com atenção ao que faz você ser única.</h2>
+            <h2>Sua pele merece um cuidado atento e individualizado.</h2>
             <p>
-              Converse com a equipe da SG Dermatologia e encontre o melhor horário para sua
-              avaliação.
+              Converse com a equipe da SG Dermatologia e agende sua consulta.
             </p>
             <button
               className="pill-btn"
               style={{ background: "var(--ink)", color: "white", padding: "17px 24px" }}
               onClick={() => open({ source: "cta_final" })}
             >
-              Falar com a SG no WhatsApp ↗
+              Agendar pelo WhatsApp ↗
             </button>
           </div>
         </section>
