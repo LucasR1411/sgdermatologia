@@ -3,6 +3,10 @@ import { useEffect, useRef, useState } from "react";
 import medHeroExam from "@/assets/med-hero-exam.jpg";
 import medConsult from "@/assets/med-consult.jpg";
 import medDermatoscopy from "@/assets/med-dermatoscopy.jpg";
+import clinicaRecepcao from "@/assets/clinic/recepcao.jpg.asset.json";
+import clinicaRecepcaoEquipe from "@/assets/clinic/recepcao-equipe.jpg.asset.json";
+import clinicaConsultorio from "@/assets/clinic/consultorio.jpg.asset.json";
+import clinicaSalaProcedimentos from "@/assets/clinic/sala-procedimentos.jpg.asset.json";
 import { Link } from "@tanstack/react-router";
 
 import { useLeadDialog } from "@/components/lead-dialog";
@@ -22,10 +26,10 @@ const IMG = {
   doctor2: U("1594824476967-48c8b964273f", 1200),
   after: U("1488426862026-3ee34a7d66df", 1400),
   before: U("1488426862026-3ee34a7d66df", 1400, "&sat=-70"),
-  clinic: U("1629909613654-28e377c37b09", 2200),
-  g1: U("1519494026892-80bbd2d6fd0d", 1500),
-  g2: U("1584982751601-97dcc096659c", 1200),
-  g3: U("1512678080530-7760d81faba6", 1500),
+  clinic: clinicaRecepcao.url,
+  g1: clinicaRecepcaoEquipe.url,
+  g2: clinicaConsultorio.url,
+  g3: clinicaSalaProcedimentos.url,
   map: U("1524661135-423995f22d0b", 1600),
 } as const;
 
@@ -673,7 +677,7 @@ export function ProtoPage() {
 
         <section className="clinic" id="clinica">
           <div className="clinic-stage">
-            <img src={IMG.clinic} alt="Ambiente clínico moderno — imagem de referência" data-zoom="0.16" />
+            <img src={IMG.clinic} alt="Recepção da SG Dermatologia" data-zoom="0.16" />
             <div className="clinic-copy reveal">
               <div className="eyebrow">A clínica</div>
               <h2>Um espaço preparado para consulta, avaliação e acompanhamento.</h2>
@@ -686,16 +690,16 @@ export function ProtoPage() {
           </div>
           <div className="gallery-rail" aria-label="Galeria da clínica">
             <div className="gallery-card reveal">
-              <img src={IMG.g1} alt="Recepção — referência" data-plx="26" />
-              <span className="gallery-label">Recepção · foto oficial a inserir</span>
+              <img src={IMG.g1} alt="Recepção da clínica com a equipe" data-plx="26" />
+              <span className="gallery-label">Recepção</span>
             </div>
             <div className="gallery-card small reveal">
-              <img src={IMG.g2} alt="Consultório — referência" data-plx="26" />
+              <img src={IMG.g2} alt="Consultório médico" data-plx="26" />
               <span className="gallery-label">Consultório</span>
             </div>
             <div className="gallery-card reveal">
-              <img src={IMG.g3} alt="Detalhe do ambiente clínico — referência" data-plx="26" />
-              <span className="gallery-label">Detalhes do ambiente</span>
+              <img src={IMG.g3} alt="Sala de procedimentos e exames" data-plx="26" />
+              <span className="gallery-label">Sala de procedimentos</span>
             </div>
           </div>
         </section>
