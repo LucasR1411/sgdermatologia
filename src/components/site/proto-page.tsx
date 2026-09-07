@@ -247,7 +247,7 @@ export function ProtoPage() {
           </div>
           <div className="nav-actions">
             <button className="nav-cta" onClick={() => open({ source: "header" })}>
-              Agendar avaliação <span>↗</span>
+              Agendar consulta <span>↗</span>
             </button>
             <button
               className="menu-btn"
