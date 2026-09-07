@@ -93,3 +93,6 @@
       padding:110px 28px 38px;opacity:0;visibility:hidden;transition:.3s
     }.proto .mobile-menu.open{opacity:1;visibility:visible}.proto .mobile-menu a{font-family:"Manrope";font-size:42px;letter-spacing:-.05em;padding:10px 0}.proto .mobile-menu small{margin-top:auto;color:#7d857f}
   
+body{background:#f4f1ea}
+.proto{min-height:100vh}
+.proto h1,.proto h2,.proto h3,.proto h4{font-weight:500;letter-spacing:-.05em}
