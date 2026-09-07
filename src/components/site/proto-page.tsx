@@ -12,6 +12,11 @@ import resultDepois from "@/assets/results/result-depois.jpg.asset.json";
 import drSidharta from "@/assets/results/dr-sidharta.jpg.asset.json";
 import drSidhartaFoto from "@/assets/team/dr-sidharta.jpg.asset.json";
 import draGabrielaFoto from "@/assets/team/dra-gabriela.jpg.asset.json";
+import casoPintas from "@/assets/cases/pintas.jpg";
+import casoAcne from "@/assets/cases/acne.jpg";
+import casoDermatite from "@/assets/cases/dermatite.jpg";
+import casoMelasma from "@/assets/cases/melasma.jpg";
+import casoUnhas from "@/assets/cases/unhas.jpg";
 import { Link } from "@tanstack/react-router";
 
 import { useLeadDialog } from "@/components/lead-dialog";
