@@ -760,10 +760,9 @@ export function ProtoPage() {
         <section className="final-cta" id="agendar">
           <div className="final-cta-inner reveal">
             <div className="overline">Sua próxima consulta</div>
-            <h2>Cuide da sua pele com atenção ao que faz você ser única.</h2>
+            <h2>Sua pele merece um cuidado atento e individualizado.</h2>
             <p>
-              Converse com a equipe da SG Dermatologia e encontre o melhor horário para sua
-              avaliação.
+              Converse com a equipe da SG Dermatologia e agende sua consulta.
             </p>
             <button
               className="pill-btn"
