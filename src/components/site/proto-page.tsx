@@ -81,9 +81,9 @@ const FAQ_ITEMS = [
   },
 ];
 
-function useReveal() {
+function useReveal(key?: unknown) {
   useEffect(() => {
-    const els = document.querySelectorAll(".proto .reveal");
+    const els = document.querySelectorAll(".proto .reveal:not(.visible)");
     const io = new IntersectionObserver(
       (entries) => {
         entries.forEach((e) => {
@@ -94,8 +94,9 @@ function useReveal() {
     );
     els.forEach((el) => io.observe(el));
     return () => io.disconnect();
-  }, []);
+  }, [key]);
 }
+
 
 export function ProtoPage() {
   const { open } = useLeadDialog();
