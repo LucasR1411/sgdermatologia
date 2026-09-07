@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 
 import medHeroExam from "@/assets/med-hero-exam.jpg";
-import medConsult from "@/assets/med-consult.jpg";
+
 import medDermatoscopy from "@/assets/med-dermatoscopy.jpg";
 import clinicaRecepcao from "@/assets/clinic/recepcao.jpg.asset.json";
 import clinicaRecepcaoEquipe from "@/assets/clinic/recepcao-equipe.jpg.asset.json";
@@ -9,6 +9,7 @@ import clinicaConsultorio from "@/assets/clinic/consultorio.jpg.asset.json";
 import clinicaSalaProcedimentos from "@/assets/clinic/sala-procedimentos.jpg.asset.json";
 import resultAntes from "@/assets/results/result-antes.jpg.asset.json";
 import resultDepois from "@/assets/results/result-depois.jpg.asset.json";
+import drSidharta from "@/assets/results/dr-sidharta.jpg.asset.json";
 import { Link } from "@tanstack/react-router";
 
 import { useLeadDialog } from "@/components/lead-dialog";
@@ -23,7 +24,7 @@ const IMG = {
   hero: medHeroExam,
   story: U("1758691462878-6edc3d3da1be", 2200),
   dermatoscopy: medDermatoscopy,
-  consultation: medConsult,
+  consultation: drSidharta.url,
   doctor1: U("1559839734-2b71ea197ec2", 1400),
   doctor2: U("1594824476967-48c8b964273f", 1200),
   after: resultDepois.url,
@@ -581,7 +582,7 @@ export function ProtoPage() {
           <div className="consultation-media reveal">
             <img
               src={IMG.consultation}
-              alt="Médica conversando com paciente durante consulta"
+              alt="Dr. Sidharta Gadelha no saguão do Cristal Tower, em Manaus"
             />
           </div>
           <div className="consultation-copy reveal">
