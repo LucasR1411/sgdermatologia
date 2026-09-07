@@ -189,27 +189,27 @@ export type Professional = {
   areas: string[];
 };
 
-/** Placeholders — preencher somente com informações fornecidas pela clínica. */
+/** Dados profissionais fornecidos pela clínica. */
 export const PROFESSIONALS: Professional[] = [
   {
     id: "profissional-1",
-    name: "[NOME DO PROFISSIONAL 1]",
-    role: "[TÍTULO PROFISSIONAL]",
-    crm: "CRM: [CRM]",
-    rqe: "RQE: [RQE]",
-    specialty: "[ESPECIALIDADE]",
-    bio: "[BIOGRAFIA]",
-    areas: ["[ÁREA DE ATUAÇÃO 1]", "[ÁREA DE ATUAÇÃO 2]", "[ÁREA DE ATUAÇÃO 3]"],
+    name: "Dr. Sidharta Gadelha",
+    role: "Dermatologista",
+    crm: "CRM-AM 9328",
+    rqe: "RQE 5425",
+    specialty: "Dermatologia clínica e capilar",
+    bio: "Coordenador de Tricologia do FMT-HVD, com atuação em dermatologia clínica e capilar, diagnóstico e acompanhamento individualizado.",
+    areas: ["Dermatologia clínica", "Tricologia", "Dermatologia capilar"],
   },
   {
     id: "profissional-2",
-    name: "[NOME DO PROFISSIONAL 2]",
-    role: "[TÍTULO PROFISSIONAL]",
-    crm: "CRM: [CRM]",
-    rqe: "RQE: [RQE]",
-    specialty: "[ESPECIALIDADE]",
-    bio: "[BIOGRAFIA]",
-    areas: ["[ÁREA DE ATUAÇÃO 1]", "[ÁREA DE ATUAÇÃO 2]", "[ÁREA DE ATUAÇÃO 3]"],
+    name: "Dra. Gabriela Dutra",
+    role: "Dermatologista",
+    crm: "CRM-AM a confirmar",
+    rqe: "RQE 5026",
+    specialty: "Dermatologia",
+    bio: "Coordenadora de Dermatologia do Hospital Delphina. Preceptora FMT · SBD.",
+    areas: ["Dermatologia clínica", "Dermatologia estética", "Dermatoscopia"],
   },
 ];
 
