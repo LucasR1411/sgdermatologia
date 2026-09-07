@@ -17,6 +17,13 @@ import casoAcne from "@/assets/cases/acne.jpg";
 import casoDermatite from "@/assets/cases/dermatite.jpg";
 import casoMelasma from "@/assets/cases/melasma.jpg";
 import casoUnhas from "@/assets/cases/unhas.jpg";
+import casoTricoscopia from "@/assets/cases/tricoscopia.jpg";
+import casoCouroCabeludo from "@/assets/cases/couro-cabeludo.jpg";
+import casoTransplante from "@/assets/cases/transplante.jpg";
+import casoToxina from "@/assets/cases/toxina.jpg";
+import casoPlanoEstetico from "@/assets/cases/plano-estetico.jpg";
+import casoLaser from "@/assets/cases/laser.jpg";
+import casoPeeling from "@/assets/cases/peeling.jpg";
 import { Link } from "@tanstack/react-router";
 
 import { useLeadDialog } from "@/components/lead-dialog";
