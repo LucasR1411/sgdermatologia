@@ -1,4 +1,8 @@
 import { useEffect, useRef, useState } from "react";
+
+import medHeroExam from "@/assets/med-hero-exam.jpg";
+import medConsult from "@/assets/med-consult.jpg";
+import medDermatoscopy from "@/assets/med-dermatoscopy.jpg";
 import { Link } from "@tanstack/react-router";
 
 import { useLeadDialog } from "@/components/lead-dialog";
@@ -10,10 +14,10 @@ const U = (id: string, w: number, extra = "") =>
   `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&q=86${extra}`;
 
 const IMG = {
-  hero: U("1631217868264-e5b90bb7e133", 2200),
+  hero: medHeroExam,
   story: U("1758691462878-6edc3d3da1be", 2200),
-  dermatoscopy: U("1676312754401-d97fe43c2c4b", 1800),
-  consultation: U("1631217868264-e5b90bb7e133", 1800),
+  dermatoscopy: medDermatoscopy,
+  consultation: medConsult,
   doctor1: U("1559839734-2b71ea197ec2", 1400),
   doctor2: U("1594824476967-48c8b964273f", 1200),
   after: U("1488426862026-3ee34a7d66df", 1400),
