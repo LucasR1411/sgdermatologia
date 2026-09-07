@@ -337,7 +337,7 @@ export function ProtoPage() {
               <div className="story-bg">
                 <img
                   src={IMG.story}
-                  alt="Textura de pele em detalhe"
+                  alt="Consulta médica entre dermatologista e paciente"
                   style={{ transform: `scale(${storyScale}) translateY(${storyShift}px)` }}
                 />
               </div>
