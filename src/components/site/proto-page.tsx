@@ -673,10 +673,11 @@ export function ProtoPage() {
             </div>
             <div className="journey-grid">
               {[
-                { n: "01", t: "Fale com a equipe", p: "Conte brevemente o que procura e receba as orientações iniciais." },
-                { n: "02", t: "Escolha seu horário", p: "Agende a avaliação conforme a disponibilidade da clínica." },
-                { n: "03", t: "Passe pela avaliação", p: "O médico avalia histórico, pele, objetivos e possíveis indicações." },
-                { n: "04", t: "Receba seu plano", p: "Condutas e próximos passos apresentados de forma individualizada." },
+                { n: "01", t: "Entre em contato", p: "Fale com a equipe da clínica pelo WhatsApp." },
+                { n: "02", t: "Conte o motivo da consulta", p: "A equipe faz uma primeira identificação da sua necessidade." },
+                { n: "03", t: "Agende seu horário", p: "Escolha a data conforme a disponibilidade da clínica." },
+                { n: "04", t: "Passe pela avaliação dermatológica", p: "Consulta com história clínica e exame da pele, cabelos e unhas." },
+                { n: "05", t: "Receba orientação e plano de cuidado", p: "Condutas, orientações e acompanhamento quando indicado." },
               ].map((s) => (
                 <article key={s.n} className="journey-card reveal">
                   <div className="num">{s.n}</div>
