@@ -518,12 +518,13 @@ export function ProtoPage() {
           <div className="section-inner">
             <div className="section-head reveal">
               <div>
-                <div className="overline">Evolução clínica</div>
-                <h2>Resultados apresentados com contexto.</h2>
+                <div className="overline">Acompanhamento</div>
+                <h2>Evolução clínica apresentada com contexto.</h2>
               </div>
               <p>
-                O comparador abaixo simula a experiência de “antes e depois”. Serão usadas
-                apenas imagens reais autorizadas pela clínica.
+                Quando houver registro fotográfico autorizado, a evolução é apresentada como
+                parte do acompanhamento médico — com diagnóstico, tempo de tratamento,
+                conduta e contexto clínico, nunca como promessa de resultado.
               </p>
             </div>
 
@@ -531,7 +532,8 @@ export function ProtoPage() {
               <span>ⓘ</span>
               <div>
                 <b>Conteúdo demonstrativo.</b> As imagens abaixo são referências visuais e
-                não representam caso clínico da SG Dermatologia.
+                não representam caso clínico da SG Dermatologia. Resultados e evolução variam
+                conforme as características clínicas de cada paciente.
               </div>
             </div>
 
