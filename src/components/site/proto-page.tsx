@@ -411,10 +411,10 @@ export function ProtoPage() {
 
         <section className="section treatments" id="especialidades">
           <div className="section-inner">
-            <div className="section-head reveal">
+            <div className="section-head reveal clinical-head">
               <div>
-                <div className="overline">Especialidades</div>
-                <h2>{content.headline.replace("\n", " ")}</h2>
+                <div className="overline">Áreas de atendimento</div>
+                <h2>Dermatologia voltada primeiro para saúde, diagnóstico e acompanhamento.</h2>
               </div>
               <p>{content.text}</p>
             </div>
@@ -431,25 +431,85 @@ export function ProtoPage() {
               ))}
             </div>
 
+            <div className="clinical-note reveal">
+              <span className="clinical-note-dot" />
+              <p>
+                <b>{content.label}:</b> {content.headline.replace("\n", " ")} A indicação é
+                sempre definida em consulta, após avaliação médica individual.
+              </p>
+            </div>
+
             <div className="treatment-grid">
-              {content.topics.map((t, i) => (
+              {AREA_CARDS[area].map((c, i) => (
                 <article
-                  key={`${area}-${t.title}`}
-                  className={`treatment-card reveal${i === 0 ? " wide tall" : ""}${i === 1 ? " tall" : ""}${i === 3 ? " wide" : ""}`}
+                  key={`${area}-${c.title}`}
+                  className={`treatment-card reveal${c.size ?? ""}`}
                   style={{ transitionDelay: `${Math.min(i, 5) * 90}ms` }}
                 >
-
-                  <img src={AREA_IMAGES[area][i % AREA_IMAGES[area].length]} alt={t.title} />
+                  <img src={c.img} alt={c.alt} />
                   <div className="treatment-copy">
-                    <small>{content.label}</small>
-                    <h3>{t.title}</h3>
-                    <p>{t.text}</p>
+                    <small>{c.small}</small>
+                    <h3>{c.title}</h3>
+                    <p>{c.text}</p>
                   </div>
                 </article>
               ))}
             </div>
           </div>
         </section>
+
+        <section className="clinical-feature" id="dermatoscopia">
+          <div className="clinical-feature-media reveal">
+            <img
+              src={IMG.dermatoscopy}
+              alt="Dermatologista examinando uma lesão cutânea com instrumento óptico"
+            />
+          </div>
+          <div className="clinical-feature-copy reveal">
+            <div className="overline">Avaliação de pintas e lesões</div>
+            <h2>Um olhar clínico atento faz diferença.</h2>
+            <p>
+              A dermatoscopia complementa o exame dermatológico e auxilia na avaliação de
+              pintas e outras lesões da pele. A necessidade e a periodicidade do
+              acompanhamento são definidas individualmente pelo médico.
+            </p>
+            <div className="clinical-facts">
+              <span>Exame dermatológico</span>
+              <span>Dermatoscopia</span>
+              <span>Acompanhamento</span>
+            </div>
+            <button
+              className="pill-btn clinical-cta"
+              onClick={() => open({ source: "dermatoscopia" })}
+            >
+              Agendar consulta →
+            </button>
+          </div>
+        </section>
+
+        <section className="consultation-strip">
+          <div className="consultation-media reveal">
+            <img
+              src={IMG.consultation}
+              alt="Médica conversando com paciente durante consulta"
+            />
+          </div>
+          <div className="consultation-copy reveal">
+            <div className="overline">Consulta dermatológica</div>
+            <h2>A consulta orienta todo o cuidado.</h2>
+            <p>
+              Mais do que escolher um procedimento, o objetivo é compreender a queixa,
+              examinar a pele e definir a conduta adequada a cada paciente.
+            </p>
+            <ul>
+              <li>História clínica e sintomas</li>
+              <li>Exame da pele, cabelos e unhas</li>
+              <li>Hipóteses diagnósticas e orientações</li>
+              <li>Plano de tratamento e retorno quando indicado</li>
+            </ul>
+          </div>
+        </section>
+
 
         <section className="section results" id="resultados">
           <div className="section-inner">
