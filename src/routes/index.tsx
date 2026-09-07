@@ -1,25 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
 
 import { LeadDialogProvider } from "@/components/lead-dialog";
-import { SiteHeader } from "@/components/site/header";
-import { SiteFooter } from "@/components/site/footer";
-import { MobileCta } from "@/components/site/mobile-cta";
 import { CookieBanner } from "@/components/site/cookie-banner";
-import {
-  Areas,
-  Clinic,
-  Dermatoscopy,
-  Faq,
-  FinalCta,
-  Hero,
-  Journey,
-  Location,
-  Manifesto,
-  Pillars,
-  Professionals,
-  Results,
-  Testimonials,
-} from "@/components/site/sections";
+import { ProtoPage } from "@/components/site/proto-page";
 
 import { CLINIC } from "@/content/site";
 
@@ -79,25 +62,7 @@ export const Route = createFileRoute("/")({
 function Home() {
   return (
     <LeadDialogProvider>
-      <SiteHeader />
-      <main>
-        <Hero />
-        <Manifesto />
-        <Pillars />
-        <Areas />
-        <Dermatoscopy />
-        <Professionals />
-        <Results />
-        <Clinic />
-        <Journey />
-        <Testimonials />
-        <Faq />
-        <Location />
-        <FinalCta />
-
-      </main>
-      <SiteFooter />
-      <MobileCta />
+      <ProtoPage />
       <CookieBanner />
     </LeadDialogProvider>
   );
