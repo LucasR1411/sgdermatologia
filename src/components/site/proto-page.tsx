@@ -582,7 +582,7 @@ export function ProtoPage() {
           <div className="consultation-media reveal">
             <img
               src={IMG.consultation}
-              alt="Médica conversando com paciente durante consulta"
+              alt="Dr. Sidharta Gadelha no saguão do Cristal Tower, em Manaus"
             />
           </div>
           <div className="consultation-copy reveal">
