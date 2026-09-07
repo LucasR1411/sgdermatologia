@@ -312,8 +312,6 @@ export function ProtoPage() {
                   Conhecer áreas de atendimento
                 </a>
               </div>
-
-              </div>
             </div>
           </div>
           <div className="hero-meta">Cristal Office Tower · Manaus</div>
