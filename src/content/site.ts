@@ -318,3 +318,120 @@ export const STATUS_LABELS: Record<string, string> = {
 
 export const MEDICAL_DISCLAIMER =
   "As informações apresentadas neste site possuem caráter informativo e não substituem consulta, diagnóstico ou avaliação médica individual.";
+
+/* ==================== Conteúdo do redesenho (jornada cinematográfica) ==================== */
+
+export const MANIFESTO_LINES = [
+  "Cada pele tem uma história.",
+  "Cada sintoma pode ter diferentes causas.",
+  "Cada paciente precisa ser avaliado individualmente.",
+  "Por isso, o cuidado começa pela consulta.",
+];
+
+export const MANIFESTO_STEPS = [
+  "Avaliação.",
+  "Diagnóstico.",
+  "Orientação.",
+  "Acompanhamento.",
+];
+
+export const PILLARS = [
+  {
+    title: "Avaliação médica individualizada",
+    text: "A consulta é o ponto de partida: histórico, exame clínico e escuta antes de qualquer conduta.",
+  },
+  {
+    title: "Atendimento personalizado",
+    text: "Tempo dedicado a cada paciente, com espaço para dúvidas e explicações claras.",
+  },
+  {
+    title: "Protocolos personalizados",
+    text: "Condutas definidas a partir das características da pele, do histórico e do contexto de vida.",
+  },
+  {
+    title: "Ambiente reservado",
+    text: "Estrutura pensada para privacidade e conforto em todas as etapas do atendimento.",
+  },
+  {
+    title: "Orientações claras",
+    text: "O paciente entende o que está sendo avaliado, indicado e por quê.",
+  },
+  {
+    title: "Acompanhamento",
+    text: "Retornos programados para observar a evolução e ajustar o plano de cuidado.",
+  },
+];
+
+export const AREA_CONTENT: Record<
+  ProcedureCategory,
+  { label: string; headline: string; text: string; topics: { title: string; text: string }[] }
+> = {
+  clinica: {
+    label: "Dermatologia clínica",
+    headline: "Cuidar da pele também\né cuidar da saúde.",
+    text: "Investigação, diagnóstico e acompanhamento de condições que afetam pele, unhas e couro cabeludo.",
+    topics: [
+      { title: "Acne", text: "Avaliação das diferentes formas de acne e definição de conduta individual." },
+      { title: "Melasma", text: "Investigação dos fatores envolvidos e acompanhamento contínuo das manchas." },
+      { title: "Rosácea", text: "Diagnóstico clínico e orientação sobre fatores desencadeantes." },
+      { title: "Dermatites", text: "Avaliação das causas e manejo das diversas formas de dermatite." },
+      { title: "Alterações nas unhas", text: "Exame das unhas para identificar causas infecciosas, inflamatórias ou sistêmicas." },
+      { title: "Avaliação de pintas e lesões", text: "Exame dermatológico com dermatoscopia e acompanhamento ao longo do tempo." },
+      { title: "Doenças do couro cabeludo", text: "Investigação de condições como seborreia e psoríase do couro cabeludo." },
+    ],
+  },
+  capilar: {
+    label: "Dermatologia capilar",
+    headline: "Entender a causa\nvem antes do tratamento.",
+    text: "Avaliação médica do couro cabeludo e dos fios para investigar as causas da queda e orientar o plano de cuidado.",
+    topics: [
+      { title: "Queda de cabelo", text: "Investigação clínica das causas antes de qualquer indicação." },
+      { title: "Alterações do couro cabeludo", text: "Exame do couro cabeludo com apoio de equipamentos dermatológicos." },
+      { title: "Dermatite seborreica", text: "Diagnóstico e manejo clínico, com orientação de rotina." },
+      { title: "Psoríase", text: "Avaliação das lesões e acompanhamento individual." },
+      { title: "Investigação das causas da queda", text: "Histórico, exame clínico e exames complementares quando indicados." },
+      { title: "Avaliação individual", text: "Plano de cuidado construído a partir do quadro de cada paciente." },
+    ],
+  },
+  estetica: {
+    label: "Dermatologia estética",
+    headline: "Resultados começam\ncom uma boa indicação.",
+    text: "Procedimentos dermatológicos são indicados de forma individual, considerando características da pele, histórico, necessidades e expectativas de cada paciente.",
+    topics: [
+      { title: "Avaliação facial", text: "Análise clínica da pele antes de discutir qualquer procedimento." },
+      { title: "Indicação individual", text: "A conduta é definida em consulta, com explicação das possibilidades." },
+      { title: "Cuidados com a qualidade da pele", text: "Orientações e protocolos definidos conforme a avaliação médica." },
+      { title: "Tratamento de manchas", text: "Plano construído a partir da investigação da origem das manchas." },
+      { title: "Acompanhamento", text: "Retornos para observar a resposta da pele ao plano indicado." },
+    ],
+  },
+};
+
+export const JOURNEY = [
+  { title: "Entre em contato", text: "Fale com a equipe pelo WhatsApp." },
+  { title: "Conte o que você procura", text: "A equipe faz uma primeira identificação da sua necessidade." },
+  { title: "Agende sua avaliação", text: "Escolha o melhor dia e horário disponível." },
+  { title: "Passe pela avaliação dermatológica", text: "Consulta com exame clínico e escuta individual." },
+  { title: "Receba seu plano de cuidado", text: "Orientações, indicações e acompanhamento quando necessário." },
+];
+
+/** Placeholders — substituir por casos reais autorizados pela clínica. */
+export const CASES = [
+  {
+    complaint: "[QUEIXA PRINCIPAL]",
+    approach: "[ABORDAGEM UTILIZADA]",
+    time: "[TEMPO DE ACOMPANHAMENTO]",
+    sessions: "[Nº DE SESSÕES, QUANDO APLICÁVEL]",
+    notes: "[OBSERVAÇÕES]",
+  },
+  {
+    complaint: "[QUEIXA PRINCIPAL]",
+    approach: "[ABORDAGEM UTILIZADA]",
+    time: "[TEMPO DE ACOMPANHAMENTO]",
+    sessions: "[Nº DE SESSÕES, QUANDO APLICÁVEL]",
+    notes: "[OBSERVAÇÕES]",
+  },
+];
+
+export const RESULTS_DISCLAIMER =
+  "Resultados variam de acordo com as características individuais de cada paciente.";
