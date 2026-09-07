@@ -166,21 +166,46 @@ const FAQ_ITEMS = [
   },
 ];
 
+const REDUCED = () =>
+  typeof window !== "undefined" &&
+  window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+
 function useReveal(key?: unknown) {
   useEffect(() => {
-    const els = document.querySelectorAll(".proto .reveal:not(.visible)");
+    const els = Array.from(
+      document.querySelectorAll<HTMLElement>(".proto .reveal:not(.visible)"),
+    );
+    if (REDUCED()) {
+      els.forEach((el) => el.classList.add("visible"));
+      return;
+    }
+    // stagger siblings that share a parent (Apple-like sequential entrance)
+    const seen = new Map<Element, number>();
+    els.forEach((el) => {
+      if (el.style.transitionDelay) return;
+      const parent = el.parentElement;
+      if (!parent) return;
+      const i = seen.get(parent) ?? 0;
+      seen.set(parent, i + 1);
+      if (i > 0) el.style.setProperty("--rd", `${Math.min(i * 90, 540)}ms`);
+    });
     const io = new IntersectionObserver(
       (entries) => {
         entries.forEach((e) => {
-          if (e.isIntersecting) e.target.classList.add("visible");
+          if (e.isIntersecting) {
+            e.target.classList.add("visible");
+            io.unobserve(e.target);
+          }
         });
       },
-      { threshold: 0.12 },
+      { threshold: 0.08, rootMargin: "0px 0px -6% 0px" },
     );
     els.forEach((el) => io.observe(el));
     return () => io.disconnect();
   }, [key]);
 }
+
+
 
 
 export function ProtoPage() {
