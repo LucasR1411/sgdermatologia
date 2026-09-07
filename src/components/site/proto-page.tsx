@@ -590,11 +590,11 @@ export function ProtoPage() {
             <img src={IMG.clinic} alt="Ambiente clínico moderno — imagem de referência" />
             <div className="clinic-copy reveal">
               <div className="eyebrow">A clínica</div>
-              <h2>Uma experiência pensada nos detalhes.</h2>
+              <h2>Um espaço preparado para consulta, avaliação e acompanhamento.</h2>
               <p>
-                Ambiente reservado, atendimento com horário organizado, escuta
-                individualizada e uma jornada desenhada para transmitir segurança e
-                tranquilidade desde a chegada.
+                Recepção, consultório, mesa de consulta, sala de exame e equipamentos
+                organizados para oferecer privacidade, conforto e segurança em cada etapa do
+                atendimento.
               </p>
             </div>
           </div>
