@@ -286,28 +286,33 @@ export function ProtoPage() {
       <main>
         <section className="hero" id="inicio">
           <div className="hero-media" style={{ transform: `translate3d(0,${heroY}px,0)` }}>
-            <img src={IMG.hero} alt="Cuidado dermatológico com a pele" />
+            <img
+              src={IMG.hero}
+              alt="Dermatologista realizando exame clínico da pele de uma paciente"
+            />
           </div>
           <div className="hero-content">
             <div>
-              <div className="eyebrow">Dermatologia · Manaus</div>
-              <h1>Pele é história. Cuidamos de cada detalhe.</h1>
+              <div className="eyebrow">Dermatologia médica · Manaus</div>
+              <h1>Dermatologia médica para cuidar da saúde da sua pele.</h1>
             </div>
             <div className="hero-side">
               <p>
-                Ciência, escuta e atendimento individualizado para cuidar da saúde, da
-                beleza e do bem-estar da sua pele.
+                Consulta, investigação, diagnóstico e acompanhamento individualizado para
+                cuidar da pele, cabelos e unhas com segurança.
               </p>
               <div className="hero-actions">
                 <button
                   className="pill-btn pill-light"
                   onClick={() => open({ source: "hero_primary" })}
                 >
-                  Quero agendar uma avaliação
+                  Agendar consulta dermatológica
                 </button>
                 <a className="pill-btn pill-glass" href="#especialidades">
-                  Conhecer especialidades
+                  Conhecer áreas de atendimento
                 </a>
+              </div>
+
               </div>
             </div>
           </div>
