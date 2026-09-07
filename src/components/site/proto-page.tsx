@@ -5,11 +5,6 @@ import { useLeadDialog } from "@/components/lead-dialog";
 import { AREA_CONTENT, CATEGORIES, CLINIC, MEDICAL_DISCLAIMER, type ProcedureCategory } from "@/content/site";
 import { useSiteSettings } from "@/lib/settings";
 
-import medConsult from "@/assets/med-consult.jpg";
-import medDermatoscopy from "@/assets/med-dermatoscopy.jpg";
-import medScalp from "@/assets/med-scalp.jpg";
-import medAesthetic from "@/assets/med-aesthetic.jpg";
-import medEquipment from "@/assets/med-equipment.jpg";
 
 const U = (id: string, w: number, extra = "") =>
   `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&q=86${extra}`;
