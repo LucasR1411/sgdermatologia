@@ -355,12 +355,12 @@ export function ProtoPage() {
           <div className="section-inner">
             <div className="section-head reveal">
               <div>
-                <div className="overline">Especialistas</div>
-                <h2>Conheça quem cuida de você.</h2>
+                <div className="overline">Dermatologistas</div>
+                <h2>Conheça os médicos que acompanham seu cuidado.</h2>
               </div>
               <p>
-                Uma apresentação humana e editorial da formação, áreas de atuação e visão
-                de cuidado de cada médico — não apenas nome e CRM.
+                Formação, CRM, RQE, áreas de atuação e forma de conduzir a consulta. O
+                protagonismo está na relação médico-paciente e na competência clínica.
               </p>
             </div>
 
