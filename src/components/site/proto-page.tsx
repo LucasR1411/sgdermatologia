@@ -10,6 +10,8 @@ import clinicaSalaProcedimentos from "@/assets/clinic/sala-procedimentos.jpg.ass
 import resultAntes from "@/assets/results/result-antes.jpg.asset.json";
 import resultDepois from "@/assets/results/result-depois.jpg.asset.json";
 import drSidharta from "@/assets/results/dr-sidharta.jpg.asset.json";
+import drSidhartaFoto from "@/assets/team/dr-sidharta.jpg.asset.json";
+import draGabrielaFoto from "@/assets/team/dra-gabriela.jpg.asset.json";
 import { Link } from "@tanstack/react-router";
 
 import { useLeadDialog } from "@/components/lead-dialog";
@@ -25,8 +27,8 @@ const IMG = {
   story: U("1758691462878-6edc3d3da1be", 2200),
   dermatoscopy: medDermatoscopy,
   consultation: drSidharta.url,
-  doctor1: U("1559839734-2b71ea197ec2", 1400),
-  doctor2: U("1594824476967-48c8b964273f", 1200),
+  doctor1: drSidhartaFoto.url,
+  doctor2: draGabrielaFoto.url,
   after: resultDepois.url,
   before: resultAntes.url,
   clinic: clinicaRecepcao.url,
