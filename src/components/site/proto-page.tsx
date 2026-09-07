@@ -370,30 +370,30 @@ export function ProtoPage() {
 
             <article className="doctor-feature reveal">
               <div className="doctor-photo">
-                <img src={IMG.doctor1} alt="Retrato profissional — imagem a substituir pela foto oficial" />
+                <img src={IMG.doctor1} alt="Dr. Sidharta Gadelha — dermatologista" />
               </div>
               <div className="doctor-info">
-                <div className="doctor-number">Especialista 01 · Dados a validar</div>
+                <div className="doctor-number">Coordenador de Tricologia · FMT-HVD</div>
                 <div>
                   <h3>
-                    Dra. Nome
+                    Dr. Sidharta
                     <br />
-                    Sobrenome
+                    Gadelha
                   </h3>
-                  <div className="doctor-role">Dermatologia · CRM / RQE a inserir</div>
+                  <div className="doctor-role">Dermatologista · CRM-AM 9328 · RQE 5425</div>
                   <p className="doctor-bio">
-                    Espaço para a trajetória da médica, forma de atender, especializações e
-                    visão sobre cuidado dermatológico.
+                    Coordenador de Tricologia do FMT-HVD. Atuação em dermatologia clínica
+                    e capilar, com foco em diagnóstico e acompanhamento individualizado.
                   </p>
                   <div className="doctor-tags">
                     <span>Dermatologia clínica</span>
+                    <span>Tricologia</span>
                     <span>Dermatologia capilar</span>
-                    <span>Dermatologia estética</span>
                     <span>Dermatoscopia</span>
                   </div>
                 </div>
                 <button className="doctor-link" onClick={() => open({ source: "profissional_1" })}>
-                  <b>Agendar com esta especialista</b>
+                  <b>Agendar com este especialista</b>
                   <i>→</i>
                 </button>
               </div>
@@ -401,10 +401,10 @@ export function ProtoPage() {
 
             <div className="doctor-secondary single">
               <article className="doctor-card reveal">
-                <img src={IMG.doctor2} alt="Retrato profissional — imagem demonstrativa" />
+                <img src={IMG.doctor2} alt="Dra. Gabriela Dutra — dermatologista" />
                 <div className="doctor-card-copy">
-                  <h3>Dra. Nome Sobrenome</h3>
-                  <p>Dermatologia · CRM / RQE a inserir</p>
+                  <h3>Dra. Gabriela Dutra</h3>
+                  <p>Dermatologista · RQE 5026 · Coord. Dermato Hosp. Delphina · Preceptora FMT</p>
                 </div>
               </article>
             </div>
@@ -794,7 +794,11 @@ export function ProtoPage() {
               ))}
               <a href="#faq">Perguntas frequentes</a>
               <a
-                href={contact.instagram.startsWith("http") ? contact.instagram : "https://instagram.com"}
+                href={
+                  contact.instagram.startsWith("http")
+                    ? contact.instagram
+                    : `https://instagram.com/${contact.instagram.replace(/^@/, "")}`
+                }
                 target="_blank"
                 rel="noopener noreferrer"
               >
