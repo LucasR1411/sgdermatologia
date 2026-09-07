@@ -349,8 +349,10 @@ export function ProtoPage() {
               {content.topics.map((t, i) => (
                 <article
                   key={`${area}-${t.title}`}
-                  className={`treatment-card reveal visible${i === 0 ? " wide tall" : ""}${i === 1 ? " tall" : ""}${i === 3 ? " wide" : ""}`}
+                  className={`treatment-card reveal${i === 0 ? " wide tall" : ""}${i === 1 ? " tall" : ""}${i === 3 ? " wide" : ""}`}
+                  style={{ transitionDelay: `${Math.min(i, 5) * 90}ms` }}
                 >
+
                   <img src={AREA_IMAGES[area][i % AREA_IMAGES[area].length]} alt={t.title} />
                   <div className="treatment-copy">
                     <small>{content.label}</small>
