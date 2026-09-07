@@ -81,9 +81,9 @@ const FAQ_ITEMS = [
   },
 ];
 
-function useReveal() {
+function useReveal(key?: unknown) {
   useEffect(() => {
-    const els = document.querySelectorAll(".proto .reveal");
+    const els = document.querySelectorAll(".proto .reveal:not(.visible)");
     const io = new IntersectionObserver(
       (entries) => {
         entries.forEach((e) => {
@@ -94,8 +94,9 @@ function useReveal() {
     );
     els.forEach((el) => io.observe(el));
     return () => io.disconnect();
-  }, []);
+  }, [key]);
 }
+
 
 export function ProtoPage() {
   const { open } = useLeadDialog();
@@ -113,7 +114,7 @@ export function ProtoPage() {
 
   const storyRef = useRef<HTMLDivElement>(null);
 
-  useReveal();
+  useReveal(area);
 
   useEffect(() => {
     const onScroll = () => {
@@ -348,8 +349,10 @@ export function ProtoPage() {
               {content.topics.map((t, i) => (
                 <article
                   key={`${area}-${t.title}`}
-                  className={`treatment-card reveal visible${i === 0 ? " wide tall" : ""}${i === 1 ? " tall" : ""}${i === 3 ? " wide" : ""}`}
+                  className={`treatment-card reveal${i === 0 ? " wide tall" : ""}${i === 1 ? " tall" : ""}${i === 3 ? " wide" : ""}`}
+                  style={{ transitionDelay: `${Math.min(i, 5) * 90}ms` }}
                 >
+
                   <img src={AREA_IMAGES[area][i % AREA_IMAGES[area].length]} alt={t.title} />
                   <div className="treatment-copy">
                     <small>{content.label}</small>
