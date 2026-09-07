@@ -114,7 +114,7 @@ export function ProtoPage() {
 
   const storyRef = useRef<HTMLDivElement>(null);
 
-  useReveal();
+  useReveal(area);
 
   useEffect(() => {
     const onScroll = () => {
