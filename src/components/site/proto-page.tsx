@@ -262,7 +262,7 @@ export function ProtoPage() {
   const [heroY, setHeroY] = useState(0);
   const [storyScale, setStoryScale] = useState(1.12);
   const [storyShift, setStoryShift] = useState(-9);
-  const [area, setArea] = useState<ProcedureCategory>("clinica");
+  const [area, setArea] = useState<ProcedureCategory>("capilar");
   const [faqOpen, setFaqOpen] = useState<number | null>(null);
   const [ba, setBa] = useState(50);
 
@@ -419,6 +419,41 @@ export function ProtoPage() {
             </div>
           </div>
           <div className="hero-meta">Cristal Office Tower · Manaus</div>
+        </section>
+
+        <section className="cap-feature" id="capilar">
+          <div className="cap-feature-media reveal">
+            <img
+              src={casoTransplante}
+              alt="Planejamento médico de transplante capilar com marcação da linha frontal"
+              data-plx
+            />
+          </div>
+          <div className="cap-feature-copy reveal" style={{ transitionDelay: "0.12s" }}>
+            <div className="overline">Destaque · Dermatologia capilar</div>
+            <h2>Investigação da queda e transplante capilar com avaliação médica.</h2>
+            <p>
+              A SG Dermatologia tem a tricologia como uma de suas áreas centrais: do exame do
+              couro cabeludo com tricoscopia ao planejamento individualizado do transplante
+              capilar, cada etapa é conduzida por avaliação médica criteriosa — da causa da
+              queda ao acompanhamento pós-procedimento.
+            </p>
+            <ul className="cap-feature-list">
+              <li>Tricoscopia e exame detalhado do couro cabeludo</li>
+              <li>Investigação das causas da queda de cabelo</li>
+              <li>Transplante capilar com planejamento individualizado</li>
+              <li>Acompanhamento médico em todas as etapas</li>
+            </ul>
+            <div className="cap-feature-actions">
+              <button className="pill-btn" onClick={() => open({ source: "capilar_feature" })}>
+                <b>Avaliar meu caso capilar</b>
+                <i>→</i>
+              </button>
+              <a className="pill-btn pill-outline" href="#especialidades">
+                <b>Ver área capilar</b>
+              </a>
+            </div>
+          </div>
         </section>
 
         <section className="intro">

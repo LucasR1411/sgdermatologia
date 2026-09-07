@@ -29,9 +29,9 @@ export const MAPS_QUERY = encodeURIComponent(
 export type ProcedureCategory = "clinica" | "estetica" | "capilar";
 
 export const CATEGORIES: { id: ProcedureCategory; label: string }[] = [
+  { id: "capilar", label: "Dermatologia capilar" },
   { id: "clinica", label: "Dermatologia clínica" },
   { id: "estetica", label: "Dermatologia estética" },
-  { id: "capilar", label: "Dermatologia capilar" },
 ];
 
 export type Procedure = {
