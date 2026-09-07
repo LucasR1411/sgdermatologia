@@ -7,6 +7,8 @@ import clinicaRecepcao from "@/assets/clinic/recepcao.jpg.asset.json";
 import clinicaRecepcaoEquipe from "@/assets/clinic/recepcao-equipe.jpg.asset.json";
 import clinicaConsultorio from "@/assets/clinic/consultorio.jpg.asset.json";
 import clinicaSalaProcedimentos from "@/assets/clinic/sala-procedimentos.jpg.asset.json";
+import resultAntes from "@/assets/results/result-antes.jpg.asset.json";
+import resultDepois from "@/assets/results/result-depois.jpg.asset.json";
 import { Link } from "@tanstack/react-router";
 
 import { useLeadDialog } from "@/components/lead-dialog";
@@ -24,8 +26,8 @@ const IMG = {
   consultation: medConsult,
   doctor1: U("1559839734-2b71ea197ec2", 1400),
   doctor2: U("1594824476967-48c8b964273f", 1200),
-  after: U("1488426862026-3ee34a7d66df", 1400),
-  before: U("1488426862026-3ee34a7d66df", 1400, "&sat=-70"),
+  after: resultDepois.url,
+  before: resultAntes.url,
   clinic: clinicaRecepcao.url,
   g1: clinicaRecepcaoEquipe.url,
   g2: clinicaConsultorio.url,
@@ -606,29 +608,15 @@ export function ProtoPage() {
                 <div className="overline">Acompanhamento</div>
                 <h2>Evolução clínica apresentada com contexto.</h2>
               </div>
-              <p>
-                Quando houver registro fotográfico autorizado, a evolução é apresentada como
-                parte do acompanhamento médico — com diagnóstico, tempo de tratamento,
-                conduta e contexto clínico, nunca como promessa de resultado.
-              </p>
-            </div>
-
-            <div className="results-disclaimer reveal">
-              <span>ⓘ</span>
-              <div>
-                <b>Conteúdo demonstrativo.</b> As imagens abaixo são referências visuais e
-                não representam caso clínico da SG Dermatologia. Resultados e evolução variam
-                conforme as características clínicas de cada paciente.
-              </div>
             </div>
 
             <div className="result-showcase reveal">
               <div className="before-after" style={{ ["--pos" as string]: `${ba}%` }}>
                 <div className="img-after">
-                  <img src={IMG.after} alt="Imagem demonstrativa — depois" />
+                  <img src={IMG.after} alt="Evolução capilar — depois do tratamento" />
                 </div>
                 <div className="img-before">
-                  <img src={IMG.before} alt="Imagem demonstrativa — antes" />
+                  <img src={IMG.before} alt="Evolução capilar — antes do tratamento" />
                 </div>
                 <span className="ba-label before">Antes</span>
                 <span className="ba-label after">Depois</span>
@@ -644,22 +632,12 @@ export function ProtoPage() {
               </div>
               <div className="result-info">
                 <div>
-                  <div className="overline">Caso educativo · Placeholder</div>
-                  <h3>Acompanhamento de condição dermatológica.</h3>
+                  <div className="overline">Tricologia · Queda de cabelo</div>
+                  <h3>Recuperação da densidade capilar com acompanhamento médico.</h3>
                   <p>
-                    Resumo do caso: indicação, tempo de evolução, conduta adotada e fatores
-                    individuais que podem influenciar o resultado.
+                    Caso acompanhado na SG Dermatologia, com investigação das causas da queda,
+                    definição de conduta individualizada e reavaliações ao longo do tratamento.
                   </p>
-                  <div className="result-meta">
-                    <div>
-                      <small>Período</small>
-                      <b>Ex.: 12 semanas</b>
-                    </div>
-                    <div>
-                      <small>Indicação</small>
-                      <b>Após avaliação médica</b>
-                    </div>
-                  </div>
                   <p style={{ fontSize: 13 }}>
                     Resultados variam de pessoa para pessoa. Nenhuma evolução clínica deve
                     ser interpretada como promessa de resultado.
