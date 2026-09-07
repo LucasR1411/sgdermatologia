@@ -10,7 +10,7 @@ const U = (id: string, w: number, extra = "") =>
   `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&q=86${extra}`;
 
 const IMG = {
-  hero: U("1676312754401-d97fe43c2c4b", 2200),
+  hero: U("1631217868264-e5b90bb7e133", 2200),
   story: U("1758691462878-6edc3d3da1be", 2200),
   dermatoscopy: U("1676312754401-d97fe43c2c4b", 1800),
   consultation: U("1631217868264-e5b90bb7e133", 1800),
