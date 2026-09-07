@@ -12,6 +12,11 @@ import resultDepois from "@/assets/results/result-depois.jpg.asset.json";
 import drSidharta from "@/assets/results/dr-sidharta.jpg.asset.json";
 import drSidhartaFoto from "@/assets/team/dr-sidharta.jpg.asset.json";
 import draGabrielaFoto from "@/assets/team/dra-gabriela.jpg.asset.json";
+import casoPintas from "@/assets/cases/pintas.jpg";
+import casoAcne from "@/assets/cases/acne.jpg";
+import casoDermatite from "@/assets/cases/dermatite.jpg";
+import casoMelasma from "@/assets/cases/melasma.jpg";
+import casoUnhas from "@/assets/cases/unhas.jpg";
 import { Link } from "@tanstack/react-router";
 
 import { useLeadDialog } from "@/components/lead-dialog";
@@ -76,40 +81,40 @@ type AreaCard = {
 const AREA_CARDS: Record<ProcedureCategory, AreaCard[]> = {
   clinica: [
     {
-      img: U("1676312754401-d97fe43c2c4b", 1600),
-      alt: "Exame dermatológico de lesão da pele em ambiente clínico",
+      img: casoPintas,
+      alt: "Exame dermatoscópico de lesão pigmentada na pele",
       small: "Dermatologia clínica · exame",
       title: "Avaliação de pintas e lesões",
       text: "Dermatoscopia e acompanhamento de lesões pigmentadas para rastreamento precoce, conforme avaliação médica.",
       size: " wide tall",
     },
     {
-      img: U("1758691462863-9e1b8a863140", 1100),
-      alt: "Médica em consulta com paciente",
-      small: "Dermatologia clínica · consulta",
+      img: casoAcne,
+      alt: "Caso clínico de acne na face com lesões inflamatórias",
+      small: "Dermatologia clínica · caso",
       title: "Acne",
       text: "Avaliação das diferentes formas de acne, histórico, inflamação, cicatrizes e definição de conduta individualizada.",
       size: " tall",
     },
     {
-      img: U("1631217868264-e5b90bb7e133", 1100),
-      alt: "Consulta médica dermatológica",
-      small: "Dermatologia clínica",
+      img: casoDermatite,
+      alt: "Caso clínico de dermatite na pele do braço",
+      small: "Dermatologia clínica · caso",
       title: "Dermatites",
       text: "Investigação de sintomas, gatilhos e formas de dermatite com foco em controle clínico e qualidade de vida.",
     },
     {
-      img: U("1758691462878-6edc3d3da1be", 1600),
-      alt: "Dermatologista orientando paciente durante consulta",
-      small: "Dermatologia clínica",
+      img: casoMelasma,
+      alt: "Caso clínico de melasma com manchas castanhas na face",
+      small: "Dermatologia clínica · caso",
       title: "Melasma e rosácea",
       text: "Diagnóstico, avaliação de fatores associados, orientações e acompanhamento individual de condições crônicas da pele.",
       size: " wide",
     },
     {
-      img: U("1584982751601-97dcc096659c", 1000),
-      alt: "Ambiente de consultório médico",
-      small: "Dermatologia clínica",
+      img: casoUnhas,
+      alt: "Caso clínico de alteração ungueal nas unhas das mãos",
+      small: "Dermatologia clínica · caso",
       title: "Alterações nas unhas",
       text: "Avaliação de alterações ungueais de origem infecciosa, inflamatória ou sistêmica.",
     },
