@@ -1,0 +1,673 @@
+import { useEffect, useRef, useState } from "react";
+import { Link } from "@tanstack/react-router";
+
+import { useLeadDialog } from "@/components/lead-dialog";
+import { AREA_CONTENT, CATEGORIES, CLINIC, MEDICAL_DISCLAIMER, type ProcedureCategory } from "@/content/site";
+import { useSiteSettings } from "@/lib/settings";
+
+import medConsult from "@/assets/med-consult.jpg";
+import medDermatoscopy from "@/assets/med-dermatoscopy.jpg";
+import medScalp from "@/assets/med-scalp.jpg";
+import medAesthetic from "@/assets/med-aesthetic.jpg";
+import medEquipment from "@/assets/med-equipment.jpg";
+
+const IMG = {
+  hero: "https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=2200&q=88",
+  story: "https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?auto=format&fit=crop&w=2200&q=85",
+  doctor1: "https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=1400&q=86",
+  doctor2: "https://images.unsplash.com/photo-1594824476967-48c8b964273f?auto=format&fit=crop&w=1200&q=86",
+  after: "https://images.unsplash.com/photo-1488426862026-3ee34a7d66df?auto=format&fit=crop&w=1400&q=86",
+  before:
+    "https://images.unsplash.com/photo-1488426862026-3ee34a7d66df?auto=format&fit=crop&w=1400&q=60&sat=-70",
+  clinic: "https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=2200&q=86",
+  g1: "https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=1500&q=84",
+  g2: "https://images.unsplash.com/photo-1584982751601-97dcc096659c?auto=format&fit=crop&w=1200&q=84",
+  g3: "https://images.unsplash.com/photo-1512678080530-7760d81faba6?auto=format&fit=crop&w=1500&q=84",
+  map: "https://images.unsplash.com/photo-1524661135-423995f22d0b?auto=format&fit=crop&w=1600&q=82",
+} as const;
+
+const NAV = [
+  { href: "#especialistas", label: "Especialistas" },
+  { href: "#especialidades", label: "Especialidades" },
+  { href: "#resultados", label: "Resultados" },
+  { href: "#clinica", label: "A clínica" },
+  { href: "#localizacao", label: "Localização" },
+];
+
+const STORY = [
+  {
+    small: "01 · Primeiro, compreender",
+    title: "Olhar antes de indicar.",
+    text: "Cada conduta começa com avaliação médica e entendimento do que realmente faz sentido para a sua pele.",
+  },
+  {
+    small: "02 · Depois, personalizar",
+    title: "Um plano construído para você.",
+    text: "Protocolos são adaptados ao tipo de pele, histórico, rotina e objetivos — sem soluções genéricas.",
+  },
+  {
+    small: "03 · Sempre, acompanhar",
+    title: "Resultado é processo, não promessa.",
+    text: "Acompanhamento, orientação e revisão de condutas fazem parte de uma dermatologia responsável e próxima.",
+  },
+];
+
+const AREA_IMAGES: Record<ProcedureCategory, string[]> = {
+  clinica: [medConsult, medDermatoscopy, medEquipment, medConsult, medDermatoscopy, medEquipment, medConsult],
+  estetica: [medAesthetic, medConsult, medEquipment, medAesthetic, medConsult],
+  capilar: [medScalp, medConsult, medEquipment, medScalp, medConsult, medScalp],
+};
+
+const FAQ_ITEMS = [
+  {
+    q: "Preciso passar por avaliação antes de realizar um procedimento?",
+    a: "Sim. A indicação deve partir de avaliação médica individual para que o profissional entenda seu histórico, características da pele, objetivos e possíveis contraindicações.",
+  },
+  {
+    q: "Como faço para agendar?",
+    a: "O agendamento pode ser iniciado pelo WhatsApp da clínica. A equipe confirma o profissional, data e horário disponíveis.",
+  },
+  {
+    q: "A clínica atende por convênio?",
+    a: "Informação a ser confirmada pela SG Dermatologia antes da publicação.",
+  },
+  {
+    q: "Posso realizar o procedimento no mesmo dia?",
+    a: "Depende da avaliação, indicação médica, disponibilidade e características do procedimento. A equipe poderá orientar durante o agendamento.",
+  },
+  {
+    q: "Onde fica a SG Dermatologia?",
+    a: `${CLINIC.address.full}.`,
+  },
+];
+
+function useReveal() {
+  useEffect(() => {
+    const els = document.querySelectorAll(".proto .reveal");
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => {
+          if (e.isIntersecting) e.target.classList.add("visible");
+        });
+      },
+      { threshold: 0.12 },
+    );
+    els.forEach((el) => io.observe(el));
+    return () => io.disconnect();
+  }, []);
+}
+
+export function ProtoPage() {
+  const { open } = useLeadDialog();
+  const { contact, hours, institutional } = useSiteSettings();
+
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [progress, setProgress] = useState(0);
+  const [storyIdx, setStoryIdx] = useState(0);
+  const [heroY, setHeroY] = useState(0);
+  const [storyScale, setStoryScale] = useState(1.12);
+  const [storyShift, setStoryShift] = useState(-9);
+  const [area, setArea] = useState<ProcedureCategory>("clinica");
+  const [faqOpen, setFaqOpen] = useState<number | null>(null);
+  const [ba, setBa] = useState(50);
+
+  const storyRef = useRef<HTMLDivElement>(null);
+
+  useReveal();
+
+  useEffect(() => {
+    const onScroll = () => {
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      setProgress(max > 0 ? (window.scrollY / max) * 100 : 0);
+      setHeroY(Math.min(window.scrollY * 0.16, 120));
+
+      const el = storyRef.current;
+      if (el) {
+        const r = el.getBoundingClientRect();
+        const total = el.offsetHeight - window.innerHeight;
+        const passed = Math.min(Math.max(-r.top, 0), total);
+        const p = total > 0 ? passed / total : 0;
+        setStoryIdx(Math.min(STORY.length - 1, Math.floor(p * STORY.length)));
+        setStoryScale(1.12 + p * 0.08);
+        setStoryShift((p - 0.5) * 18);
+      }
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  useEffect(() => {
+    document.body.classList.toggle("menu-open", menuOpen);
+    return () => document.body.classList.remove("menu-open");
+  }, [menuOpen]);
+
+  const content = AREA_CONTENT[area];
+
+  return (
+    <div className="proto">
+      <div className="page-progress">
+        <span style={{ width: `${progress}%` }} />
+      </div>
+
+      <div className="nav-shell">
+        <nav className="nav" aria-label="Navegação principal">
+          <a className="brand" href="#inicio">
+            <span className="brand-mark">SG</span>
+            <span className="brand-text">SG Dermatologia</span>
+          </a>
+          <div className="nav-links">
+            {NAV.map((n) => (
+              <a key={n.href} href={n.href}>
+                {n.label}
+              </a>
+            ))}
+          </div>
+          <div className="nav-actions">
+            <button className="nav-cta" onClick={() => open({ source: "header" })}>
+              Agendar avaliação <span>↗</span>
+            </button>
+            <button
+              className="menu-btn"
+              aria-label={menuOpen ? "Fechar menu" : "Abrir menu"}
+              onClick={() => setMenuOpen((v) => !v)}
+            >
+              {menuOpen ? "×" : "☰"}
+            </button>
+          </div>
+        </nav>
+      </div>
+
+      <div className={`mobile-menu${menuOpen ? " open" : ""}`}>
+        {NAV.map((n) => (
+          <a key={n.href} href={n.href} onClick={() => setMenuOpen(false)}>
+            {n.label}
+          </a>
+        ))}
+        <a
+          href="#agendar"
+          onClick={() => {
+            setMenuOpen(false);
+            open({ source: "menu_mobile" });
+          }}
+        >
+          Agendar
+        </a>
+        <small>SG Dermatologia · Manaus, Amazonas</small>
+      </div>
+
+      <main>
+        <section className="hero" id="inicio">
+          <div className="hero-media" style={{ transform: `translate3d(0,${heroY}px,0)` }}>
+            <img src={IMG.hero} alt="Cuidado dermatológico com a pele" />
+          </div>
+          <div className="hero-content">
+            <div>
+              <div className="eyebrow">Dermatologia · Manaus</div>
+              <h1>Pele é história. Cuidamos de cada detalhe.</h1>
+            </div>
+            <div className="hero-side">
+              <p>
+                Ciência, escuta e atendimento individualizado para cuidar da saúde, da
+                beleza e do bem-estar da sua pele.
+              </p>
+              <div className="hero-actions">
+                <button
+                  className="pill-btn pill-light"
+                  onClick={() => open({ source: "hero_primary" })}
+                >
+                  Quero agendar uma avaliação
+                </button>
+                <a className="pill-btn pill-glass" href="#especialidades">
+                  Conhecer especialidades
+                </a>
+              </div>
+            </div>
+          </div>
+          <div className="hero-meta">Cristal Office Tower · Manaus</div>
+        </section>
+
+        <section className="intro">
+          <div className="intro-inner reveal">
+            <div className="kicker">SG Dermatologia</div>
+            <h2>
+              Não existe pele igual. <span>Por isso, o cuidado também não pode ser.</span>
+            </h2>
+            <p>
+              A avaliação parte da sua história, características da pele e objetivos. A
+              partir daí, construímos um plano de cuidado individual, com indicação médica
+              criteriosa e acompanhamento próximo.
+            </p>
+          </div>
+        </section>
+
+        <section className="story" aria-label="Princípios da SG Dermatologia">
+          <div className="story-sticky" ref={storyRef}>
+            <div className="story-frame">
+              <div className="story-bg">
+                <img
+                  src={IMG.story}
+                  alt="Textura de pele em detalhe"
+                  style={{ transform: `scale(${storyScale}) translateY(${storyShift}px)` }}
+                />
+              </div>
+              <div className="story-copy">
+                {STORY.map((s, i) => (
+                  <div key={s.title} className={`story-step${i === storyIdx ? " active" : ""}`}>
+                    <div>
+                      <small>{s.small}</small>
+                      <h2>{s.title}</h2>
+                      <p>{s.text}</p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section className="section" id="especialistas">
+          <div className="section-inner">
+            <div className="section-head reveal">
+              <div>
+                <div className="overline">Especialistas</div>
+                <h2>Conheça quem cuida de você.</h2>
+              </div>
+              <p>
+                Uma apresentação humana e editorial da formação, áreas de atuação e visão
+                de cuidado de cada médico — não apenas nome e CRM.
+              </p>
+            </div>
+
+            <article className="doctor-feature reveal">
+              <div className="doctor-photo">
+                <img src={IMG.doctor1} alt="Retrato profissional — imagem a substituir pela foto oficial" />
+              </div>
+              <div className="doctor-info">
+                <div className="doctor-number">Especialista 01 · Dados a validar</div>
+                <div>
+                  <h3>
+                    Dra. Nome
+                    <br />
+                    Sobrenome
+                  </h3>
+                  <div className="doctor-role">Dermatologia · CRM / RQE a inserir</div>
+                  <p className="doctor-bio">
+                    Espaço para a trajetória da médica, forma de atender, especializações e
+                    visão sobre cuidado dermatológico.
+                  </p>
+                  <div className="doctor-tags">
+                    <span>Dermatologia clínica</span>
+                    <span>Dermatologia capilar</span>
+                    <span>Dermatologia estética</span>
+                    <span>Dermatoscopia</span>
+                  </div>
+                </div>
+                <button className="doctor-link" onClick={() => open({ source: "profissional_1" })}>
+                  <b>Agendar com esta especialista</b>
+                  <i>→</i>
+                </button>
+              </div>
+            </article>
+
+            <div className="doctor-secondary single">
+              <article className="doctor-card reveal">
+                <img src={IMG.doctor2} alt="Retrato profissional — imagem demonstrativa" />
+                <div className="doctor-card-copy">
+                  <h3>Dra. Nome Sobrenome</h3>
+                  <p>Dermatologia · CRM / RQE a inserir</p>
+                </div>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <section className="section treatments" id="especialidades">
+          <div className="section-inner">
+            <div className="section-head reveal">
+              <div>
+                <div className="overline">Especialidades</div>
+                <h2>{content.headline.replace("\n", " ")}</h2>
+              </div>
+              <p>{content.text}</p>
+            </div>
+
+            <div className="treatment-nav reveal" aria-label="Selecionar área da dermatologia">
+              {CATEGORIES.map((c) => (
+                <button
+                  key={c.id}
+                  className={area === c.id ? "active" : undefined}
+                  onClick={() => setArea(c.id)}
+                >
+                  {c.label}
+                </button>
+              ))}
+            </div>
+
+            <div className="treatment-grid">
+              {content.topics.map((t, i) => (
+                <article
+                  key={`${area}-${t.title}`}
+                  className={`treatment-card reveal visible${i === 0 ? " wide tall" : ""}${i === 1 ? " tall" : ""}${i === 3 ? " wide" : ""}`}
+                >
+                  <img src={AREA_IMAGES[area][i % AREA_IMAGES[area].length]} alt={t.title} />
+                  <div className="treatment-copy">
+                    <small>{content.label}</small>
+                    <h3>{t.title}</h3>
+                    <p>{t.text}</p>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section className="section results" id="resultados">
+          <div className="section-inner">
+            <div className="section-head reveal">
+              <div>
+                <div className="overline">Evolução clínica</div>
+                <h2>Resultados apresentados com contexto.</h2>
+              </div>
+              <p>
+                O comparador abaixo simula a experiência de “antes e depois”. Serão usadas
+                apenas imagens reais autorizadas pela clínica.
+              </p>
+            </div>
+
+            <div className="results-disclaimer reveal">
+              <span>ⓘ</span>
+              <div>
+                <b>Conteúdo demonstrativo.</b> As imagens abaixo são referências visuais e
+                não representam caso clínico da SG Dermatologia.
+              </div>
+            </div>
+
+            <div className="result-showcase reveal">
+              <div className="before-after" style={{ ["--pos" as string]: `${ba}%` }}>
+                <div className="img-after">
+                  <img src={IMG.after} alt="Imagem demonstrativa — depois" />
+                </div>
+                <div className="img-before">
+                  <img src={IMG.before} alt="Imagem demonstrativa — antes" />
+                </div>
+                <span className="ba-label before">Antes</span>
+                <span className="ba-label after">Depois</span>
+                <div className="ba-line" />
+                <input
+                  aria-label="Comparar antes e depois"
+                  type="range"
+                  min={0}
+                  max={100}
+                  value={ba}
+                  onChange={(e) => setBa(Number(e.target.value))}
+                />
+              </div>
+              <div className="result-info">
+                <div>
+                  <div className="overline">Caso educativo · Placeholder</div>
+                  <h3>Acompanhamento de condição dermatológica.</h3>
+                  <p>
+                    Resumo do caso: indicação, tempo de evolução, conduta adotada e fatores
+                    individuais que podem influenciar o resultado.
+                  </p>
+                  <div className="result-meta">
+                    <div>
+                      <small>Período</small>
+                      <b>Ex.: 12 semanas</b>
+                    </div>
+                    <div>
+                      <small>Indicação</small>
+                      <b>Após avaliação médica</b>
+                    </div>
+                  </div>
+                  <p style={{ fontSize: 13 }}>
+                    Resultados variam de pessoa para pessoa. Nenhuma evolução clínica deve
+                    ser interpretada como promessa de resultado.
+                  </p>
+                </div>
+                <div className="case-dots">
+                  <span className="active" />
+                  <span />
+                  <span />
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section className="clinic" id="clinica">
+          <div className="clinic-stage">
+            <img src={IMG.clinic} alt="Ambiente clínico moderno — imagem de referência" />
+            <div className="clinic-copy reveal">
+              <div className="eyebrow">A clínica</div>
+              <h2>Uma experiência pensada nos detalhes.</h2>
+              <p>
+                Ambiente reservado, atendimento com horário organizado, escuta
+                individualizada e uma jornada desenhada para transmitir segurança e
+                tranquilidade desde a chegada.
+              </p>
+            </div>
+          </div>
+          <div className="gallery-rail" aria-label="Galeria da clínica">
+            <div className="gallery-card">
+              <img src={IMG.g1} alt="Recepção — referência" />
+              <span className="gallery-label">Recepção · foto oficial a inserir</span>
+            </div>
+            <div className="gallery-card small">
+              <img src={IMG.g2} alt="Consultório — referência" />
+              <span className="gallery-label">Consultório</span>
+            </div>
+            <div className="gallery-card">
+              <img src={IMG.g3} alt="Detalhe do ambiente clínico — referência" />
+              <span className="gallery-label">Detalhes do ambiente</span>
+            </div>
+          </div>
+        </section>
+
+        <section className="section testimonials" id="depoimentos">
+          <div className="section-inner">
+            <div className="section-head reveal">
+              <div>
+                <div className="overline">Depoimentos</div>
+                <h2>Experiências contadas por quem já passou pela SG.</h2>
+              </div>
+              <p>
+                Relatos curtos, naturais e sóbrios, sem promessas de resultado, publicados
+                somente após autorização.
+              </p>
+            </div>
+
+            <div className="quote-rail reveal">
+              {[
+                {
+                  i: "AM",
+                  t: "“O que mais me marcou foi a atenção durante a consulta e a clareza para explicar cada etapa do cuidado.”",
+                },
+                {
+                  i: "LS",
+                  t: "“Me senti ouvida desde o primeiro contato. A consulta foi tranquila e todo o plano foi explicado com calma.”",
+                },
+                {
+                  i: "RC",
+                  t: "“Gostei principalmente do acompanhamento e do cuidado em ajustar as orientações à minha rotina.”",
+                },
+              ].map((q) => (
+                <article key={q.i} className="quote-card">
+                  <div className="stars">★★★★★</div>
+                  <blockquote>{q.t}</blockquote>
+                  <div className="quote-person">
+                    <div className="avatar">{q.i}</div>
+                    <div>Paciente · depoimento ilustrativo</div>
+                  </div>
+                </article>
+              ))}
+            </div>
+            <div className="review-note">
+              * Textos demonstrativos. Substituir por depoimentos reais com autorização
+              antes da publicação.
+            </div>
+          </div>
+        </section>
+
+        <section className="section journey" id="como-funciona">
+          <div className="section-inner">
+            <div className="section-head reveal">
+              <div>
+                <div className="overline">Como funciona</div>
+                <h2>Do primeiro contato ao plano de cuidado.</h2>
+              </div>
+              <p>
+                Uma jornada simples ajuda o paciente a entender o próximo passo e reduz a
+                ansiedade antes da consulta.
+              </p>
+            </div>
+            <div className="journey-grid">
+              {[
+                { n: "01", t: "Fale com a equipe", p: "Conte brevemente o que procura e receba as orientações iniciais." },
+                { n: "02", t: "Escolha seu horário", p: "Agende a avaliação conforme a disponibilidade da clínica." },
+                { n: "03", t: "Passe pela avaliação", p: "O médico avalia histórico, pele, objetivos e possíveis indicações." },
+                { n: "04", t: "Receba seu plano", p: "Condutas e próximos passos apresentados de forma individualizada." },
+              ].map((s) => (
+                <article key={s.n} className="journey-card reveal">
+                  <div className="num">{s.n}</div>
+                  <div>
+                    <h3>{s.t}</h3>
+                    <p>{s.p}</p>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section className="section faq" id="faq">
+          <div className="section-inner faq-wrap">
+            <div className="faq-side">
+              <div className="overline">Perguntas frequentes</div>
+              <h2>Dúvidas antes da sua consulta?</h2>
+            </div>
+            <div className="faq-list">
+              {FAQ_ITEMS.map((f, i) => (
+                <div key={f.q} className={`faq-item${faqOpen === i ? " open" : ""}`}>
+                  <button
+                    className="faq-q"
+                    aria-expanded={faqOpen === i}
+                    onClick={() => setFaqOpen(faqOpen === i ? null : i)}
+                  >
+                    <span>{f.q}</span>
+                    <span>+</span>
+                  </button>
+                  <div className="faq-a">
+                    <div>
+                      <p>{f.a}</p>
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section className="location" id="localizacao">
+          <div className="location-card reveal">
+            <div className="location-info">
+              <div>
+                <div className="overline">Localização</div>
+                <h2>No coração de Manaus.</h2>
+                <p className="address">
+                  Cristal Office Tower
+                  <br />
+                  {CLINIC.address.street}
+                  <br />
+                  Sala 909 · Manaus — AM
+                </p>
+              </div>
+              <div>
+                <p>
+                  {hours.weekdays}
+                  <br />
+                  {hours.saturday}
+                </p>
+                <a
+                  className="pill-btn"
+                  style={{ background: "var(--ink)", color: "white", width: "max-content" }}
+                  href="https://www.google.com/maps/search/?api=1&query=Cristal+Office+Tower+Manaus"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Traçar rota ↗
+                </a>
+              </div>
+            </div>
+            <div className="location-map">
+              <img src={IMG.map} alt="Mapa da localização da clínica" />
+              <div className="map-pin">SG</div>
+            </div>
+          </div>
+        </section>
+
+        <section className="final-cta" id="agendar">
+          <div className="final-cta-inner reveal">
+            <div className="overline">Sua próxima consulta</div>
+            <h2>Cuide da sua pele com atenção ao que faz você ser única.</h2>
+            <p>
+              Converse com a equipe da SG Dermatologia e encontre o melhor horário para sua
+              avaliação.
+            </p>
+            <button
+              className="pill-btn"
+              style={{ background: "var(--ink)", color: "white", padding: "17px 24px" }}
+              onClick={() => open({ source: "cta_final" })}
+            >
+              Falar com a SG no WhatsApp ↗
+            </button>
+          </div>
+        </section>
+      </main>
+
+      <footer>
+        <div className="footer-inner">
+          <div className="footer-top">
+            <div>
+              <div className="footer-brand">SG Dermatologia</div>
+              <p className="footer-note">{MEDICAL_DISCLAIMER}</p>
+            </div>
+            <div className="footer-links">
+              {NAV.map((n) => (
+                <a key={n.href} href={n.href}>
+                  {n.label}
+                </a>
+              ))}
+              <a href="#faq">Perguntas frequentes</a>
+              <a
+                href={contact.instagram.startsWith("http") ? contact.instagram : "https://instagram.com"}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Instagram
+              </a>
+              <Link to="/privacidade">Política de Privacidade</Link>
+              <Link to="/cookies">Cookies</Link>
+              <Link to="/termos">Termos de Uso</Link>
+            </div>
+          </div>
+          <div className="footer-bottom">
+            <span>© {new Date().getFullYear()} SG Dermatologia. Todos os direitos reservados.</span>
+            <span>
+              {institutional.legal_name} · CNPJ {institutional.cnpj}
+            </span>
+          </div>
+        </div>
+      </footer>
+
+      <button
+        className="floating-wa"
+        aria-label="Agendar pelo WhatsApp"
+        onClick={() => open({ source: "mobile_sticky" })}
+      >
+        WA
+      </button>
+    </div>
+  );
+}
