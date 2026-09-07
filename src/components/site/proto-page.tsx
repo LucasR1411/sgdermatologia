@@ -7,6 +7,8 @@ import clinicaRecepcao from "@/assets/clinic/recepcao.jpg.asset.json";
 import clinicaRecepcaoEquipe from "@/assets/clinic/recepcao-equipe.jpg.asset.json";
 import clinicaConsultorio from "@/assets/clinic/consultorio.jpg.asset.json";
 import clinicaSalaProcedimentos from "@/assets/clinic/sala-procedimentos.jpg.asset.json";
+import resultAntes from "@/assets/results/result-antes.jpg.asset.json";
+import resultDepois from "@/assets/results/result-depois.jpg.asset.json";
 import { Link } from "@tanstack/react-router";
 
 import { useLeadDialog } from "@/components/lead-dialog";
@@ -24,8 +26,8 @@ const IMG = {
   consultation: medConsult,
   doctor1: U("1559839734-2b71ea197ec2", 1400),
   doctor2: U("1594824476967-48c8b964273f", 1200),
-  after: U("1488426862026-3ee34a7d66df", 1400),
-  before: U("1488426862026-3ee34a7d66df", 1400, "&sat=-70"),
+  after: resultDepois.url,
+  before: resultAntes.url,
   clinic: clinicaRecepcao.url,
   g1: clinicaRecepcaoEquipe.url,
   g2: clinicaConsultorio.url,
