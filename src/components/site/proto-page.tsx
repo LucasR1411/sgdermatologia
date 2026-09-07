@@ -227,15 +227,20 @@ export function ProtoPage() {
   useReveal(area);
 
   useEffect(() => {
-    const onScroll = () => {
-      const max = document.documentElement.scrollHeight - window.innerHeight;
+    const reduced = REDUCED();
+    let raf = 0;
+    const run = () => {
+      raf = 0;
+      const vh = window.innerHeight;
+      const max = document.documentElement.scrollHeight - vh;
       setProgress(max > 0 ? (window.scrollY / max) * 100 : 0);
+      if (reduced) return;
       setHeroY(Math.min(window.scrollY * 0.16, 120));
 
       const el = storyRef.current;
       if (el) {
         const r = el.getBoundingClientRect();
-        const total = el.offsetHeight - window.innerHeight;
+        const total = el.offsetHeight - vh;
         const passed = Math.min(Math.max(-r.top, 0), total);
         const p = total > 0 ? passed / total : 0;
         setStoryIdx(Math.min(STORY.length - 1, Math.floor(p * STORY.length)));
@@ -243,18 +248,41 @@ export function ProtoPage() {
         setStoryShift((p - 0.5) * 18);
       }
 
-      document.querySelectorAll<HTMLImageElement>(".proto img[data-plx]").forEach((img) => {
+      // parallax: images drift slowly inside their frame while in view
+      document.querySelectorAll<HTMLElement>(".proto [data-plx]").forEach((img) => {
         const host = img.parentElement;
         if (!host) return;
         const r = host.getBoundingClientRect();
-        const p = Math.min(Math.max((window.innerHeight - r.top) / (window.innerHeight + r.height), 0), 1);
-        img.style.transform = `scale(1.14) translateY(${(p - 0.5) * 34}px)`;
+        if (r.bottom < -200 || r.top > vh + 200) return;
+        const strength = Number(img.dataset["plx"]) || 34;
+        const p = Math.min(Math.max((vh - r.top) / (vh + r.height), 0), 1);
+        img.style.transform = `scale(1.14) translateY(${(p - 0.5) * strength}px)`;
+      });
+
+      // scroll-linked zoom for full-bleed media (Apple product-page feel)
+      document.querySelectorAll<HTMLElement>(".proto [data-zoom]").forEach((img) => {
+        const host = img.parentElement;
+        if (!host) return;
+        const r = host.getBoundingClientRect();
+        if (r.bottom < -200 || r.top > vh + 200) return;
+        const p = Math.min(Math.max((vh - r.top) / (vh + r.height), 0), 1);
+        const amt = Number(img.dataset["zoom"]) || 0.12;
+        img.style.transform = `scale(${1.02 + p * amt}) translateY(${(p - 0.5) * -18}px)`;
       });
     };
-    onScroll();
+    const onScroll = () => {
+      if (!raf) raf = requestAnimationFrame(run);
+    };
+    run();
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    window.addEventListener("resize", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+      if (raf) cancelAnimationFrame(raf);
+    };
   }, []);
+
 
   useEffect(() => {
     document.body.classList.toggle("menu-open", menuOpen);
