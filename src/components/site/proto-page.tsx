@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 
 import heroAsset from "@/assets/hero-consulta.jpg.asset.json";
+import storyAsset from "@/assets/story-consulta.jpg.asset.json";
 
 import medDermatoscopy from "@/assets/med-dermatoscopy.jpg";
 import clinicaRecepcaoNova from "@/assets/clinic/recepcao-nova.jpg.asset.json";
@@ -38,7 +39,7 @@ const U = (id: string, w: number, extra = "") =>
 
 const IMG = {
   hero: heroAsset.url,
-  story: U("1758691462878-6edc3d3da1be", 2200),
+  story: storyAsset.url,
   dermatoscopy: medDermatoscopy,
   consultation: drSidharta.url,
   doctor1: drSidhartaFoto.url,
