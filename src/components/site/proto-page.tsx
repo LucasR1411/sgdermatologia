@@ -772,12 +772,12 @@ export function ProtoPage() {
               <span className="gallery-label">Recepção</span>
             </div>
             <div className="gallery-card small reveal">
-              <img src={IMG.g2} alt="Consultório médico" data-plx="26" />
-              <span className="gallery-label">Consultório</span>
-            </div>
-            <div className="gallery-card reveal">
               <img src={IMG.g3} alt="Sala de procedimentos e recuperação" data-plx="26" />
               <span className="gallery-label">Sala de procedimentos</span>
+            </div>
+            <div className="gallery-card reveal">
+              <img src={IMG.g2} alt="Consultório médico" data-plx="26" />
+              <span className="gallery-label">Consultório</span>
             </div>
           </div>
         </section>
