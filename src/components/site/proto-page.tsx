@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import medHeroExam from "@/assets/med-hero-exam.jpg";
 
 import medDermatoscopy from "@/assets/med-dermatoscopy.jpg";
-import clinicaRecepcao from "@/assets/clinic/recepcao.jpg.asset.json";
+import clinicaRecepcaoNova from "@/assets/clinic/recepcao-nova.jpg.asset.json";
 import clinicaRecepcaoEquipe from "@/assets/clinic/recepcao-equipe.jpg.asset.json";
 import clinicaConsultorio from "@/assets/clinic/consultorio.jpg.asset.json";
 import clinicaSalaProcedimentos from "@/assets/clinic/sala-procedimentos.jpg.asset.json";
@@ -44,7 +44,7 @@ const IMG = {
   doctor2: draGabrielaFoto.url,
   after: resultDepois.url,
   before: resultAntes.url,
-  clinic: clinicaRecepcao.url,
+  clinic: clinicaRecepcaoNova.url,
   g1: clinicaRecepcaoEquipe.url,
   g2: clinicaConsultorio.url,
   g3: clinicaSalaProcedimentos.url,
@@ -737,11 +737,10 @@ export function ProtoPage() {
             <img src={IMG.clinic} alt="Recepção da SG Dermatologia" data-zoom="0.16" />
             <div className="clinic-copy reveal">
               <div className="eyebrow">A clínica</div>
-              <h2>Um espaço preparado para consulta, avaliação e acompanhamento.</h2>
+              <h2>Cuidado em cada detalhe.</h2>
               <p>
-                Recepção, consultório, mesa de consulta, sala de exame e equipamentos
-                organizados para oferecer privacidade, conforto e segurança em cada etapa do
-                atendimento.
+                Um ambiente acolhedor e cuidadosamente planejado para proporcionar conforto,
+                privacidade e segurança durante toda a sua experiência na SG Dermatologia.
               </p>
             </div>
           </div>
