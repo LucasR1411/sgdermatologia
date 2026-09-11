@@ -8,7 +8,7 @@ import { CLINIC } from "@/content/site";
 
 const TITLE = "SG Dermatologia | Dermatologia em Manaus";
 const DESCRIPTION =
-  "Cuidado dermatológico individualizado, atendimento premium e localização no Cristal Office Tower, em Manaus. Fale com a equipe da SG Dermatologia.";
+  "Dermatologia que vai muito além da pele e do cabelo. Consulta, investigação e tratamentos clínicos, estéticos e cirúrgicos em Manaus.";
 
 export const Route = createFileRoute("/")({
   head: () => ({
