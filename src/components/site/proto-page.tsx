@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 
-import medHeroExam from "@/assets/med-hero-exam.jpg";
+import heroAsset from "@/assets/hero-consulta.jpg.asset.json";
 
 import medDermatoscopy from "@/assets/med-dermatoscopy.jpg";
 import clinicaRecepcaoNova from "@/assets/clinic/recepcao-nova.jpg.asset.json";
@@ -37,7 +37,7 @@ const U = (id: string, w: number, extra = "") =>
   `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&q=86${extra}`;
 
 const IMG = {
-  hero: medHeroExam,
+  hero: heroAsset.url,
   story: U("1758691462878-6edc3d3da1be", 2200),
   dermatoscopy: medDermatoscopy,
   consultation: drSidharta.url,
