@@ -39,7 +39,7 @@ const U = (id: string, w: number, extra = "") =>
 
 const IMG = {
   hero: heroAsset.url,
-  story: U("1758691462878-6edc3d3da1be", 2200),
+  story: storyAsset.url,
   dermatoscopy: medDermatoscopy,
   consultation: drSidharta.url,
   doctor1: drSidhartaFoto.url,
