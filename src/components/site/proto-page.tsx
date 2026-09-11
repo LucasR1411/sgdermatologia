@@ -45,8 +45,8 @@ const IMG = {
   doctor2: draGabrielaFoto.url,
   after: resultDepois.url,
   before: resultAntes.url,
-  clinic: clinicaRecepcaoSg.url,
-  g1: clinicaRecepcaoNova.url,
+  clinic: clinicaRecepcaoNova.url,
+  g1: clinicaRecepcaoSg.url,
   g2: clinicaConsultorio.url,
   g3: clinicaSalaLeitos.url,
   map: U("1524661135-423995f22d0b", 1600),
@@ -768,7 +768,7 @@ export function ProtoPage() {
           </div>
           <div className="gallery-rail" aria-label="Galeria da clínica">
             <div className="gallery-card reveal">
-              <img src={IMG.g1} alt="Recepção ampla da clínica" data-plx="26" />
+              <img src={IMG.g1} alt="Recepção da SG Dermatologia com o logotipo Sidharta & Gabriela" data-plx="26" />
               <span className="gallery-label">Recepção</span>
             </div>
             <div className="gallery-card small reveal">
