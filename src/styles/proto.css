@@ -180,3 +180,4 @@ body{background:#f4f1ea}
 @media(max-width:700px){
   .proto .hero-media::after{background:linear-gradient(180deg,rgba(15,22,19,.48),rgba(15,22,19,.42) 45%,rgba(15,22,19,.84))}
 }
+.proto .clinic-stage>img{object-position:center 45%}
