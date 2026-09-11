@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 
 import heroAsset from "@/assets/hero-consulta.jpg.asset.json";
+import storyAsset from "@/assets/story-consulta.jpg.asset.json";
 
 import medDermatoscopy from "@/assets/med-dermatoscopy.jpg";
 import clinicaRecepcaoNova from "@/assets/clinic/recepcao-nova.jpg.asset.json";
