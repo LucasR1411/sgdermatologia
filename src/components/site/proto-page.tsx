@@ -426,7 +426,7 @@ export function ProtoPage() {
           <div className="cap-feature-media reveal">
             <img
               src={capilarDestaqueAsset.url}
-              alt="Dr. Sidharta Gadelha avaliando a linha capilar de um paciente em consulta"
+              alt="Dermatologista examinando o couro cabeludo de um paciente com dermatoscópio"
               data-plx
             />
           </div>
