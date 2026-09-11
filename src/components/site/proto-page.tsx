@@ -696,10 +696,13 @@ export function ProtoPage() {
             <div className="result-showcase reveal">
               <div className="before-after" style={{ ["--pos" as string]: `${ba}%` }}>
                 <div className="img-after">
-                  <img src={IMG.after} alt="Evolução capilar — depois do tratamento" />
+                  <img src={IMG.after} alt="Dr. Sidharta Gadelha após o transplante capilar" />
                 </div>
                 <div className="img-before">
-                  <img src={IMG.before} alt="Evolução capilar — antes do tratamento" />
+                  <img
+                    src={IMG.before}
+                    alt="Dr. Sidharta Gadelha antes do transplante capilar, com o couro cabeludo marcado para o planejamento cirúrgico"
+                  />
                 </div>
                 <span className="ba-label before">Antes</span>
                 <span className="ba-label after">Depois</span>
@@ -715,21 +718,18 @@ export function ProtoPage() {
               </div>
               <div className="result-info">
                 <div>
-                  <div className="overline">Tricologia · Queda de cabelo</div>
-                  <h3>Recuperação da densidade capilar com acompanhamento médico.</h3>
+                  <div className="overline">Transplante capilar · Dr. Sidharta Gadelha</div>
+                  <h3>Eu mais do que ninguém entendo a sua dor.</h3>
                   <p>
-                    Caso acompanhado na SG Dermatologia, com investigação das causas da queda,
-                    definição de conduta individualizada e reavaliações ao longo do tratamento.
+                    Foi através do transplante capilar que resgatei minha autoestima e decidi
+                    que meu propósito de vida seria transformar a vida das pessoas através da
+                    restauração capilar.
                   </p>
                   <p style={{ fontSize: 13 }}>
-                    Resultados variam de pessoa para pessoa. Nenhuma evolução clínica deve
-                    ser interpretada como promessa de resultado.
+                    O registro é individual: diagnóstico, causa da queda, tempo de tratamento
+                    e conduta variam de pessoa para pessoa. Nenhum resultado deve ser
+                    interpretado como promessa.
                   </p>
-                </div>
-                <div className="case-dots">
-                  <span className="active" />
-                  <span />
-                  <span />
                 </div>
               </div>
             </div>
