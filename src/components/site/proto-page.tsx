@@ -677,7 +677,7 @@ export function ProtoPage() {
           <div className="consultation-media reveal">
             <img
               src={IMG.consultation}
-              alt="Dr. Sidharta Gadelha no saguão do Cristal Tower, em Manaus"
+              alt="Dr. Sidharta Gadelha, dermatologista da SG Dermatologia"
             />
           </div>
           <div className="consultation-copy reveal">
