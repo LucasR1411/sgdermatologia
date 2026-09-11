@@ -413,7 +413,7 @@ export function ProtoPage() {
                   Agendar consulta dermatológica
                 </button>
                 <a className="pill-btn pill-glass" href="#especialidades">
-                  Conhecer áreas de atendimento
+                  Conhecer as áreas de atendimento
                 </a>
               </div>
             </div>
