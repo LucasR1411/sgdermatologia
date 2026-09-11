@@ -19,7 +19,8 @@ import casoMelasma from "@/assets/cases/melasma.jpg";
 import casoUnhas from "@/assets/cases/unhas.jpg";
 import casoTricoscopia from "@/assets/cases/tricoscopia.jpg";
 import casoCouroCabeludo from "@/assets/cases/couro-cabeludo.jpg";
-import casoTransplante from "@/assets/cases/transplante.jpg";
+import casoTransplanteAsset from "@/assets/cases/transplante-cirurgia.jpg.asset.json";
+const casoTransplante = casoTransplanteAsset.url;
 import capilarDestaqueAsset from "@/assets/cases/capilar-destaque.jpg.asset.json";
 import casoToxina from "@/assets/cases/toxina.jpg";
 import casoPlanoEstetico from "@/assets/cases/plano-estetico.jpg";
@@ -146,7 +147,7 @@ const AREA_CARDS: Record<ProcedureCategory, AreaCard[]> = {
     },
     {
       img: casoTransplante,
-      alt: "Planejamento médico de transplante capilar com marcação da linha frontal",
+      alt: "Dr. Sidharta realizando procedimento de transplante capilar em centro cirúrgico",
       small: "Dermatologia capilar · cirurgia",
       title: "Transplante capilar",
       text: "Avaliação de indicação, planejamento cirúrgico individualizado e acompanhamento médico em todas as etapas do procedimento.",
