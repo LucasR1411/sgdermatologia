@@ -394,7 +394,7 @@ export function ProtoPage() {
           <div className="hero-media" style={{ transform: `translate3d(0,${heroY}px,0)` }}>
             <img
               src={IMG.hero}
-              alt="Dermatologista realizando exame clínico da pele de uma paciente"
+              alt="Dermatologista examinando a pele do rosto de uma paciente ao lado de outra médica"
             />
           </div>
           <div className="hero-content">
