@@ -20,6 +20,7 @@ import casoUnhas from "@/assets/cases/unhas.jpg";
 import casoTricoscopia from "@/assets/cases/tricoscopia.jpg";
 import casoCouroCabeludo from "@/assets/cases/couro-cabeludo.jpg";
 import casoTransplante from "@/assets/cases/transplante.jpg";
+import capilarDestaqueAsset from "@/assets/cases/capilar-destaque.jpg.asset.json";
 import casoToxina from "@/assets/cases/toxina.jpg";
 import casoPlanoEstetico from "@/assets/cases/plano-estetico.jpg";
 import casoLaser from "@/assets/cases/laser.jpg";
@@ -424,23 +425,28 @@ export function ProtoPage() {
         <section className="cap-feature" id="capilar">
           <div className="cap-feature-media reveal">
             <img
-              src={casoTransplante}
-              alt="Planejamento médico de transplante capilar com marcação da linha frontal"
+              src={capilarDestaqueAsset.url}
+              alt="Dr. Sidharta Gadelha avaliando a linha capilar de um paciente em consulta"
               data-plx
             />
           </div>
           <div className="cap-feature-copy reveal" style={{ transitionDelay: "0.12s" }}>
             <div className="overline">Destaque · Dermatologia capilar</div>
-            <h2>Investigação da queda e transplante capilar com avaliação médica.</h2>
+            <h2>Da investigação da queda ao tratamento e transplante capilar.</h2>
             <p>
-              A SG Dermatologia tem a tricologia como uma de suas áreas centrais: do exame do
-              couro cabeludo com tricoscopia ao planejamento individualizado do transplante
-              capilar, cada etapa é conduzida por avaliação médica criteriosa — da causa da
-              queda ao acompanhamento pós-procedimento.
+              Na SG Dermatologia, cada tratamento começa com um diagnóstico preciso. Avaliamos
+              a saúde do couro cabeludo e dos fios por meio de consulta especializada e
+              tricoscopia, identificando as causas da queda para definir uma estratégia
+              individualizada.
+            </p>
+            <p>
+              Tratamentos clínicos, terapias capilares e transplante capilar fazem parte de um
+              cuidado completo, sempre com indicação médica, tecnologia e planejamento.
             </p>
             <ul className="cap-feature-list">
-              <li>Tricoscopia e exame detalhado do couro cabeludo</li>
+              <li>Tricoscopia e avaliação detalhada do couro cabeludo</li>
               <li>Investigação das causas da queda de cabelo</li>
+              <li>Tratamentos clínicos e terapias capilares</li>
               <li>Transplante capilar com planejamento individualizado</li>
               <li>Acompanhamento médico em todas as etapas</li>
             </ul>
