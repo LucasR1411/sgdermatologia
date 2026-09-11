@@ -528,8 +528,16 @@ export function ProtoPage() {
                     </>
                   ),
                   role: "Dermatologista · CRM-AM 9328 · RQE 5425",
-                  bio: "Coordenador de Tricologia do FMT-HVD. Atuação em dermatologia clínica e capilar, com foco em diagnóstico e acompanhamento individualizado.",
-                  tags: ["Dermatologia clínica", "Tricologia", "Dermatologia capilar", "Dermatoscopia"],
+                  bio: "Atuação em dermatologia clínica, tricologia e transplante capilar, com conduta baseada em diagnóstico, exame clínico e acompanhamento.",
+                  creds: [
+                    "Médico formado pela Universidade Médica Estatal de Kursk, Rússia",
+                    "Revalidado pela Universidade Federal de Brasília (UnB)",
+                    "Residência médica em Dermatologia pela Fundação de Medicina Tropical Doutor Heitor Vieira Dourado (FMT-HVD)",
+                    "Fellowship em Tricologia pela Universidade de Miami, nos EUA",
+                    "Fellowship em Transplante Capilar em Istambul, na Turquia",
+                    "Coordenador do ambulatório de Tricologia da Residência médica de Dermatologia na FMT-HVD",
+                  ],
+                  tags: ["Dermatologia clínica", "Tricologia", "Dermatologia capilar", "Transplante capilar"],
                   source: "profissional_1",
                   cta: "Agendar com este especialista",
                 },
@@ -545,7 +553,11 @@ export function ProtoPage() {
                     </>
                   ),
                   role: "Dermatologista · RQE 5026 · Preceptora FMT · SBD",
-                  bio: "Coordenadora de Dermatologia do Hospital Delphina e preceptora na FMT, com dedicação à dermatologia clínica e à formação médica.",
+                  bio: "Atuação em dermatologia clínica e estética, com dedicação à formação médica e ao acompanhamento individualizado.",
+                  creds: [
+                    "Coordenadora de Dermatologia do Hospital Delphina",
+                    "Preceptora na FMT · SBD",
+                  ],
                   tags: ["Dermatologia clínica", "Dermatologia estética", "Dermatoscopia", "Docência médica"],
                   source: "profissional_2",
                   cta: "Agendar com esta especialista",
@@ -561,6 +573,11 @@ export function ProtoPage() {
                       <h3>{d.name}</h3>
                       <div className="doctor-role">{d.role}</div>
                       <p className="doctor-bio">{d.bio}</p>
+                      <ul className="doctor-creds">
+                        {d.creds.map((c) => (
+                          <li key={c}>{c}</li>
+                        ))}
+                      </ul>
                       <div className="doctor-tags">
                         {d.tags.map((t) => (
                           <span key={t}>{t}</span>

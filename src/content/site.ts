@@ -198,8 +198,8 @@ export const PROFESSIONALS: Professional[] = [
     crm: "CRM-AM 9328",
     rqe: "RQE 5425",
     specialty: "Dermatologia clínica e capilar",
-    bio: "Coordenador de Tricologia do FMT-HVD, com atuação em dermatologia clínica e capilar, diagnóstico e acompanhamento individualizado.",
-    areas: ["Dermatologia clínica", "Tricologia", "Dermatologia capilar"],
+    bio: "Médico formado pela Universidade Médica Estatal de Kursk, na Rússia, revalidado pela Universidade Federal de Brasília (UnB). Residência médica em Dermatologia pela Fundação de Medicina Tropical Doutor Heitor Vieira Dourado (FMT-HVD), fellowship em Tricologia pela Universidade de Miami e fellowship em Transplante Capilar em Istambul. Coordenador do ambulatório de Tricologia da Residência médica de Dermatologia na FMT-HVD.",
+    areas: ["Dermatologia clínica", "Tricologia", "Dermatologia capilar", "Transplante capilar"],
   },
   {
     id: "profissional-2",
