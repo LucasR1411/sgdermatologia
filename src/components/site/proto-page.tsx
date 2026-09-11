@@ -4,9 +4,9 @@ import medHeroExam from "@/assets/med-hero-exam.jpg";
 
 import medDermatoscopy from "@/assets/med-dermatoscopy.jpg";
 import clinicaRecepcaoNova from "@/assets/clinic/recepcao-nova.jpg.asset.json";
-import clinicaRecepcaoEquipe from "@/assets/clinic/recepcao-equipe.jpg.asset.json";
+import clinicaRecepcaoSg from "@/assets/clinic/recepcao-sg.jpg.asset.json";
+import clinicaSalaLeitos from "@/assets/clinic/sala-leitos.jpg.asset.json";
 import clinicaConsultorio from "@/assets/clinic/consultorio.jpg.asset.json";
-import clinicaSalaProcedimentos from "@/assets/clinic/sala-procedimentos.jpg.asset.json";
 import resultAntes from "@/assets/results/sidharta-antes.jpg.asset.json";
 import resultDepois from "@/assets/results/sidharta-depois.jpg.asset.json";
 import drSidharta from "@/assets/results/dr-sidharta.jpg.asset.json";
@@ -44,10 +44,10 @@ const IMG = {
   doctor2: draGabrielaFoto.url,
   after: resultDepois.url,
   before: resultAntes.url,
-  clinic: clinicaRecepcaoNova.url,
-  g1: clinicaRecepcaoEquipe.url,
+  clinic: clinicaRecepcaoSg.url,
+  g1: clinicaRecepcaoNova.url,
   g2: clinicaConsultorio.url,
-  g3: clinicaSalaProcedimentos.url,
+  g3: clinicaSalaLeitos.url,
   map: U("1524661135-423995f22d0b", 1600),
 } as const;
 
@@ -767,7 +767,7 @@ export function ProtoPage() {
           </div>
           <div className="gallery-rail" aria-label="Galeria da clínica">
             <div className="gallery-card reveal">
-              <img src={IMG.g1} alt="Recepção da clínica com a equipe" data-plx="26" />
+              <img src={IMG.g1} alt="Recepção ampla da clínica" data-plx="26" />
               <span className="gallery-label">Recepção</span>
             </div>
             <div className="gallery-card small reveal">
@@ -775,7 +775,7 @@ export function ProtoPage() {
               <span className="gallery-label">Consultório</span>
             </div>
             <div className="gallery-card reveal">
-              <img src={IMG.g3} alt="Sala de procedimentos e exames" data-plx="26" />
+              <img src={IMG.g3} alt="Sala de procedimentos e recuperação" data-plx="26" />
               <span className="gallery-label">Sala de procedimentos</span>
             </div>
           </div>
