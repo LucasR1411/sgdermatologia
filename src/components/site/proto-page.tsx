@@ -768,7 +768,7 @@ export function ProtoPage() {
           </div>
           <div className="gallery-rail" aria-label="Galeria da clínica">
             <div className="gallery-card reveal">
-              <img src={IMG.g1} alt="Recepção ampla da clínica" data-plx="26" />
+              <img src={IMG.g1} alt="Recepção da SG Dermatologia com o logotipo Sidharta & Gabriela" data-plx="26" />
               <span className="gallery-label">Recepção</span>
             </div>
             <div className="gallery-card small reveal">
