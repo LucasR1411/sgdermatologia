@@ -398,12 +398,12 @@ export function ProtoPage() {
           <div className="hero-content">
             <div>
               <div className="eyebrow">Dermatologia médica · Manaus</div>
-              <h1>Dermatologia médica para cuidar da saúde da sua pele.</h1>
+              <h1>Dermatologia que vai muito além da pele e do cabelo.</h1>
             </div>
             <div className="hero-side">
               <p>
-                Consulta, investigação, diagnóstico e acompanhamento individualizado para
-                cuidar da pele, cabelos e unhas com segurança.
+                Consulta, investigação, tratamentos clínicos, estéticos e cirúrgicos, unindo
+                ciência e tecnologia em cada etapa.
               </p>
               <div className="hero-actions">
                 <button
@@ -413,7 +413,7 @@ export function ProtoPage() {
                   Agendar consulta dermatológica
                 </button>
                 <a className="pill-btn pill-glass" href="#especialidades">
-                  Conhecer áreas de atendimento
+                  Conhecer as áreas de atendimento
                 </a>
               </div>
             </div>
