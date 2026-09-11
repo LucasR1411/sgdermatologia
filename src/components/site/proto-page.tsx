@@ -7,8 +7,8 @@ import clinicaRecepcaoNova from "@/assets/clinic/recepcao-nova.jpg.asset.json";
 import clinicaRecepcaoEquipe from "@/assets/clinic/recepcao-equipe.jpg.asset.json";
 import clinicaConsultorio from "@/assets/clinic/consultorio.jpg.asset.json";
 import clinicaSalaProcedimentos from "@/assets/clinic/sala-procedimentos.jpg.asset.json";
-import resultAntes from "@/assets/results/result-antes.jpg.asset.json";
-import resultDepois from "@/assets/results/result-depois.jpg.asset.json";
+import resultAntes from "@/assets/results/sidharta-antes.jpg.asset.json";
+import resultDepois from "@/assets/results/sidharta-depois.jpg.asset.json";
 import drSidharta from "@/assets/results/dr-sidharta.jpg.asset.json";
 import drSidhartaFoto from "@/assets/team/dr-sidharta.jpg.asset.json";
 import draGabrielaFoto from "@/assets/team/dra-gabriela.jpg.asset.json";
@@ -684,8 +684,12 @@ export function ProtoPage() {
           <div className="section-inner">
             <div className="section-head reveal">
               <div>
-                <div className="overline">Acompanhamento</div>
-                <h2>Evolução clínica apresentada com contexto.</h2>
+                <div className="overline">Antes e depois</div>
+                <h2>Meu antes e depois após o transplante capilar.</h2>
+                <p>
+                  Registro pessoal do Dr. Sidharta Gadelha, do planejamento cirúrgico ao
+                  resultado, compartilhado como parte do acompanhamento médico em tricologia.
+                </p>
               </div>
             </div>
 
