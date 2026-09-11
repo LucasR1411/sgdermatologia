@@ -4,6 +4,8 @@ import medHeroExam from "@/assets/med-hero-exam.jpg";
 
 import medDermatoscopy from "@/assets/med-dermatoscopy.jpg";
 import clinicaRecepcaoNova from "@/assets/clinic/recepcao-nova.jpg.asset.json";
+import clinicaRecepcaoSg from "@/assets/clinic/recepcao-sg.jpg.asset.json";
+import clinicaSalaLeitos from "@/assets/clinic/sala-leitos.jpg.asset.json";
 import clinicaRecepcaoEquipe from "@/assets/clinic/recepcao-equipe.jpg.asset.json";
 import clinicaConsultorio from "@/assets/clinic/consultorio.jpg.asset.json";
 import clinicaSalaProcedimentos from "@/assets/clinic/sala-procedimentos.jpg.asset.json";
@@ -44,10 +46,10 @@ const IMG = {
   doctor2: draGabrielaFoto.url,
   after: resultDepois.url,
   before: resultAntes.url,
-  clinic: clinicaRecepcaoNova.url,
-  g1: clinicaRecepcaoEquipe.url,
+  clinic: clinicaRecepcaoSg.url,
+  g1: clinicaRecepcaoNova.url,
   g2: clinicaConsultorio.url,
-  g3: clinicaSalaProcedimentos.url,
+  g3: clinicaSalaLeitos.url,
   map: U("1524661135-423995f22d0b", 1600),
 } as const;
 
