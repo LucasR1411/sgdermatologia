@@ -4,10 +4,6 @@ import heroAsset from "@/assets/hero-consulta.jpg.asset.json";
 import storyAsset from "@/assets/story-consulta.jpg.asset.json";
 
 import medDermatoscopy from "@/assets/med-dermatoscopy.jpg";
-import clinicaRecepcaoNova from "@/assets/clinic/recepcao-nova.jpg.asset.json";
-import clinicaRecepcaoSg from "@/assets/clinic/recepcao-sg.jpg.asset.json";
-import clinicaSalaLeitos from "@/assets/clinic/sala-leitos.jpg.asset.json";
-import clinicaConsultorio from "@/assets/clinic/consultorio.jpg.asset.json";
 import resultAntes from "@/assets/results/sidharta-antes.jpg.asset.json";
 import resultDepois from "@/assets/results/sidharta-depois.jpg.asset.json";
 import drSidharta from "@/assets/results/dr-sidharta.jpg.asset.json";
@@ -46,10 +42,6 @@ const IMG = {
   doctor2: draGabrielaFoto.url,
   after: resultDepois.url,
   before: resultAntes.url,
-  clinic: clinicaRecepcaoNova.url,
-  g1: clinicaRecepcaoSg.url,
-  g2: clinicaConsultorio.url,
-  g3: clinicaSalaLeitos.url,
   map: U("1524661135-423995f22d0b", 1600),
 } as const;
 
@@ -57,7 +49,6 @@ const NAV = [
   { href: "#especialistas", label: "Dermatologistas" },
   { href: "#especialidades", label: "Áreas médicas" },
   { href: "#resultados", label: "Evolução clínica" },
-  { href: "#clinica", label: "A clínica" },
   { href: "#localizacao", label: "Localização" },
 ];
 
@@ -540,6 +531,11 @@ export function ProtoPage() {
                     "Coordenador do ambulatório de Tricologia da Residência médica de Dermatologia na FMT-HVD",
                   ],
                   tags: ["Dermatologia clínica", "Tricologia", "Dermatologia capilar", "Transplante capilar"],
+                  instagram: {
+                    handle: "@dr.sidharta_gadelha",
+                    profile: "https://www.instagram.com/dr.sidharta_gadelha/",
+                    embed: "https://www.instagram.com/dr.sidharta_gadelha/embed",
+                  },
                   source: "profissional_1",
                   cta: "Agendar com este especialista",
                 },
@@ -561,6 +557,11 @@ export function ProtoPage() {
                     "Preceptora na FMT · SBD",
                   ],
                   tags: ["Dermatologia clínica", "Dermatologia estética", "Dermatoscopia", "Docência médica"],
+                  instagram: {
+                    handle: "@gabrieladutradermato",
+                    profile: "https://www.instagram.com/gabrieladutradermato/",
+                    embed: "https://www.instagram.com/gabrieladutradermato/embed",
+                  },
                   source: "profissional_2",
                   cta: "Agendar com esta especialista",
                 },
@@ -585,6 +586,31 @@ export function ProtoPage() {
                           <span key={t}>{t}</span>
                         ))}
                       </div>
+                       <div className="instagram-preview reveal">
+                         <div className="instagram-preview-head">
+                           <div>
+                             <small>Últimos posts</small>
+                             <strong>{d.instagram.handle}</strong>
+                           </div>
+                           <a
+                             href={d.instagram.profile}
+                             target="_blank"
+                             rel="noopener noreferrer"
+                             aria-label={`Seguir ${d.instagram.handle} no Instagram`}
+                           >
+                             Seguir no Instagram ↗
+                           </a>
+                         </div>
+                         <div className="instagram-embed-crop">
+                           <iframe
+                             src={d.instagram.embed}
+                             title={`Três posts mais recentes de ${d.instagram.handle}`}
+                             loading="lazy"
+                             scrolling="no"
+                             allow="encrypted-media"
+                           />
+                         </div>
+                       </div>
                     </div>
                     <button className="doctor-link" onClick={() => open({ source: d.source })}>
                       <b>{d.cta}</b>
@@ -751,34 +777,6 @@ export function ProtoPage() {
                   </p>
                 </div>
               </div>
-            </div>
-          </div>
-        </section>
-
-        <section className="clinic" id="clinica">
-          <div className="clinic-stage">
-            <img src={IMG.clinic} alt="Recepção da SG Dermatologia" data-zoom="0.16" />
-            <div className="clinic-copy reveal">
-              <div className="eyebrow">A clínica</div>
-              <h2>Cuidado em cada detalhe.</h2>
-              <p>
-                Um ambiente acolhedor e cuidadosamente planejado para proporcionar conforto,
-                privacidade e segurança durante toda a sua experiência na SG Dermatologia.
-              </p>
-            </div>
-          </div>
-          <div className="gallery-rail" aria-label="Galeria da clínica">
-            <div className="gallery-card reveal">
-              <img src={IMG.g1} alt="Recepção da SG Dermatologia com o logotipo Sidharta & Gabriela" data-plx="26" />
-              <span className="gallery-label">Recepção</span>
-            </div>
-            <div className="gallery-card small reveal">
-              <img src={IMG.g3} alt="Sala de procedimentos e recuperação" data-plx="26" />
-              <span className="gallery-label">Sala de procedimentos</span>
-            </div>
-            <div className="gallery-card reveal">
-              <img src={IMG.g2} alt="Consultório médico" data-plx="26" />
-              <span className="gallery-label">Consultório</span>
             </div>
           </div>
         </section>
