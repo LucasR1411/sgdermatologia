@@ -170,10 +170,25 @@ body{background:#f4f1ea}
 .proto .doctor-eq-info .doctor-role{margin-bottom:20px}
 .proto .doctor-eq-info .doctor-bio{max-width:none}
 .proto .doctor-eq-info .doctor-link{margin-top:0}
+.proto .instagram-preview{margin-top:30px;padding-top:24px;border-top:1px solid var(--line)}
+.proto .instagram-preview-head{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;margin-bottom:15px}
+.proto .instagram-preview-head div{display:flex;flex-direction:column;gap:4px;min-width:0}
+.proto .instagram-preview-head small{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.12em}
+.proto .instagram-preview-head strong{font-size:14px;font-weight:600;overflow-wrap:anywhere}
+.proto .instagram-preview-head a{flex:0 0 auto;font-size:12px;font-weight:600;padding:10px 13px;border-radius:999px;background:var(--ink);color:var(--white);transition:transform .25s ease,opacity .25s ease}
+.proto .instagram-preview-head a:hover{transform:translateY(-2px);opacity:.9}
+.proto .instagram-embed-crop{position:relative;width:100%;height:clamp(220px,23vw,290px);overflow:hidden;border:1px solid var(--line);border-radius:16px;background:var(--paper)}
+.proto .instagram-embed-crop iframe{position:absolute;inset:0;width:100%;height:520px;border:0;background:var(--paper)}
 @media(max-width:980px){
   .proto .doctors-grid{grid-template-columns:1fr}
   .proto .doctor-eq-photo{height:420px}
   .proto .doctor-eq-info{padding:32px 26px 26px}
+  .proto .instagram-embed-crop{height:clamp(230px,46vw,390px)}
+}
+@media(max-width:520px){
+  .proto .instagram-preview-head{align-items:flex-start;flex-direction:column}
+  .proto .instagram-preview-head a{width:100%;text-align:center}
+  .proto .instagram-embed-crop{height:clamp(190px,57vw,260px)}
 }
 .proto .location-map iframe{position:absolute;inset:0;width:100%;height:100%;border:0;filter:grayscale(.35) saturate(.7) contrast(.95)}
 @media(max-width:980px){.proto .location-map{min-height:380px}}
