@@ -36,6 +36,7 @@ export type Database = {
           utm_source: string | null
           whatsapp_destination: string | null
         }
+        ComputedFields: never
         Insert: {
           consent_lgpd?: boolean
           consent_timestamp?: string | null
@@ -84,17 +85,18 @@ export type Database = {
         Row: {
           key: string
           updated_at: string
-          value: Json
+          value: NonNullable<Json>
         }
+        ComputedFields: never
         Insert: {
           key: string
           updated_at?: string
-          value: Json
+          value: NonNullable<Json>
         }
         Update: {
           key?: string
           updated_at?: string
-          value?: Json
+          value?: NonNullable<Json>
         }
         Relationships: []
       }
@@ -105,6 +107,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
