@@ -3,4 +3,4 @@ Allow: /
 Disallow: /auth
 Disallow: /admin
 
-# Sitemap: definir a URL absoluta quando o domínio oficial for configurado.
+Sitemap: https://www.sgdermatologia.com.br/sitemap.xml

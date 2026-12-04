@@ -50,6 +50,7 @@ const NAV = [
   { href: "#especialidades", label: "Áreas médicas" },
   { href: "#resultados", label: "Evolução clínica" },
   { href: "#localizacao", label: "Localização" },
+  { href: "/blog", label: "Blog" },
 ];
 
 const STORY = [

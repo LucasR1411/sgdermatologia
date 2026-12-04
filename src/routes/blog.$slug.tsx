@@ -1,0 +1,78 @@
+import { createFileRoute, Link, notFound } from "@tanstack/react-router";
+import { setResponseStatus } from "@tanstack/react-start/server";
+import { createIsomorphicFn } from "@tanstack/react-start";
+
+import { BlogShell } from "@/components/blog/blog-shell";
+import { getBlogPost } from "@/lib/blog.functions";
+import { formatDate, postUrl } from "@/lib/dex";
+
+const mark404 = createIsomorphicFn().server(() => setResponseStatus(404)).client(() => {});
+
+export const Route = createFileRoute("/blog/$slug")({
+  loader: async ({ params }) => {
+    const post = await getBlogPost({ data: { slug: params.slug } });
+    if (!post) {
+      mark404();
+      throw notFound();
+    }
+    return post;
+  },
+  head: ({ loaderData: p, params }) => {
+    if (!p) return { meta: [{ title: "Artigo não encontrado | SG Dermatologia" }, { name: "robots", content: "noindex" }] };
+    const title = p.seo?.title || p.title;
+    const description = p.seo?.description || p.description || p.excerpt || "";
+    const url = postUrl(params.slug);
+    return {
+      meta: [
+        { title },
+        { name: "description", content: description },
+        { property: "og:type", content: "article" },
+        { property: "og:title", content: title },
+        { property: "og:description", content: description },
+        { property: "og:url", content: url },
+        ...(p.featured_image ? [{ property: "og:image", content: p.featured_image.url }, { name: "twitter:image", content: p.featured_image.url }] : []),
+        { name: "twitter:card", content: "summary_large_image" },
+      ],
+      links: [{ rel: "canonical", href: url }],
+      scripts: p.json_ld ? [{ type: "application/ld+json", children: p.json_ld }] : [],
+    };
+  },
+  component: PostPage,
+  notFoundComponent: () => (
+    <BlogShell>
+      <main className="container-page py-20">
+        <h1 className="font-display text-3xl">Artigo não encontrado</h1>
+        <p className="mt-3 text-muted-foreground">Este artigo não existe ou foi removido.</p>
+        <Link to="/blog" className="mt-6 inline-block underline underline-offset-4">Ver todos os artigos</Link>
+      </main>
+    </BlogShell>
+  ),
+  errorComponent: () => (
+    <BlogShell><main className="container-page py-20"><p>Não foi possível carregar este artigo agora. Tente novamente em instantes.</p></main></BlogShell>
+  ),
+});
+
+function PostPage() {
+  const p = Route.useLoaderData();
+  return (
+    <BlogShell>
+      <main className="container-page py-14">
+        <article className="mx-auto max-w-[70ch]">
+          <Link to="/blog" className="text-sm text-muted-foreground hover:text-foreground">← Blog</Link>
+          <h1 className="mt-6 font-display text-4xl leading-tight md:text-5xl">{p.title}</h1>
+          <p className="mt-4 text-sm text-muted-foreground">
+            <time dateTime={p.published_at}>{formatDate(p.published_at)}</time>
+            {p.author && <> · {p.author.name}</>}
+            {p.category && (
+              <> · <Link to="/blog" search={{ categoria: p.category.slug }} className="underline underline-offset-4">{p.category.name}</Link></>
+            )}
+          </p>
+          {p.featured_image && (
+            <img src={p.featured_image.url} alt={p.featured_image.alt_text ?? ""} width={p.featured_image.width ?? undefined} height={p.featured_image.height ?? undefined} className="mt-8 h-auto w-full rounded-2xl" />
+          )}
+          <div className="blog-prose mt-10" dangerouslySetInnerHTML={{ __html: p.content?.html ?? "" }} />
+        </article>
+      </main>
+    </BlogShell>
+  );
+}
