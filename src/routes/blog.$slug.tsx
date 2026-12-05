@@ -34,7 +34,7 @@ export const Route = createFileRoute("/blog/$slug")({
         { name: "twitter:card", content: "summary_large_image" },
       ],
       links: [{ rel: "canonical", href: url }],
-      scripts: p.json_ld ? [{ type: "application/ld+json", children: p.json_ld }] : [],
+      scripts: p.json_ld ? [{ type: "application/ld+json", children: p.json_ld.replace(/</g, "\\u003c") }] : [],
     };
   },
   component: PostPage,
@@ -68,7 +68,7 @@ function PostPage() {
             )}
           </p>
           {p.featured_image && (
-            <img src={p.featured_image.url} alt={p.featured_image.alt_text ?? ""} width={p.featured_image.width ?? undefined} height={p.featured_image.height ?? undefined} className="mt-8 h-auto w-full rounded-2xl" />
+            <img src={p.featured_image.url} alt={p.featured_image.alt_text ?? ""} width={p.featured_image.width ?? 1536} height={p.featured_image.height ?? 1024} loading="eager" className="mt-8 h-auto w-full rounded-lg" />
           )}
           <div className="blog-prose mt-10" dangerouslySetInnerHTML={{ __html: p.content?.html ?? "" }} />
         </article>

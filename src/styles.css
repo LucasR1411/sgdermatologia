@@ -220,5 +220,9 @@ html {
 .blog-prose blockquote { border-left: 3px solid var(--border); padding-left: 1em; font-style: italic; }
 .blog-prose table { display: block; overflow-x: auto; border-collapse: collapse; width: 100%; }
 .blog-prose th, .blog-prose td { border: 1px solid var(--border); padding: 0.5em 0.75em; text-align: left; }
-.blog-prose img { max-width: 100%; height: auto; border-radius: 0.75rem; }
+.blog-prose img { max-width: 100%; height: auto; border-radius: 0.5rem; }
 .blog-prose figcaption { font-size: 0.875rem; opacity: 0.75; margin-top: 0.5em; }
+
+.blog-theme { --font-display: "Manrope", sans-serif; font-family: "DM Sans", sans-serif; }
+
+.blog-theme .font-display { font-family: "Manrope", sans-serif; }

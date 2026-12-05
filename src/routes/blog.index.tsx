@@ -16,7 +16,7 @@ const DESC = "Artigos sobre saúde da pele, cabelos e unhas escritos para pacien
 export const Route = createFileRoute("/blog/")({
   validateSearch: (s) => searchSchema.parse(s),
   loaderDeps: ({ search }) => ({ page: Math.max(1, Math.floor(search.pagina ?? 1)), category: search.categoria }),
-  loader: ({ deps }) => getBlogList({ data: deps }),
+  loader: ({ deps }) => getBlogList({ data: { page: deps.page, ...(deps.category ? { category: deps.category } : {}) } }),
   head: () => ({
     meta: [
       { title: TITLE },
@@ -63,7 +63,7 @@ function BlogList() {
         ) : (
           <ul className="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
             {list.posts.map((p) => (
-              <li key={p.id} className="overflow-hidden rounded-2xl border border-border bg-card">
+              <li key={p.id} className="overflow-hidden rounded-lg border border-border bg-card">
                 <a href={`/blog/${p.slug}`} className="block">
                   {p.featured_image && (
                     <img src={p.featured_image.url} alt={p.featured_image.alt_text ?? ""} width={p.featured_image.width ?? undefined} height={p.featured_image.height ?? undefined} loading="lazy" className="aspect-[3/2] w-full object-cover" />
@@ -84,9 +84,9 @@ function BlogList() {
 
         {list.total_pages > 1 && (
           <nav className="mt-12 flex items-center gap-4 text-sm" aria-label="Paginação">
-            {list.page > 1 && <Link to="/blog" search={{ categoria, pagina: list.page - 1 }}>← Anteriores</Link>}
+            {list.page > 1 && <Link to="/blog" search={{ ...(categoria ? { categoria } : {}), pagina: list.page - 1 }}>← Anteriores</Link>}
             <span className="text-muted-foreground">Página {list.page} de {list.total_pages}</span>
-            {list.page < list.total_pages && <Link to="/blog" search={{ categoria, pagina: list.page + 1 }}>Próximos →</Link>}
+            {list.page < list.total_pages && <Link to="/blog" search={{ ...(categoria ? { categoria } : {}), pagina: list.page + 1 }}>Próximos →</Link>}
           </nav>
         )}
       </main>
