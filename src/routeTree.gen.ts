@@ -19,6 +19,11 @@ import { Route as TermosRouteImport } from './routes/termos'
 import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
 import { Route as BlogIndexRouteImport } from './routes/blog.index'
 import { Route as BlogSlugRouteImport } from './routes/blog.$slug'
+import { Route as LlmsDottxtRouteImport } from './routes/llms[.]txt'
+import { Route as LlmsFullDottxtRouteImport } from './routes/llms-full[.]txt'
+import { Route as TratamentosIndexRouteImport } from './routes/tratamentos.index'
+import { Route as TratamentosSlugRouteImport } from './routes/tratamentos.$slug'
+import { Route as DermatologistasSlugRouteImport } from './routes/dermatologistas.$slug'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -69,6 +74,31 @@ const BlogSlugRoute = BlogSlugRouteImport.update({
   path: '/blog/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const LlmsDottxtRoute = LlmsDottxtRouteImport.update({
+  id: '/llms.txt',
+  path: '/llms.txt',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LlmsFullDottxtRoute = LlmsFullDottxtRouteImport.update({
+  id: '/llms-full.txt',
+  path: '/llms-full.txt',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TratamentosIndexRoute = TratamentosIndexRouteImport.update({
+  id: '/tratamentos/',
+  path: '/tratamentos/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TratamentosSlugRoute = TratamentosSlugRouteImport.update({
+  id: '/tratamentos/$slug',
+  path: '/tratamentos/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DermatologistasSlugRoute = DermatologistasSlugRouteImport.update({
+  id: '/dermatologistas/$slug',
+  path: '/dermatologistas/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -80,6 +110,11 @@ export interface FileRoutesByFullPath {
   '/admin': typeof AuthenticatedAdminRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/blog/': typeof BlogIndexRoute
+  '/llms.txt': typeof LlmsDottxtRoute
+  '/llms-full.txt': typeof LlmsFullDottxtRoute
+  '/tratamentos/': typeof TratamentosIndexRoute
+  '/tratamentos/$slug': typeof TratamentosSlugRoute
+  '/dermatologistas/$slug': typeof DermatologistasSlugRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -91,6 +126,11 @@ export interface FileRoutesByTo {
   '/admin': typeof AuthenticatedAdminRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/blog': typeof BlogIndexRoute
+  '/llms.txt': typeof LlmsDottxtRoute
+  '/llms-full.txt': typeof LlmsFullDottxtRoute
+  '/tratamentos': typeof TratamentosIndexRoute
+  '/tratamentos/$slug': typeof TratamentosSlugRoute
+  '/dermatologistas/$slug': typeof DermatologistasSlugRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -104,6 +144,11 @@ export interface FileRoutesById {
   '/_authenticated/admin': typeof AuthenticatedAdminRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/blog/': typeof BlogIndexRoute
+  '/llms.txt': typeof LlmsDottxtRoute
+  '/llms-full.txt': typeof LlmsFullDottxtRoute
+  '/tratamentos/': typeof TratamentosIndexRoute
+  '/tratamentos/$slug': typeof TratamentosSlugRoute
+  '/dermatologistas/$slug': typeof DermatologistasSlugRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -117,6 +162,11 @@ export interface FileRouteTypes {
     | '/admin'
     | '/blog/$slug'
     | '/blog/'
+    | '/llms.txt'
+    | '/llms-full.txt'
+    | '/tratamentos/'
+    | '/tratamentos/$slug'
+    | '/dermatologistas/$slug'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -128,6 +178,11 @@ export interface FileRouteTypes {
     | '/admin'
     | '/blog/$slug'
     | '/blog'
+    | '/llms.txt'
+    | '/llms-full.txt'
+    | '/tratamentos'
+    | '/tratamentos/$slug'
+    | '/dermatologistas/$slug'
   id:
     | '__root__'
     | '/'
@@ -140,6 +195,11 @@ export interface FileRouteTypes {
     | '/_authenticated/admin'
     | '/blog/$slug'
     | '/blog/'
+    | '/llms.txt'
+    | '/llms-full.txt'
+    | '/tratamentos/'
+    | '/tratamentos/$slug'
+    | '/dermatologistas/$slug'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -152,6 +212,11 @@ export interface RootRouteChildren {
   TermosRoute: typeof TermosRoute
   BlogSlugRoute: typeof BlogSlugRoute
   BlogIndexRoute: typeof BlogIndexRoute
+  LlmsDottxtRoute: typeof LlmsDottxtRoute
+  LlmsFullDottxtRoute: typeof LlmsFullDottxtRoute
+  TratamentosIndexRoute: typeof TratamentosIndexRoute
+  TratamentosSlugRoute: typeof TratamentosSlugRoute
+  DermatologistasSlugRoute: typeof DermatologistasSlugRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -226,6 +291,41 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BlogSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/llms.txt': {
+      id: '/llms.txt'
+      path: '/llms.txt'
+      fullPath: '/llms.txt'
+      preLoaderRoute: typeof LlmsDottxtRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/llms-full.txt': {
+      id: '/llms-full.txt'
+      path: '/llms-full.txt'
+      fullPath: '/llms-full.txt'
+      preLoaderRoute: typeof LlmsFullDottxtRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/tratamentos/': {
+      id: '/tratamentos/'
+      path: '/tratamentos'
+      fullPath: '/tratamentos/'
+      preLoaderRoute: typeof TratamentosIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/tratamentos/$slug': {
+      id: '/tratamentos/$slug'
+      path: '/tratamentos/$slug'
+      fullPath: '/tratamentos/$slug'
+      preLoaderRoute: typeof TratamentosSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/dermatologistas/$slug': {
+      id: '/dermatologistas/$slug'
+      path: '/dermatologistas/$slug'
+      fullPath: '/dermatologistas/$slug'
+      preLoaderRoute: typeof DermatologistasSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -250,6 +350,11 @@ const rootRouteChildren: RootRouteChildren = {
   TermosRoute: TermosRoute,
   BlogSlugRoute: BlogSlugRoute,
   BlogIndexRoute: BlogIndexRoute,
+  LlmsDottxtRoute: LlmsDottxtRoute,
+  LlmsFullDottxtRoute: LlmsFullDottxtRoute,
+  TratamentosIndexRoute: TratamentosIndexRoute,
+  TratamentosSlugRoute: TratamentosSlugRoute,
+  DermatologistasSlugRoute: DermatologistasSlugRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

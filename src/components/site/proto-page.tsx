@@ -27,6 +27,7 @@ import { Link } from "@tanstack/react-router";
 
 import { useLeadDialog } from "@/components/lead-dialog";
 import { AREA_CONTENT, CATEGORIES, CLINIC, MEDICAL_DISCLAIMER, type ProcedureCategory } from "@/content/site";
+import { CARD_TITLE_TO_SLUG, TREATMENTS, treatmentsByCategory } from "@/content/tratamentos";
 import { useSiteSettings } from "@/lib/settings";
 
 
@@ -50,7 +51,7 @@ const NAV = [
   { href: "#especialidades", label: "Áreas médicas" },
   { href: "#resultados", label: "Evolução clínica" },
   { href: "#localizacao", label: "Localização" },
-  { href: "/blog", label: "Blog" },
+  { href: "/blog/", label: "Blog" },
 ];
 
 const STORY = [
@@ -182,7 +183,7 @@ const AREA_CARDS: Record<ProcedureCategory, AreaCard[]> = {
   ],
 };
 
-const FAQ_ITEMS = [
+export const FAQ_ITEMS = [
   {
     q: "Preciso passar por avaliação antes de realizar um procedimento?",
     a: "Sim. A indicação deve partir de avaliação médica individual para que o profissional entenda seu histórico, características da pele, objetivos e possíveis contraindicações.",
@@ -388,6 +389,8 @@ export function ProtoPage() {
             <img
               src={IMG.hero}
               alt="Dermatologista examinando a pele do rosto de uma paciente ao lado de outra médica"
+              fetchPriority="high"
+              decoding="async"
             />
           </div>
           <div className="hero-content">
@@ -538,6 +541,7 @@ export function ProtoPage() {
                     embed: "https://www.instagram.com/dr.sidharta_gadelha/embed",
                   },
                   source: "profissional_1",
+                  slug: "dr-sidharta-gadelha",
                   cta: "Agendar com este especialista",
                 },
                 {
@@ -564,17 +568,20 @@ export function ProtoPage() {
                     embed: "https://www.instagram.com/gabrieladutradermato/embed",
                   },
                   source: "profissional_2",
+                  slug: "dra-gabriela-dutra",
                   cta: "Agendar com esta especialista",
                 },
               ].map((d, i) => (
                 <article className="doctor-eq reveal" key={d.source} style={{ transitionDelay: `${i * 0.12}s` }}>
                   <div className="doctor-eq-photo">
-                    <img src={d.img} alt={d.alt} data-plx />
+                    <img src={d.img} alt={d.alt} loading="lazy" decoding="async" data-plx />
                   </div>
                   <div className="doctor-eq-info">
                     <div className="doctor-number">{d.overline}</div>
                     <div>
-                      <h3>{d.name}</h3>
+                      <h3>
+                        <a href={`/dermatologistas/${d.slug}`}>{d.name}</a>
+                      </h3>
                       <div className="doctor-role">{d.role}</div>
                       <p className="doctor-bio">{d.bio}</p>
                       <ul className="doctor-creds">
@@ -661,15 +668,39 @@ export function ProtoPage() {
                   className={`treatment-card reveal${c.size ?? ""}`}
                   style={{ transitionDelay: `${Math.min(i, 5) * 90}ms` }}
                 >
-                  <img src={c.img} alt={c.alt} />
+                  <img src={c.img} alt={c.alt} loading="lazy" decoding="async" />
                   <div className="treatment-copy">
                     <small>{c.small}</small>
-                    <h3>{c.title}</h3>
+                    <h3>
+                      {CARD_TITLE_TO_SLUG[c.title] ? (
+                        <a href={`/tratamentos/${CARD_TITLE_TO_SLUG[c.title]}`}>{c.title}</a>
+                      ) : (
+                        c.title
+                      )}
+                    </h3>
                     <p>{c.text}</p>
                   </div>
                 </article>
               ))}
             </div>
+
+            <nav className="treatment-index reveal" aria-label="Todos os tratamentos">
+              {CATEGORIES.map((cat) => (
+                <div key={cat.id}>
+                  <strong>{cat.label}</strong>
+                  <ul>
+                    {treatmentsByCategory(cat.id).map((t) => (
+                      <li key={t.slug}>
+                        <a href={`/tratamentos/${t.slug}`}>{t.name}</a>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+              <a className="treatment-index-all" href="/tratamentos">
+                Ver todos os {TREATMENTS.length} tratamentos →
+              </a>
+            </nav>
           </div>
         </section>
 
@@ -742,7 +773,7 @@ export function ProtoPage() {
             <div className="result-showcase reveal">
               <div className="before-after" style={{ ["--pos" as string]: `${ba}%` }}>
                 <div className="img-after">
-                  <img src={IMG.after} alt="Dr. Sidharta Gadelha após o transplante capilar" />
+                  <img src={IMG.after} loading="lazy" alt="Dr. Sidharta Gadelha após o transplante capilar" />
                 </div>
                 <div className="img-before">
                   <img
@@ -866,7 +897,7 @@ export function ProtoPage() {
               <h2>Dúvidas antes da sua consulta?</h2>
             </div>
             <div className="faq-list">
-              {FAQ_ITEMS.map((f, i) => (
+              {FAQ_ITEMS.filter((f) => !/a ser confirmada|pendente/i.test(f.a)).map((f, i) => (
                 <div key={f.q} className={`faq-item reveal${faqOpen === i ? " open" : ""}`}>
                   <button
                     className="faq-q"
@@ -962,6 +993,9 @@ export function ProtoPage() {
                 </a>
               ))}
               <a href="#faq">Perguntas frequentes</a>
+              <a href="/tratamentos">Tratamentos</a>
+              <a href="/dermatologistas/dr-sidharta-gadelha">Dr. Sidharta Gadelha</a>
+              <a href="/dermatologistas/dra-gabriela-dutra">Dra. Gabriela Dutra</a>
               <a
                 href={
                   contact.instagram.startsWith("http")
