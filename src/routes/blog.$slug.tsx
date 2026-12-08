@@ -5,7 +5,7 @@ import { createIsomorphicFn } from "@tanstack/react-start";
 import { BlogShell } from "@/components/blog/blog-shell";
 import { getBlogPost } from "@/lib/blog.functions";
 import { formatDate, postUrl, SITE_URL } from "@/lib/dex";
-import { breadcrumbSchema, jsonLd, pageHead } from "@/lib/seo";
+import { breadcrumbSchema, clinicSchema, graph, jsonLd, napFrom, pageHead, settingsFromMatches } from "@/lib/seo";
 
 const mark404 = createIsomorphicFn().server(() => setResponseStatus(404)).client(() => {});
 
@@ -18,7 +18,7 @@ export const Route = createFileRoute("/blog/$slug")({
     }
     return post;
   },
-  head: ({ loaderData: p, params }) => {
+  head: ({ loaderData: p, params, matches }) => {
     if (!p) return { meta: [{ title: "Artigo não encontrado | SG Dermatologia" }, { name: "robots", content: "noindex" }] };
     const title = p.seo?.title || p.title;
     const description = p.seo?.description || p.description || p.excerpt || "";
@@ -32,7 +32,6 @@ export const Route = createFileRoute("/blog/$slug")({
       imageAlt: p.featured_image?.alt_text ?? undefined,
     });
     const fallbackLd = {
-      "@context": "https://schema.org",
       "@type": "BlogPosting",
       headline: p.title,
       description,
@@ -53,17 +52,19 @@ export const Route = createFileRoute("/blog/$slug")({
       ],
       links: head.links,
       scripts: [
-        p.json_ld
-          ? { type: "application/ld+json", children: p.json_ld.replace(/</g, "\\u003c") }
-          : jsonLd(fallbackLd),
-        jsonLd({
-          "@context": "https://schema.org",
-          ...breadcrumbSchema([
-            { name: "Início", path: "/" },
-            { name: "Blog", path: "/blog/" },
-            { name: p.title, path: url },
-          ]),
-        }),
+        // O JSON-LD do Dex tem prioridade; sem ele, usa o BlogPosting montado aqui.
+        ...(p.json_ld ? [{ type: "application/ld+json", children: p.json_ld.replace(/</g, "\\u003c") }] : []),
+        jsonLd(
+          graph(
+            ...(p.json_ld ? [] : [fallbackLd]),
+            clinicSchema([], napFrom(settingsFromMatches(matches))),
+            breadcrumbSchema([
+              { name: "Início", path: "/" },
+              { name: "Blog", path: "/blog" },
+              { name: p.title, path: url },
+            ]),
+          ),
+        ),
       ],
     };
   },

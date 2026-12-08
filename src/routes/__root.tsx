@@ -14,6 +14,7 @@ import appCss from "../styles.css?url";
 import { Toaster } from "@/components/ui/sonner";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { DEFAULT_OG_IMAGE } from "@/lib/seo";
+import { FALLBACK_SETTINGS, fetchSettings } from "@/lib/settings";
 
 function NotFoundComponent() {
   return (
@@ -76,6 +77,14 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
 }
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
+  // Contato e horário do painel, para o schema e os rodapés mostrarem o mesmo que a home.
+  // Usa a mesma chave de cache de useSiteSettings().
+  loader: async ({ context }) => {
+    const settings = await context.queryClient
+      .ensureQueryData({ queryKey: ["site-settings"], queryFn: fetchSettings, staleTime: 5 * 60 * 1000 })
+      .catch(() => FALLBACK_SETTINGS);
+    return { settings: { contact: settings.contact, hours: settings.hours } };
+  },
   head: () => ({
     meta: [
       { charSet: "utf-8" },

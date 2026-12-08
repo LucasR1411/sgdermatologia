@@ -6,7 +6,8 @@
 import heroAsset from "@/assets/hero-consulta.jpg.asset.json";
 
 import { SITE_URL } from "@/lib/dex";
-import { CLINIC } from "@/content/site";
+import { CLINIC, MAPS_QUERY } from "@/content/site";
+import { FALLBACK_SETTINGS, toWhatsAppNumber, type SiteSettings } from "@/lib/settings-defaults";
 import { DOCTORS, type Doctor } from "@/content/medicos";
 import type { Treatment } from "@/content/tratamentos";
 
@@ -18,16 +19,41 @@ export const abs = (path = "/") =>
 
 export const DEFAULT_OG_IMAGE = abs(heroAsset.url);
 
-/** Dados de contato públicos (mesmo NAP do Perfil da Empresa no Google). */
-export const NAP = {
-  name: CLINIC.name,
-  phoneDisplay: "(92) 98477-4917",
-  phoneE164: "+5592984774917",
-  whatsappUrl: "https://wa.me/5592984774917",
-  instagramUrl: "https://www.instagram.com/sgdermatologia.mao/",
-  mapsUrl: "https://www.google.com/maps/search/?api=1&query=Cristal+Office+Tower+Manaus",
-  hours: ["Segunda a sexta-feira, até 18h", "Sábado, até 12h", "Domingo, fechado"],
-} as const;
+/** Configurações de contato e horário (vêm do painel; `FALLBACK_SETTINGS` quando indisponível). */
+export type PublicSettings = Pick<SiteSettings, "contact" | "hours">;
+
+/**
+ * Nome, endereço e telefone (NAP) a partir das configurações do painel, para que schema,
+ * llms.txt e rodapés mostrem o mesmo que a home. O endereço é fixo em `CLINIC`.
+ */
+export function napFrom(settings: PublicSettings = FALLBACK_SETTINGS) {
+  const { contact, hours } = settings;
+  const phoneDigits = toWhatsAppNumber(contact.phone_primary || contact.whatsapp_primary);
+  const whatsappDigits = toWhatsAppNumber(contact.whatsapp_primary || contact.phone_primary);
+  const instagram = contact.instagram.trim();
+  return {
+    name: CLINIC.name,
+    phoneDisplay: contact.phone_primary || contact.whatsapp_primary,
+    phoneE164: phoneDigits ? `+${phoneDigits}` : "",
+    whatsappUrl: whatsappDigits ? `https://wa.me/${whatsappDigits}` : "",
+    instagramUrl: instagram.startsWith("http")
+      ? instagram
+      : `https://www.instagram.com/${instagram.replace(/^@/, "")}/`,
+    mapsUrl: `https://www.google.com/maps/search/?api=1&query=${MAPS_QUERY}`,
+    hours: [hours.weekdays, hours.saturday, hours.sunday].filter(Boolean),
+  };
+}
+
+export type Nap = ReturnType<typeof napFrom>;
+
+/** NAP com os valores padrão (usado quando as configurações não estão disponíveis). */
+export const NAP = napFrom();
+
+/** Lê as configurações carregadas pela rota raiz, a partir dos `matches` do `head`. */
+export function settingsFromMatches(matches: readonly { loaderData?: unknown }[]): PublicSettings {
+  const data = matches[0]?.loaderData as { settings?: PublicSettings } | undefined;
+  return data?.settings ?? FALLBACK_SETTINGS;
+}
 
 const CLINIC_ID = `${SITE_URL}/#clinica`;
 const WEBSITE_ID = `${SITE_URL}/#website`;
@@ -37,14 +63,22 @@ type HeadInput = {
   title: string;
   description: string;
   path: string;
-  image?: string;
-  imageAlt?: string;
+  image?: string | undefined;
+  imageAlt?: string | undefined;
   type?: "website" | "article" | "profile";
   noindex?: boolean;
 };
 
 /** Meta tags completas (title, description, canonical absoluto, Open Graph, Twitter). */
-export function pageHead({ title, description, path, image, imageAlt, type = "website", noindex }: HeadInput) {
+export function pageHead({
+  title,
+  description,
+  path,
+  image,
+  imageAlt,
+  type = "website",
+  noindex,
+}: HeadInput) {
   const url = abs(path);
   const img = image ? abs(image) : DEFAULT_OG_IMAGE;
   return {
@@ -65,6 +99,13 @@ export function pageHead({ title, description, path, image, imageAlt, type = "we
     ],
     links: [{ rel: "canonical", href: url }],
   };
+}
+
+/** Corta um texto no limite de caracteres sem quebrar palavras (meta description). */
+export function clip(text: string, max = 155) {
+  if (text.length <= max) return text;
+  const cut = text.slice(0, max - 1);
+  return `${cut.slice(0, cut.lastIndexOf(" ")).replace(/[,;:.\s]+$/, "")}…`;
 }
 
 /** Serializa JSON-LD com segurança para <script>. */
@@ -109,7 +150,7 @@ export function physicianSchema(d: Doctor) {
   };
 }
 
-export function clinicSchema(treatments: Treatment[] = []) {
+export function clinicSchema(treatments: Treatment[] = [], nap: Nap = NAP) {
   return {
     "@type": ["MedicalClinic", "MedicalBusiness"],
     "@id": CLINIC_ID,
@@ -120,15 +161,15 @@ export function clinicSchema(treatments: Treatment[] = []) {
     url: abs("/"),
     logo: abs("/favicon.png"),
     image: DEFAULT_OG_IMAGE,
-    telephone: NAP.phoneE164,
+    ...(nap.phoneE164 ? { telephone: nap.phoneE164 } : {}),
     address: postalAddress,
-    hasMap: NAP.mapsUrl,
+    hasMap: nap.mapsUrl,
     areaServed: { "@type": "City", name: "Manaus" },
     medicalSpecialty: "Dermatology",
     isAcceptingNewPatients: true,
     // TODO(clínica): confirmar horário de abertura para incluir openingHoursSpecification
     // (hoje o site só informa "até 18h" e "até 12h", e o schema exige abertura e fechamento).
-    sameAs: [NAP.instagramUrl],
+    sameAs: [nap.instagramUrl],
     employee: DOCTORS.map((d) => ({ "@id": doctorId(d) })),
     ...(treatments.length
       ? {
@@ -200,7 +241,7 @@ export function treatmentSchema(t: Treatment) {
 }
 
 /** Agrupa vários nós num único @graph. */
-export const graph = (...nodes: unknown[]) => ({ "@context": "https://schema.org", "@graph": nodes });
-
-/** Texto padrão para frases que não podem ser omitidas no rodapé das páginas. */
-export const NAP_LINE = `${CLINIC.name} · ${CLINIC.address.full} · ${NAP.phoneDisplay}`;
+export const graph = (...nodes: unknown[]) => ({
+  "@context": "https://schema.org",
+  "@graph": nodes,
+});

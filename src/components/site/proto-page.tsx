@@ -51,7 +51,7 @@ const NAV = [
   { href: "#especialidades", label: "Áreas médicas" },
   { href: "#resultados", label: "Evolução clínica" },
   { href: "#localizacao", label: "Localização" },
-  { href: "/blog/", label: "Blog" },
+  { href: "/blog", label: "Blog" },
 ];
 
 const STORY = [
@@ -395,8 +395,12 @@ export function ProtoPage() {
           </div>
           <div className="hero-content">
             <div>
-              <div className="eyebrow">Dermatologia médica · Manaus</div>
-              <h1>Dermatologia que vai muito além da pele e do cabelo.</h1>
+              {/* O H1 leva a busca principal ("dermatologista em Manaus") sem mudar o visual:
+                  o sobretítulo fica dentro do H1, com o estilo de antes. */}
+              <h1 className="hero-h1">
+                <span className="eyebrow">Dermatologista em Manaus</span>{" "}
+                <span className="hero-h1-title">Dermatologia que vai muito além da pele e do cabelo.</span>
+              </h1>
             </div>
             <div className="hero-side">
               <p>
@@ -994,8 +998,7 @@ export function ProtoPage() {
               ))}
               <a href="#faq">Perguntas frequentes</a>
               <a href="/tratamentos">Tratamentos</a>
-              <a href="/dermatologistas/dr-sidharta-gadelha">Dr. Sidharta Gadelha</a>
-              <a href="/dermatologistas/dra-gabriela-dutra">Dra. Gabriela Dutra</a>
+              <a href="/dermatologistas">Dermatologistas</a>
               <a
                 href={
                   contact.instagram.startsWith("http")

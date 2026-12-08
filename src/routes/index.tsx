@@ -6,7 +6,17 @@ import { FAQ_ITEMS, ProtoPage } from "@/components/site/proto-page";
 
 import { DOCTORS } from "@/content/medicos";
 import { TREATMENTS } from "@/content/tratamentos";
-import { clinicSchema, faqSchema, graph, jsonLd, pageHead, physicianSchema, websiteSchema } from "@/lib/seo";
+import {
+  clinicSchema,
+  faqSchema,
+  graph,
+  jsonLd,
+  napFrom,
+  pageHead,
+  physicianSchema,
+  settingsFromMatches,
+  websiteSchema,
+} from "@/lib/seo";
 
 const TITLE = "Dermatologista em Manaus | SG Dermatologia";
 const DESCRIPTION =
@@ -16,13 +26,13 @@ const DESCRIPTION =
 const PUBLISHED_FAQ = FAQ_ITEMS.filter((f) => !/a ser confirmada|pendente/i.test(f.a));
 
 export const Route = createFileRoute("/")({
-  head: () => ({
+  head: ({ matches }) => ({
     ...pageHead({ title: TITLE, description: DESCRIPTION, path: "/" }),
     scripts: [
       jsonLd(
         graph(
           websiteSchema(),
-          clinicSchema(TREATMENTS),
+          clinicSchema(TREATMENTS, napFrom(settingsFromMatches(matches))),
           ...DOCTORS.map(physicianSchema),
           faqSchema(PUBLISHED_FAQ),
         ),

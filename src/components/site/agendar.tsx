@@ -25,7 +25,7 @@ export function AgendarButton({
   return (
     <button
       type="button"
-      onClick={() => open({ procedure, source })}
+      onClick={() => open(procedure ? { procedure, source } : { source })}
       className="inline-flex min-h-12 items-center justify-center rounded-full bg-foreground px-6 text-sm font-medium text-background transition-opacity hover:opacity-90"
     >
       {label} ↗

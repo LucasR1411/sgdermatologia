@@ -6,12 +6,13 @@ import { DOCTORS } from "@/content/medicos";
 import { TREATMENTS } from "@/content/tratamentos";
 
 /** Data da última revisão do conteúdo fixo (páginas, tratamentos, médicos). Atualizar ao editar. */
-const CONTENT_UPDATED = "2026-12-07";
+const CONTENT_UPDATED = "2026-12-08";
 
 const STATIC = [
   "/",
   "/tratamentos",
   ...TREATMENTS.map((t) => `/tratamentos/${t.slug}`),
+  "/dermatologistas",
   ...DOCTORS.map((d) => `/dermatologistas/${d.slug}`),
   "/privacidade",
   "/cookies",
@@ -37,7 +38,7 @@ export const Route = createFileRoute("/sitemap.xml")({
         const urls = [
           ...STATIC.map((p) => `<url><loc>${SITE_URL}${p}</loc><lastmod>${CONTENT_UPDATED}</lastmod></url>`),
           // O blog só entra no sitemap quando há artigos publicados (página vazia fica com noindex).
-          ...(posts.length ? [`<url><loc>${SITE_URL}/blog/</loc>${blogLastmod(posts)}</url>`] : []),
+          ...(posts.length ? [`<url><loc>${SITE_URL}/blog</loc>${blogLastmod(posts)}</url>`] : []),
           ...posts.map((p) => {
             const lastmod = p.updated_at ? `<lastmod>${new Date(p.updated_at * 1000).toISOString()}</lastmod>` : "";
             return `<url><loc>${postUrl(encodeURIComponent(p.slug))}</loc>${lastmod}</url>`;

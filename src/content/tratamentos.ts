@@ -45,15 +45,23 @@ export type Treatment = {
   condition?: string;
 };
 
-const CONSULTA_FAQ = {
+/** Perguntas que se repetem em todas as páginas (consulta e agendamento). */
+const GENERIC_FAQS = new WeakSet<{ q: string; a: string }>();
+function generic<T extends { q: string; a: string }>(faq: T) {
+  GENERIC_FAQS.add(faq);
+  return faq;
+}
+
+const CONSULTA_FAQ = generic({
   q: "Preciso passar por consulta antes?",
   a: "Sim. Na SG Dermatologia toda indicação parte de uma consulta dermatológica individual, que considera histórico, exame clínico e objetivos do paciente.",
-};
-
-const AGENDAR_FAQ = (nome: string) => ({
-  q: `Como agendar uma avaliação para ${nome.toLowerCase()} em Manaus?`,
-  a: "O agendamento é feito pelo WhatsApp da SG Dermatologia, no Cristal Office Tower (Av. Jornalista Humberto Calderaro, 455, sala 909, Manaus-AM). A equipe confirma profissional, data e horário.",
 });
+
+const AGENDAR_FAQ = (nome: string) =>
+  generic({
+    q: `Como agendar uma avaliação para ${nome.toLowerCase()} em Manaus?`,
+    a: "O agendamento é feito pelo WhatsApp da SG Dermatologia, no Cristal Office Tower (Av. Jornalista Humberto Calderaro, 455, sala 909, Manaus-AM). A equipe confirma profissional, data e horário.",
+  });
 
 export const TREATMENTS: Treatment[] = [
   /* ---------------------------- Dermatologia capilar ---------------------------- */
@@ -490,6 +498,9 @@ export const TREATMENTS: Treatment[] = [
 ];
 
 export const treatmentBySlug = (slug: string) => TREATMENTS.find((t) => t.slug === slug);
+
+/** Perguntas próprias do tratamento (sem as genéricas de consulta e agendamento). */
+export const specificFaqs = (t: Treatment) => t.faqs.filter((f) => !GENERIC_FAQS.has(f));
 
 export const treatmentsByCategory = (c: ProcedureCategory) =>
   TREATMENTS.filter((t) => t.category === c);
